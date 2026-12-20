@@ -744,3 +744,12 @@ h1,h2,h3,p{margin:0}
 .priv-btn:hover,.priv-btn:focus-visible{background:var(--cyan);color:#041014}
 .priv>*{min-width:0}
 .rec-hero .hero-in.priv-hero{display:block;padding-top:40px;padding-bottom:40px}.priv-hero .title{margin-bottom:0}
+@media (max-width:640px){
+  .priv-tbl{min-width:0}
+  .priv-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .priv-tbl tr{display:block;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .priv-tbl tr:last-child{border-bottom:0}
+  .priv-tbl tbody th,.priv-tbl td{display:block;padding:3px 0;border:0}
+  .priv-tbl tbody th{padding-bottom:6px}
+  .priv-tbl td::before{content:attr(data-label) ": ";color:var(--ink);font-weight:700}
+}

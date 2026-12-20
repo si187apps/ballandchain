@@ -1,8 +1,8 @@
 // Ball and Chain service worker. Scope: / only.
 // Pages and JSON go network first so predictions are never stale; the cache is only the offline fallback.
 // Anything outside / (the live scores and Coach hosts, analytics, the cookie banner) is never touched.
-const CACHE = 'bc-v15';
-const SHELL = ['/', '/record/', '/coach/', '/css/site.css?v=15', '/img/channel_logo.jpg'];
+const CACHE = 'bc-v16';
+const SHELL = ['/', '/record/', '/coach/', '/css/site.css?v=16', '/img/channel_logo.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting()));
