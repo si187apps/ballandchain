@@ -1,4 +1,4 @@
-import { SLOTS, readConsent, resolvePage, shouldLoadAdsense, adsenseSrc, isHttps, BETTING_LINE, BEGAMBLEAWARE, RAIL_MIN_WIDTH } from './ads-core.js?v=21';
+import { SLOTS, readConsent, resolvePage, shouldLoadAdsense, adsenseSrc, isHttps, BETTING_LINE, BEGAMBLEAWARE, RAIL_MIN_WIDTH } from './ads-core.js?v=22';
 
 const page = document.body.dataset.page || '';
 const preview = new URLSearchParams(location.search).get('adpreview') === '1';
@@ -84,7 +84,7 @@ function render() {
 
 async function init() {
   if (!preview) {
-    try { const r = await fetch('/data/ads.json?v=21', { cache: 'no-cache' }); if (r.ok) cfg = await r.json(); } catch {}
+    try { const r = await fetch('/data/ads.json?v=22', { cache: 'no-cache' }); if (r.ok) cfg = await r.json(); } catch {}
     if (!cfg || cfg.enabled !== true) return render();
   }
   render();

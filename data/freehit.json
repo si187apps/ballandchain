@@ -1,6 +1,7 @@
 {
   "_note": "One entry per Free Hit gameweek in weeks[], newest first is fine (the page shows the one matching currentGw, else the newest). Players are listed starters first: each is {pos,name,team,fx,price,predicted}, with captain:true on the captain. fx is the fixture text after the team code, e.g. \"away at Palace\". Add an optional \"actual\" (real FPL points) on any player, and on a team for the team total, for the results post: the page then shows SCORED beside PREDICTED. bench is a list of {role,name,team,fx,predicted}. diffNotes gives the reason line for each difference, keyed by the Coach player's name. Predictions are FPL Coach AI predicted points. Never change a pick or a prediction here without Simon.",
   "currentGw": 17,
+  "vote": {"poll": "gw17-freehit", "api": "https://votes.si187apps.com", "closesAt": "2026-12-26T11:00:00Z"},
   "weeks": [
     {
       "gw": 17,

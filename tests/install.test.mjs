@@ -42,16 +42,16 @@ test("every page links the manifest, touch icon and theme colour, and all asset 
     assert.doesNotMatch(h, /v=11/, f);
   }
   for (const f of ["app.js", "coach.js", "coach-core.js", "live-core.js", "install.js", "ads.js", "freehit.js", "freehit-core.js", "card.js", "card-core.js", "card-draw.js"]) {
-    assert.doesNotMatch(readFileSync(new URL("../js/" + f, import.meta.url), "utf8"), /\?v=(?!21)\d+/, f);
+    assert.doesNotMatch(readFileSync(new URL("../js/" + f, import.meta.url), "utf8"), /\?v=(?!22)\d+/, f);
   }
   for (const f of ["../index.html", "../record/index.html", "../coach/index.html", "../privacy/index.html", "../card.html"]) {
     const h = readFileSync(new URL(f, import.meta.url), "utf8");
-    assert.doesNotMatch(h, /"\/js\/[\w-]+\.js\?v=(?!21)\d+/, f);
-    assert.doesNotMatch(h, /site\.css\?v=(?!23)\d+/, f);
+    assert.doesNotMatch(h, /"\/js\/[\w-]+\.js\?v=(?!22)\d+/, f);
+    assert.doesNotMatch(h, /site\.css\?v=(?!24)\d+/, f);
   }
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const CACHE = 'bc-v23'/);
-  assert.match(sw, /\/css\/site\.css\?v=23/);
+  assert.match(sw, /const CACHE = 'bc-v24'/);
+  assert.match(sw, /\/css\/site\.css\?v=24/);
 });
 
 test("service worker never touches other origins and is network first for pages and json", () => {

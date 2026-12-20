@@ -1,5 +1,5 @@
 // Renders our bet chains on the home page (#bets-list) and the record page (#bets-record).
-import { TIER, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, money, signedMoney } from './bets-core.js?v=21';
+import { TIER, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, money, signedMoney } from './bets-core.js?v=22';
 const BASE = '/';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const tz = { timeZone:'Europe/London' };
