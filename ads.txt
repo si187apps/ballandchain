@@ -1,1 +1,2 @@
-# ads.txt for ballandchain.si187apps.com. No ad partners approved yet. The AdSense line will be added here once approved.
+# Ball and Chain (ballandchain.si187apps.com)
+google.com, pub-9654639315606277, DIRECT, f08c47fec0942fa0
