@@ -1,6 +1,6 @@
-import { TEAM } from './core.js?v=18';
-import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=18';
-import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=18';
+import { TEAM } from './core.js?v=19';
+import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=19';
+import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=19';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const has = v => typeof v === 'number' && Number.isFinite(v);
@@ -23,22 +23,24 @@ function row(p, diffKeys, who) {
     <span class="fh-id"><b class="fh-nm">${esc(p.name)}${p.captain ? ' <i class="fh-c" title="Captain"><span class="sr-only">Captain</span><span aria-hidden="true">C</span></i>' : ''}</b><span class="fh-fx">${esc(p.fx)}</span></span>
     <span class="fh-pr">${money(p.price)}</span>${ptsCell(p)}</li>`;
 }
-function benchLine(team) {
-  const names = (team.bench || []).map(b => `<li>${esc(b.name)}${b.team ? ` <span class="fh-bt">${esc(b.team)}</span>` : ''}${b.note ? ` <span class="fh-bt">${esc(b.note)}</span>` : ''}</li>`).join('');
-  return `<div class="fh-bench"><span class="c-k">BENCH</span><ul>${names}</ul></div>${team.benchNote ? `<p class="fh-benchnote">${esc(team.benchNote)}</p>` : ''}`;
+function benchTotal(team) { return Math.round((team.bench || []).reduce((t, b) => t + (has(b.predicted) ? b.predicted : 0), 0) * 10) / 10; }
+function benchLine(team, allNote) {
+  const rows = (team.bench || []).map(b => `<li class="fh-brow"><span class="fh-brole">${esc(b.role || '')}</span>${disc(b.team)}
+    <span class="fh-id"><b class="fh-bnm">${esc(b.name)}</b>${b.fx ? `<span class="fh-fx">${esc(b.fx)}</span>` : ''}</span>${has(b.predicted) ? `<span class="fh-bpt">${pts(b.predicted)}</span>` : ''}</li>`).join('');
+  return `<div class="fh-bench"><div class="fh-bench-h"><span class="c-k">BENCH</span><span class="fh-btot"><span class="c-k">Bench total</span> <b>${pts(benchTotal(team))}</b></span></div><ol class="fh-brows">${rows}</ol>${allNote ? `<p class="fh-bnote">${esc(allNote)}</p>` : ''}</div>${team.benchNote ? `<p class="fh-benchnote">${esc(team.benchNote)}</p>` : ''}`;
 }
-function teamCard(team, who, diffKeys) {
+function teamCard(team, who, diffKeys, allNote) {
   const act = actualTotal(team);
   const total = has(act)
     ? `<div class="fh-tot fh-tot-gold"><span class="c-k">SCORED</span><b>${act}</b><span class="c-s">predicted ${pts(team.predicted)}</span></div>`
-    : `<div class="fh-tot"><span class="c-k">PREDICTED</span><b>${team.predictedApprox ? '~' : ''}${pts(team.predicted)}</b><span class="c-s">FPL points, captain counted twice</span></div>`;
+    : `<div class="fh-tot"><span class="c-k">PREDICTED</span><b>${pts(team.predicted)}</b><span class="c-s">FPL points, captain counted twice</span></div>`;
   const cap = captainOf(team);
   return `<article class="pc pc-${who === 'coach' ? 'ai' : 'simon'} fh-team" aria-label="${esc(team.label)}'s team">
     <header class="pc-head"><span class="fh-who"><img src="/img/${who === 'coach' ? 'fpl.png' : 'simon_avatar.webp'}" alt="" width="28" height="28"><span class="label">${esc(team.label)}</span></span><span class="oc-status k-none">${esc(team.formation)}</span></header>
     ${total}
     <p class="fh-built">${esc(team.built)}${cap ? ` Captain: ${esc(cap.name)}.` : ''}</p>
     <ol class="fh-rows">${team.players.map(p => row(p, diffKeys, who)).join('')}</ol>
-    ${benchLine(team)}
+    ${benchLine(team, allNote)}
   </article>`;
 }
 function side(p, who, label) {
@@ -81,8 +83,8 @@ function render() {
     <p class="fh-budget"><span class="c-k">BUDGET</span><b>${money(w.budget)}</b><span>${esc(w.budgetNote || '')}</span></p>
     <p class="fh-key"><span class="fh-ki"><span class="fh-sw fh-sw-same" aria-hidden="true"></span>Shaded rows: picked by both teams</span><span class="fh-ki"><span class="fh-sw fh-sw-diff" aria-hidden="true"></span>Bright edge: the ${differences.length} differences</span></p>
     <div class="fh-teams">
-      <div class="fh-col">${teamCard(w.coach, 'coach', ck)}${ctaBlock()}</div>
-      <div class="fh-col">${teamCard(w.simon, 'simon', sk)}</div>
+      <div class="fh-col">${teamCard(w.coach, 'coach', ck, w.benchNoteAll)}${ctaBlock()}</div>
+      <div class="fh-col">${teamCard(w.simon, 'simon', sk, w.benchNoteAll)}</div>
     </div>
     <div class="fh-diffs" id="fh-diffs">
       <div class="sec-head"><h3 class="h-sec">THE ${differences.length} DIFFERENCES: <span class="fh-accent">YOU VOTE</span></h3></div>

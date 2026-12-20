@@ -26,13 +26,22 @@ test("both teams are 3-4-3 with 11 starters and 4 on the bench", () => {
   }
 });
 
-test("8 starters are shared and the 3 differences are keeper, Fernandes v Rogers, Gibbs-White v Wirtz", () => {
+test("7 starters are shared and the 4 differences are keeper, Bogle v Kayode, Fernandes v Rogers, Gibbs-White v Dango", () => {
   const c = compare(w);
-  assert.deepEqual(c.shared.sort(), ["Barry", "Bogle", "De Cuyper", "Gabriel", "Groß", "Haaland", "Thiago", "Ødegaard"]);
-  assert.equal(c.differences.length, 3);
+  assert.deepEqual(c.shared.sort(), ["Barry", "De Cuyper", "Gabriel", "Groß", "Haaland", "Thiago", "Ødegaard"]);
+  assert.equal(c.differences.length, 4);
   assert.deepEqual(c.differences.map(d => [d.pos, d.coach.name, d.simon.name]),
-    [["GK", "Kinsky", "Verbruggen"], ["MID", "B.Fernandes", "Rogers"], ["MID", "Gibbs-White", "Wirtz"]]);
+    [["GK", "Kinsky", "Verbruggen"], ["DEF", "Bogle", "Kayode"], ["MID", "B.Fernandes", "Rogers"], ["MID", "Gibbs-White", "Dango"]]);
   for (const d of c.differences) assert.ok(d.note.length > 20, d.coach.name + " has a note");
+});
+
+test("bench totals are computed from the bench rows", () => {
+  const sum = t => Math.round(t.bench.reduce((s, b) => s + b.predicted, 0) * 10) / 10;
+  assert.equal(sum(w.coach), 8.8);
+  assert.equal(sum(w.simon), 14.2);
+  assert.deepEqual(w.simon.bench.map(b => [b.role, b.name]), [["Sub keeper", "Kinsky"], ["1st sub", "Wirtz"], ["2nd sub", "Bogle"], ["3rd sub", "van Ewijk"]]);
+  assert.deepEqual(w.coach.bench.map(b => [b.role, b.name]), [["Sub keeper", "Dubravka"], ["1st sub", "Thomas"], ["2nd sub", "Ahoka"], ["3rd sub", "van Ewijk"]]);
+  assert.equal(w.benchNoteAll, "Bench points only count if a starter does not play.");
 });
 
 test("captain is Haaland for both teams", () => {
@@ -44,9 +53,9 @@ test("captain is Haaland for both teams", () => {
 
 test("predicted totals match the players with the captain counted twice", () => {
   assert.equal(w.coach.predicted, 62.7);
-  assert.equal(w.simon.predicted, 60);
+  assert.equal(w.simon.predicted, 58.7);
   assert.ok(Math.abs(computedTotal(w.coach) - w.coach.predicted) <= 0.15, String(computedTotal(w.coach)));
-  assert.equal(computedTotal(w.simon), 60.0);
+  assert.ok(Math.abs(computedTotal(w.simon) - w.simon.predicted) <= 0.15, String(computedTotal(w.simon)));
 });
 
 test("shared players carry identical price, fixture and prediction in both teams", () => {
@@ -70,7 +79,7 @@ test("vote goes to the YouTube channel, no fake vote counts, no dashes or banned
   assert.equal(money(4.5), "£4.5m");
   const raw = JSON.stringify(data);
   assert.doesNotMatch(raw, /votes?":\s*\d/);
-  for (const s of [JSON.stringify(w.notes), JSON.stringify(w.diffNotes), w.story, w.budgetNote, w.coach.built, w.simon.built]) {
+  for (const s of [JSON.stringify(w.notes), JSON.stringify(w.diffNotes), w.story, w.budgetNote, w.benchNoteAll, w.simon.benchNote, w.coach.built, w.simon.built]) {
     assert.doesNotMatch(s, /[—–]| - /);
     assert.doesNotMatch(s, /\bsmall\b|guarantee/i);
   }
@@ -79,7 +88,7 @@ test("vote goes to the YouTube channel, no fake vote counts, no dashes or banned
 test("coach page wires the section, scripts and tracked store links, with no betting", () => {
   const h = readFileSync(new URL("../coach/index.html", import.meta.url), "utf8");
   assert.match(h, /id="freehit"/);
-  assert.match(h, /\/js\/freehit\.js\?v=18/);
+  assert.match(h, /\/js\/freehit\.js\?v=19/);
   const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
   assert.match(js, /IOS_URL/);
   assert.match(js, /PLAY_URL/);
