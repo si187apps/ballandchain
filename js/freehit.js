@@ -1,6 +1,6 @@
-import { TEAM } from './core.js?v=19';
-import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=19';
-import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=19';
+import { TEAM } from './core.js?v=20';
+import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=20';
+import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=20';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const has = v => typeof v === 'number' && Number.isFinite(v);
@@ -64,7 +64,7 @@ function ctaBlock() {
   const btns = SIDE === 'ios' ? ios : SIDE === 'android' ? and : ios + and;
   return `<aside class="fh-cta" aria-label="FPL Coach AI">
     <img class="fh-cta-ic" src="/img/fpl.png" alt="" width="48" height="48">
-    <p class="fh-cta-t"><b>Built with FPL Coach AI.</b> Build your own Free Hit team free.</p>
+    <p class="fh-cta-t"><b>Built with FPL Coach AI.</b> Get captain picks and chip advice for your own squad in FPL Coach AI.</p>
     <div class="fh-cta-b${SIDE === 'desktop' ? '' : ' is-one'}">${btns}</div>
   </aside>`;
 }
@@ -81,11 +81,13 @@ function render() {
       <span class="oc-status ${locked ? 'k-none' : 'k-live'}">${locked ? 'TEAMS LOCKED' : 'DEADLINE ' + when(w.deadline_utc).toUpperCase() + ' GMT'}</span></div>
     <p class="fh-lede">Same budget, same rules. 1 team built by the Coach, 1 built by Simon. <b>${shared.length} of 11 starters are the same</b>, so the vote comes down to ${differences.length} players.</p>
     <p class="fh-budget"><span class="c-k">BUDGET</span><b>${money(w.budget)}</b><span>${esc(w.budgetNote || '')}</span></p>
+    ${w.disclaimer ? `<p class="fh-disclaimer" role="note">${esc(w.disclaimer)}</p>` : ''}
     <p class="fh-key"><span class="fh-ki"><span class="fh-sw fh-sw-same" aria-hidden="true"></span>Shaded rows: picked by both teams</span><span class="fh-ki"><span class="fh-sw fh-sw-diff" aria-hidden="true"></span>Bright edge: the ${differences.length} differences</span></p>
     <div class="fh-teams">
       <div class="fh-col">${teamCard(w.coach, 'coach', ck, w.benchNoteAll)}${ctaBlock()}</div>
       <div class="fh-col">${teamCard(w.simon, 'simon', sk, w.benchNoteAll)}</div>
     </div>
+    ${w.benchSummary ? `<p class="fh-benchsum">${esc(w.benchSummary)}</p>` : ''}
     <div class="fh-diffs" id="fh-diffs">
       <div class="sec-head"><h3 class="h-sec">THE ${differences.length} DIFFERENCES: <span class="fh-accent">YOU VOTE</span></h3></div>
       ${w.story ? `<p class="fh-lede">${esc(w.story)}</p>` : ''}

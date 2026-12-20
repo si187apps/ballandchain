@@ -88,9 +88,23 @@ test("vote goes to the YouTube channel, no fake vote counts, no dashes or banned
 test("coach page wires the section, scripts and tracked store links, with no betting", () => {
   const h = readFileSync(new URL("../coach/index.html", import.meta.url), "utf8");
   assert.match(h, /id="freehit"/);
-  assert.match(h, /\/js\/freehit\.js\?v=19/);
+  assert.match(h, /\/js\/freehit\.js\?v=20/);
   const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
   assert.match(js, /IOS_URL/);
   assert.match(js, /PLAY_URL/);
   assert.doesNotMatch(js, /bet|gambl/i);
+});
+
+test("disclaimer, bench summary and honest note 4 are data driven", () => {
+  assert.equal(w.disclaimer, "Squads will be locked in and updated by Simon ready for the GW17 preview.");
+  assert.match(w.benchSummary, /^Simon's bench is 5\.4 points stronger, and the Coach's sub keeper, Dubravka, is Spurs' backup, so he will not play\.$/);
+  const bt = t => Math.round(t.bench.reduce((s, b) => s + b.predicted, 0) * 10) / 10;
+  assert.equal(Math.round((bt(w.simon) - bt(w.coach)) * 10) / 10, 5.4);
+  assert.equal(w.notes[3], "We'll score both teams on real points after GW17.");
+  const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
+  assert.match(js, /w\.disclaimer/);
+  assert.match(js, /w\.benchSummary/);
+  assert.match(js, /Get captain picks and chip advice for your own squad in FPL Coach AI\./);
+  assert.doesNotMatch(js, /Build your own Free Hit/);
+  assert.doesNotMatch(w.disclaimer + w.benchSummary, /[—–]| - |\bsmall\b/i);
 });

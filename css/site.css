@@ -565,7 +565,7 @@ h1,h2,h3,p{margin:0}
 .co-sec .sec-head{margin:0}
 .cap-grid,.dif-grid{display:grid;gap:12px}
 @media (min-width:768px){.cap-grid.is-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
-@media (min-width:900px){.dif-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:900px){.dif-grid{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px}}
 @media (min-width:1024px){
   .cap-grid:not(.is-pair) .pc-cap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;
     grid-template-areas:"h h" "p f" "n w";align-items:start}
@@ -876,3 +876,20 @@ h1,h2,h3,p{margin:0}
 .fh-notes{gap:8px;background:var(--bg2)}
 .fh-notes ul{margin:0;padding-left:20px;display:grid;gap:8px;font:500 var(--s2)/1.5 var(--f);color:var(--ink2)}
 @media (max-width:420px){.fh-row{grid-template-columns:30px 28px minmax(0,1fr) auto 36px;gap:6px;padding:8px 6px}.fh-pt small{display:none}}
+
+/* ---------- Coach held to account, exclusions, Free Hit notes ---------- */
+.lw-pair{display:flex;gap:16px}
+.lw-pair > span{display:grid;gap:6px}
+.lw-pair b{font:900 var(--s5)/.9 var(--f);font-stretch:75%;color:#fff}
+.lw-pair b.is-beat{color:var(--gold)}
+.lw-tile .vd{justify-self:start}
+.lw-sum{padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.lw-sum b{color:#fff}
+.lw-foot{margin:12px 0 0}
+.lw-difs .pl-row.is-vd{grid-template-columns:28px minmax(0,1fr) auto;row-gap:8px}
+.pl-fig{grid-column:2 / -1;display:flex;gap:24px}
+.pl-fig > span{display:grid;gap:6px}
+.pl-fig b{font:900 var(--s4)/1 var(--f);font-stretch:75%;color:var(--cyan);min-width:44px}
+.is-vd .pl-fig > span:last-child b{color:var(--gold)}
+.dif-left{margin:12px 0 0;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);font:500 var(--s2)/1.45 var(--f);color:var(--ink2)}
+.fh-disclaimer,.fh-benchsum{margin:0;padding:12px;border:1px solid var(--line2);border-left:3px solid var(--gold);border-radius:var(--r);background:var(--bg2);font:600 var(--s2)/1.4 var(--f);color:var(--ink)}

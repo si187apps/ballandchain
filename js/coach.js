@@ -1,7 +1,8 @@
-import './install.js?v=19';
-import { TEAM } from './core.js?v=19';
+import './install.js?v=20';
+import { TEAM } from './core.js?v=20';
 import { AI_URL, isDifferential, actualFor, runningScore, phase, samePlayer, simonWeek,
-  IOS_URL, PLAY_URL, deviceStore, isCoachFile, probeGws, pickWeeks, captainSlots, lastWeek, simonLast } from './coach-core.js?v=19';
+  IOS_URL, PLAY_URL, deviceStore, isCoachFile, probeGws, pickWeeks, captainSlots, lastWeek, simonLast,
+  resultsFor, applyResults, gradePick, VERDICT_WORD, summarisePicks, applyExclusions } from './coach-core.js?v=20';
 const $ = id => document.getElementById(id);
 const BASE = '/';
 const YT_VIDEOS = 'https://www.youtube.com/@BallandChain187/videos';
@@ -47,9 +48,9 @@ function captainCard(p, who, label, head = '') {
     ${who === 'simon' && !has(p.predicted) && !has(p.actual) ? `<p class="pc-why">Graded on actual FPL points after the final game.</p>` : ''}
   </article>`;
 }
-function difCard(p, i) {
+function difCard(p, i, all) {
   return `<article class="pc pc-ai pc-dif">
-    <header class="pc-head"><span class="label">${i + 1} OF 3</span></header>
+    <header class="pc-head"><span class="label">${i + 1} OF ${all.length}</span></header>
     <div class="pc-pl">${disc(p.team)}<div class="pc-id"><h3 class="pc-name">${esc(p.name)}</h3><span class="pc-meta">${meta(p)}</span></div></div>
     <div class="pc-nums">${bigNum(p)}<div class="pc-n pc-n-sm"><span class="c-k">OWNED BY</span><b>${pct(p.ownership)}</b><span class="c-s">of managers</span></div></div>
     ${fixture(p)}${why(p)}
@@ -107,7 +108,9 @@ function renderNext() {
     $('cap-simon').hidden = false;
     $('cap-simon').innerHTML = simonLine('captain lands', gw);
   }
-  const difs = (ai.differentials || []).filter(isDifferential).slice(0, 3);
+  const { kept: difs, excluded } = (() => { const r = applyExclusions((ai.differentials || []).filter(isDifferential), CFG, gw); return { kept: r.kept.slice(0, 3), excluded: r.excluded }; })();
+  $('dif').style.setProperty('--n', Math.max(1, Math.min(3, difs.length)));
+  $('dif-note').innerHTML = excluded.map(x => `<p class="dif-left">We have left out ${esc(x.name)}: ${esc(x.reason)}</p>`).join('');
   const sw = simonWeek(CFG, gw);
   const sdifs = sw && sw.differentials ? sw.differentials.slice(0, 3) : [];
   if (sdifs.length) {
@@ -115,30 +118,33 @@ function renderNext() {
     const sCards = sdifs.map((x, i) => simonDifCard({ ...(fromAi(x, ai) || {}), ...x, ...(actualFor(x, ai) != null ? { actual: actualFor(x, ai) } : {}) }, i));
     $('dif').classList.add('is-duel');
     $('dif').innerHTML = duelHead('simon', "SIMON'S 3") + sCards.join('') + duelHead('ai', "THE COACH'S 3")
-      + (difs.length ? difs.map(difCard).join('') : stateCard('The Coach has no differentials under 10% this week.', false));
+      + (difs.length ? difs.map((p, i) => difCard(p, i, difs)).join('') : stateCard('The Coach has no differentials under 10% this week.', false));
     $('dif-simon').innerHTML = '';
   } else {
     $('dif').classList.remove('is-duel');
-    $('dif').innerHTML = difs.length ? difs.map(difCard).join('') : stateCard('The Coach has no differentials under 10% this week.', false);
+    $('dif').innerHTML = difs.length ? difs.map((p, i) => difCard(p, i, difs)).join('') : stateCard('The Coach has no differentials under 10% this week.', false);
     $('dif-simon').innerHTML = `<p class="pd-line">${simonLine('3 differentials land', gw)}</p>`;
   }
   $('co-fine').textContent = `Premier League players only. The Coach's GW${gw} picks were updated ${when(ai.generated_at)} UK, before the ${when(ai.deadline_utc)} UK deadline. Predicted points and ownership come from FPL Coach AI and the official Fantasy Premier League data.`;
 }
 
 function renderLast() {
-  const lw = lastWeek(PREV), sl = simonLast(CFG, PREV);
+  const lw = lastWeek(PREV), sl = simonLast(CFG, PREV), res = PREV ? resultsFor(CFG, PREV.gw) : null;
   $('lw-sec').hidden = !lw;
   if (!lw) return;
   $('lw-gw').textContent = `GW${lw.gw}`;
-  const fig = p => has(p.actual) ? { k: 'SCORED', n: p.actual, s: `predicted ${pts(p.predicted)}` } : { k: 'PREDICTED', n: has(p.predicted) ? pts(p.predicted) : '?', s: 'FPL points' };
+  const fig = p => has(p.actual) ? { k: 'SCORED', n: p.actual, s: `predicted ${pts(p.predicted)}${has(p.asCaptain) ? ` · ${p.asCaptain} as captain` : ''}` } : { k: 'PREDICTED', n: has(p.predicted) ? pts(p.predicted) : '?', s: 'FPL points' };
+  const both = p => has(p.actual) && has(p.predicted) && !p.pending;
+  const vdict = p => { const v = gradePick(p.predicted, p.actual); return v ? `<span class="oc-status ${v === 'beat' ? 'k-gold' : 'k-none'} vd">${VERDICT_WORD[v]}</span>` : ''; };
   const tile = (who, p, cls) => { const f = p.pending ? { k: 'POINTS', n: '?', s: 'land after the final game' } : fig(p); return `<div class="lw-tile ${cls}"><span class="c-k">${who}</span>
     <span class="lw-pl">${disc(p.team)}<b class="pl-nm">${esc(p.name)}</b></span>
-    <span class="lw-n"><span class="c-k">${f.k}</span><b>${f.n}</b><span class="c-s">${f.s}</span></span></div>`; };
+    ${both(p) ? `<span class="lw-pair"><span><span class="c-k">PREDICTED</span><b>${pts(p.predicted)}</b></span><span><span class="c-k">ACTUAL</span><b class="${gradePick(p.predicted, p.actual) === 'beat' ? 'is-beat' : ''}">${p.actual}</b></span></span>${has(p.asCaptain) ? `<span class="c-s">${p.asCaptain} as captain</span>` : ''}${vdict(p)}`
+      : `<span class="lw-n"><span class="c-k">${f.k}</span><b>${f.n}</b><span class="c-s">${f.s}</span></span>`}</div>`; };
   const c = lw.coach, cr = lw.crowd;
   let say;
   if (lw.graded && lw.verdict) {
     const m = Math.abs(lw.margin), word = m === 1 ? 'point' : 'points';
-    say = lw.same ? `The Coach went with the most-owned captain, ${esc(c.name)}, who scored ${c.actual}.`
+    say = lw.same ? `The Coach went with the most-owned captain, ${esc(c.display || c.name)}, who scored ${c.actual}.`
       : lw.verdict === 'ahead' ? `The Coach's captain beat the most-owned captain by ${m} ${word}.`
       : lw.verdict === 'behind' ? `The most-owned captain beat the Coach's captain by ${m} ${word}.`
       : `The Coach's captain and the most-owned captain finished level.`;
@@ -153,17 +159,22 @@ function renderLast() {
   const rows = (list, simon) => list.map(p => {
     if (simon && !has(p.actual)) return `<li class="pl-row">${disc(p.team)}<span class="pl-id"><b class="pl-nm">${esc(p.name)}</b><span class="pl-meta">${esc((TEAM[p.team] || [p.team])[0])} · points land after the final game</span></span><span class="pl-pred"><span class="pk-k">SCORED</span><b>?</b></span></li>`;
     const f = fig(p), sub = p.ownership != null ? ` · owned by ${pct(p.ownership)}` : '';
+    if (both(p)) return `<li class="pl-row has-act is-vd">${disc(p.team)}
+    <span class="pl-id"><b class="pl-nm">${esc(p.display || p.name)}</b><span class="pl-meta">${esc(p.pos || (TEAM[p.team] || [p.team])[0])}${sub}</span></span>
+    ${vdict(p)}
+    <span class="pl-fig"><span><span class="pk-k">PREDICTED</span><b>${pts(p.predicted)}</b></span><span><span class="pk-k">ACTUAL</span><b>${p.actual}</b></span></span></li>`;
     return `<li class="pl-row${has(p.actual) ? ' has-act' : ''}">${disc(p.team)}
     <span class="pl-id"><b class="pl-nm">${esc(p.name)}</b><span class="pl-meta">${esc(p.pos || (TEAM[p.team] || [p.team])[0])}${sub}</span></span>
     <span class="pl-pred"><span class="pk-k">${f.k}</span><b>${f.n}</b></span></li>`; }).join('');
   const difBlock = (who, label, list, total) => `<div class="lw-difs lw-difs-${who}"><header class="pc-head"><span class="label">${label}</span>${total != null ? `<span class="oc-status k-gold">${total} POINTS IN TOTAL</span>` : ''}</header><ol class="pl-rows">${rows(list, who === 'simon')}</ol></div>`;
   const difRows = lw.difs.length;
+  const summary = summarisePicks([c, ...lw.difs]);
   $('lw').innerHTML = `<article class="pc pc-lw${tone}">
-    <header class="pc-head"><span class="label">CAPTAIN</span>${lw.graded ? '<span class="oc-status k-gold">GRADED</span>' : '<span class="oc-status k-none">RESULTS PENDING</span>'}</header>
+    <header class="pc-head"><span class="label">CAPTAIN</span>${lw.graded ? `<span class="oc-status k-gold">${res && res.final ? 'FINAL' : 'GRADED'}</span>` : '<span class="oc-status k-none">RESULTS PENDING</span>'}</header>
     <div class="lw-vs${sl && sl.captain ? ' has-simon' : ''}">${sl && sl.captain ? tile("SIMON'S CAPTAIN", has(sl.captain.actual) ? sl.captain : { ...sl.captain, pending: true }, 'lw-simon') : ''}${tile("THE COACH'S CAPTAIN", c, 'lw-coach')}${cr ? tile('MOST-OWNED CAPTAIN', cr, 'lw-crowd') : ''}</div>
-    <p class="lw-say">${say}</p>
+    <p class="lw-say">${say}</p>${summary ? `<p class="lw-say lw-sum"><b>The Coach, held to account:</b> ${esc(summary)}</p>` : ''}
     ${difRows || (sl && sl.difs.length) ? `<div class="lw-difwrap${sl && sl.difs.length ? ' is-duel' : ''}">${sl && sl.difs.length ? difBlock('simon', "SIMON'S 3", sl.difs, sl.difTotal) : ''}${difRows ? difBlock('ai', sl && sl.difs.length ? "THE COACH'S 3" : 'DIFFERENTIALS', lw.difs, lw.difTotal) : ''}</div>` : ''}
-  </article>`;
+  </article>${res && res.source ? `<p class="fine lw-foot">${esc(res.source)}</p>` : ''}`;
 }
 
 function render() {
@@ -183,6 +194,8 @@ async function load() {
   FILES = (await Promise.all(probeGws(CFG.currentGw || 17).map(getFile))).filter(Boolean);
   ({ next: NEXT, prev: PREV } = pickWeeks(FILES));
   if (NEXT && !PREV && NEXT.gw > 1) { PREV = await getFile(NEXT.gw - 1); if (PREV) FILES.push(PREV); }
+  FILES = FILES.map(f => applyResults(f, resultsFor(CFG, f.gw)));
+  NEXT = NEXT && FILES.find(f => f.gw === NEXT.gw) || NEXT; PREV = PREV && FILES.find(f => f.gw === PREV.gw) || PREV;
   LOADING = false;
   render();
 }

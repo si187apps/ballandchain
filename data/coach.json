@@ -1,6 +1,45 @@
 {
- "_note": "Simon's picks per gameweek, by player name and team code, exactly as he says them in the preview video. Never fill these in for him, and never put real picks in this committed file until he has said them. Each weeks[] entry is {\"gw\":17,\"captain\":{\"name\":\"Haaland\",\"team\":\"MCI\"},\"differentials\":[{\"name\":\"..\",\"team\":\"..\"} x3]}. An optional \"actual\" on any pick overrides the Coach file's points. With weeks empty the page shows the Coach alone. currentGw is where the page starts looking for Coach files: it shows the newest one published around it. firstGw is the first gameweek Simon takes part.",
+ "_note": "Simon's picks per gameweek, by player name and team code, exactly as he says them in the preview video. Never fill these in for him, and never put real picks in this committed file until he has said them. Each weeks[] entry is {\"gw\":17,\"captain\":{\"name\":\"Haaland\",\"team\":\"MCI\"},\"differentials\":[{\"name\":\"..\",\"team\":\"..\"} x3]}. An optional \"actual\" on any pick overrides the Coach file's points. With weeks empty the page shows the Coach alone. currentGw is where the page starts looking for Coach files: it shows the newest one published around it. firstGw is the first gameweek Simon takes part. \"results\" holds the real FPL points for the Coach's own picks, one entry per finished gameweek: {\"gw\":16,\"final\":true,\"source\":\"footnote text\",\"picks\":[{\"name\",\"team\",\"display\" (optional),\"actual\",\"asCaptain\" (optional)}]}. Enter them after the last game of the gameweek; the page then shows PREDICTED v ACTUAL with a verdict per pick. \"exclude\" hides a Coach pick for one gameweek and shows the reason: {\"gw\":17,\"name\",\"team\",\"reason\"}.",
  "currentGw": 17,
  "firstGw": 17,
- "weeks": []
+ "weeks": [],
+ "results": [
+  {
+   "gw": 16,
+   "final": true,
+   "source": "Actual points from the official FPL data, 20 Dec 2026.",
+   "picks": [
+    {
+     "name": "Haaland",
+     "team": "MCI",
+     "actual": 13,
+     "asCaptain": 26
+    },
+    {
+     "name": "Mateta",
+     "team": "CRY",
+     "actual": 2
+    },
+    {
+     "name": "Gomez",
+     "team": "BHA",
+     "display": "Gómez",
+     "actual": 16
+    },
+    {
+     "name": "Kluivert",
+     "team": "BOU",
+     "actual": 2
+    }
+   ]
+  }
+ ],
+ "exclude": [
+  {
+   "gw": 17,
+   "name": "Mateta",
+   "team": "CRY",
+   "reason": "75% fit with a thigh injury and playing Arsenal. A risk, not a differential."
+  }
+ ]
 }
