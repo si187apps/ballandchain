@@ -80,13 +80,13 @@
         <div class="si187-cb-text">
           <p id="si187-cookie-title" class="si187-cb-title">Cookies, briefly.</p>
           <p id="si187-cookie-desc" class="si187-cb-desc">
-            We use a small number of cookies to understand how the site is used so we can improve it.
-            Strictly necessary cookies are always on. Analytics cookies are optional.
-            <a href="https://si187apps.com/privacy/" class="si187-cb-link">Read our privacy policy</a>.
+            With your OK we use cookies for analytics, ads and betting partner links (partner ads are 18+ and only show if you accept).
+            Decline and none of those load.
+            <a href="https://ballandchain.si187apps.com/privacy/" class="si187-cb-link">Privacy and cookies</a>.
           </p>
         </div>
         <div class="si187-cb-actions">
-          <button type="button" class="si187-cb-btn si187-cb-btn-decline" id="si187-cb-decline">Decline analytics</button>
+          <button type="button" class="si187-cb-btn si187-cb-btn-decline" id="si187-cb-decline">Decline</button>
           <button type="button" class="si187-cb-btn si187-cb-btn-accept" id="si187-cb-accept">Accept all</button>
         </div>
       </div>

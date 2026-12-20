@@ -48,6 +48,7 @@ export function slotState({ id, cfg, page, width, consent, preview = false }) {
   const kind = kindOf(s);
   if (!kind) return no('bad-kind');
   if (kind === 'betting' && page === 'coach') return no('betting-on-coach');
+  if (kind === 'betting' && consent !== 'accepted') return no('no-consent');
   const adsense = isAdsenseOnly(s);
   if (adsense) {
     if (kind === 'betting') return no('betting-via-adsense');

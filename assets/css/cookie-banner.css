@@ -118,3 +118,18 @@
     width: 100%;
   }
 }
+
+/* Ball and Chain: follow the site's neon palette (falls back to the defaults above elsewhere) */
+#si187-cookie-banner {
+  --bg-card: var(--surf2, #091409);
+  --bg-border: var(--line2, #142014);
+  --text1: var(--ink, #F0F5F0);
+  --text2: var(--ink2, #8AAA8A);
+  --green: var(--cyan, #39FF7A);
+  --bg: #041014;
+  font-family: var(--f, 'Inter', system-ui, sans-serif);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(25,240,255,0.12);
+}
+#si187-cookie-banner .si187-cb-title { font-family: inherit; }
+#si187-cookie-banner .si187-cb-link { border-bottom-color: rgba(25,240,255,0.4); }
+#si187-cookie-banner .si187-cb-btn-decline { color: var(--ink, #F0F5F0); border-color: var(--line2, #142014); }

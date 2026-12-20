@@ -26,8 +26,8 @@ test("enabled config with empty creatives still renders nothing", () => {
 test("betting never shows on coach, shows elsewhere", () => {
   const c = cfg({ "feed-1": { ...img, kind: "betting" } });
   assert.equal(slotState({ id: "feed-1", cfg: c, page: "coach", width: W }).reason, "betting-on-coach");
-  assert.equal(slotState({ id: "feed-1", cfg: c, page: "calls", width: W }).show, true);
-  assert.equal(slotState({ id: "feed-1", cfg: c, page: "record", width: W }).kind, "betting");
+  assert.equal(slotState({ id: "feed-1", cfg: c, page: "calls", width: W, consent: "accepted" }).show, true);
+  assert.equal(slotState({ id: "feed-1", cfg: c, page: "record", width: W, consent: "accepted" }).kind, "betting");
 });
 
 test("betting never shows on coach even in preview", () => {
@@ -82,4 +82,21 @@ test("consent reader mirrors the cookie banner", () => {
   assert.equal(readConsent(mk("accepted", String(now - 1000)), now), "accepted");
   assert.equal(readConsent(mk("accepted", String(now - 400 * 86400000)), now), null);
   assert.equal(readConsent(mk(null, null), now), null);
+});
+
+test("betting needs accepted consent for any creative type", () => {
+  const c = cfg({ "feed-1": { ...img, kind: "betting" } });
+  const st = consent => slotState({ id: "feed-1", cfg: c, page: "calls", width: W, consent });
+  assert.equal(st("declined").show, false);
+  assert.equal(st("declined").reason, "no-consent");
+  assert.equal(st(null).show, false);
+  assert.equal(st(null).reason, "no-consent");
+  assert.equal(st("accepted").show, true);
+  assert.equal(st("accepted").kind, "betting");
+});
+
+test("display direct creative needs no consent", () => {
+  const c = cfg({ "feed-1": img });
+  assert.equal(slotState({ id: "feed-1", cfg: c, page: "calls", width: W, consent: null }).show, true);
+  assert.equal(slotState({ id: "feed-1", cfg: c, page: "calls", width: W, consent: "declined" }).show, true);
 });

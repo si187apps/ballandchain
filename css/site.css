@@ -730,3 +730,17 @@ h1,h2,h3,p{margin:0}
   .rails .ad-slot{display:block;align-self:flex-start;position:sticky;top:16px;pointer-events:auto}
   .rails .ad-slot[hidden]{display:none!important}
 }
+
+/* privacy page */
+.priv .rules p{margin:12px 0 0;color:var(--ink2);line-height:1.6;max-width:70ch}
+.priv .rules a,.priv .fine a{color:var(--cyan)}
+.priv .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.priv-tbl{width:100%;min-width:560px;border-collapse:collapse;font-size:var(--s2);color:var(--ink2)}
+.priv-tbl th,.priv-tbl td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.45}
+.priv-tbl thead th{font:800 var(--s1)/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.priv-tbl tbody th{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.priv-tbl tr:last-child th,.priv-tbl tr:last-child td{border-bottom:0}
+.priv-btn{min-height:44px;padding:0 20px;border:1px solid var(--cyan);border-radius:var(--r);background:transparent;color:var(--cyan);font:800 var(--s2)/1 var(--f);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.priv-btn:hover,.priv-btn:focus-visible{background:var(--cyan);color:#041014}
+.priv>*{min-width:0}
+.rec-hero .hero-in.priv-hero{display:block;padding-top:40px;padding-bottom:40px}.priv-hero .title{margin-bottom:0}
