@@ -158,7 +158,7 @@ const EM = { exact:'🟨', result:'🟦', miss:'⬛', open:'⬜' };
 const CH = { gold:'🔗', cyan:'⬜', snap:'💥', dark:'⬛' };
 const SITE = 'ballandchain.si187apps.com';
 const YOUTUBE_URL = 'https://www.youtube.com/@BallandChain187';
-const TIKTOK_URL = 'https://www.tiktok.com/@ballandchain187';   // change here if the handle changes
+const TIKTOK_URL = 'https://www.tiktok.com/@ballandchainfootball';   // change here if the handle changes
 const linkFor = legs => `${SITE}/?c=${shareCode(legs)}`;
 function shareText(who, legs) {
   const s = chainSummary(legs), t = tally(D.weeks);
