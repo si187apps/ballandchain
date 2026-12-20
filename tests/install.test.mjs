@@ -42,7 +42,7 @@ test("every page links the manifest, touch icon and theme colour, and all asset 
     assert.doesNotMatch(h, /v=11/, f);
   }
   for (const f of ["app.js", "coach.js", "coach-core.js", "live-core.js", "install.js"]) {
-    assert.doesNotMatch(readFileSync(new URL("../js/" + f, import.meta.url), "utf8"), /\?v=(?!13)\d+/, f);
+    assert.doesNotMatch(readFileSync(new URL("../js/" + f, import.meta.url), "utf8"), /\?v=(?!14)\d+/, f);
   }
 });
 

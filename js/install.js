@@ -1,4 +1,4 @@
-import { installMode } from './install-core.js?v=13';
+import { installMode } from './install-core.js?v=14';
 
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const MODE = installMode(navigator.userAgent, navigator.platform, navigator.maxTouchPoints || 0, standalone);

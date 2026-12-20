@@ -22,7 +22,7 @@
 <meta name="apple-mobile-web-app-title" content="Ball and Chain">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=13">
+<link rel="stylesheet" href="/css/site.css?v=14">
 <link rel="stylesheet" href="/assets/css/cookie-banner.css?v=2">
 </head>
 <body data-page="record">
@@ -37,6 +37,10 @@
     </nav>
   </div>
 </header>
+<div class="rails" hidden aria-label="Advertisements"><div class="rails-in">
+  <aside class="ad-slot ad-rail" data-ad-slot="rail-left" hidden></aside>
+  <aside class="ad-slot ad-rail" data-ad-slot="rail-right" hidden></aside>
+</div></div>
 
 <section class="hero rec-hero">
   <div class="wrap">
@@ -67,10 +71,14 @@
     </ul>
   </section>
 
+  <aside class="ad-slot" data-ad-slot="feed-1" hidden></aside>
+
   <section aria-labelledby="gw-h">
     <h2 id="gw-h" class="h-sec">BY GAMEWEEK</h2>
     <div class="gw-table" role="table" aria-label="Record by gameweek" id="gw-table"></div>
   </section>
+
+  <aside class="ad-slot" data-ad-slot="feed-2" hidden></aside>
 
   <section aria-labelledby="ec-h">
     <h2 id="ec-h" class="h-sec">EVERY CALL</h2>
@@ -78,13 +86,16 @@
   </section>
 </main>
 
+<aside class="wrap ad-slot ad-band ad-band-end" data-ad-slot="bottom" hidden></aside>
+
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="foot-brand" href="https://www.youtube.com/@BallandChain187"><img src="/img/channel_logo.jpg" alt="" width="56" height="56"><span><b>@BallandChain187</b><small>New calls every gameweek on YouTube</small></span></a>
     <p class="fine">Free to play, for fun. 18+. © 2026 SI187 Enterprises Ltd · <a href="https://si187apps.com">si187apps.com</a> · <a href="https://si187apps.com/privacy/">Privacy</a> · <a href="https://si187apps.com/terms/">Terms</a> · <a href="#" onclick="window.si187CookiePrefs &amp;&amp; window.si187CookiePrefs(); return false;">Cookie preferences</a></p>
   </div>
 </footer>
-<script type="module" src="/js/app.js?v=13"></script>
+<script type="module" src="/js/app.js?v=14"></script>
+<script type="module" src="/js/ads.js?v=14"></script>
 <script src="/assets/js/cookie-banner.js"></script>
 </body>
 </html>

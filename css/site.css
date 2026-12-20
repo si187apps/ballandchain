@@ -700,3 +700,33 @@ h1,h2,h3,p{margin:0}
 @media (max-width:1023px){.gt-r{grid-template-columns:72px 48px repeat(4,minmax(0,1fr)) 44px}}
 @media (max-width:1023px){.gt-h,.gt-h span{font-size:9px;letter-spacing:.02em}}
 @media (max-width:379px){.gt-r{grid-template-columns:62px 44px repeat(4,minmax(0,1fr)) 40px;padding:12px 10px}}
+
+/* ---------- ad slots ---------- */
+/* A slot with no creative is [hidden] and takes no space. Nothing here is fixed or overlaying content. */
+.ad-slot[hidden]{display:none!important}
+.ad-slot{display:flex;justify-content:center;min-width:0}
+.ad{box-sizing:border-box;display:grid;gap:8px;justify-items:center;max-width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surf)}
+.ad-label{font:700 var(--s1)/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.ad-body{max-width:100%;overflow:hidden;line-height:0}
+.ad-body img{max-width:100%;height:auto}
+.ad-body ins{max-width:100%}
+.ad-rg{font:600 var(--s1)/1.4 var(--f);color:var(--ink2);text-align:center}
+.ad-rg a{color:var(--cyan)}
+.ad-in{margin-top:24px}
+.ad-band{padding-top:32px;padding-bottom:0}
+.ad-band-end{padding-top:0;padding-bottom:40px}
+.ad-band .ad,.ad-in .ad,.rec-main>.ad-slot .ad,.co-main>.ad-slot .ad{width:100%}
+.ad-ph{display:grid;place-items:center;width:100%;min-height:90px;border:1px dashed var(--line2);border-radius:var(--r);color:var(--ink3);font:700 var(--s2)/1 var(--f);letter-spacing:.14em}
+.ad-feed.ad-ph{min-height:250px}
+.ad-bottom.ad-ph{min-height:100px}
+@media (min-width:760px){.ad-feed.ad-ph,.ad-bottom.ad-ph{min-height:90px}}
+.ad-rail.ad-ph,.ad-ph.ad-rail{width:160px;min-height:600px}
+/* Side rails: only when the viewport clears 1200 content + 2 x (186 rail + 24 gap). In flow, sticky, never over content. */
+.rails{display:none}
+@media (min-width:1660px){
+  body{position:relative}
+  .rails:not([hidden]){display:block;position:absolute;z-index:2;top:61px;left:0;right:0;pointer-events:none}
+  .rails-in{display:flex;justify-content:space-between;width:1620px;max-width:100%;margin:0 auto;height:100%}
+  .rails .ad-slot{display:block;align-self:flex-start;position:sticky;top:16px;pointer-events:auto}
+  .rails .ad-slot[hidden]{display:none!important}
+}

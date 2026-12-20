@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "adsenseClient": "",
+  "slots": {
+    "rail-left":  { "kind": "display", "adsenseSlot": "", "html": "", "href": "", "img": "", "alt": "" },
+    "rail-right": { "kind": "display", "adsenseSlot": "", "html": "", "href": "", "img": "", "alt": "" },
+    "feed-1":     { "kind": "display", "adsenseSlot": "", "html": "", "href": "", "img": "", "alt": "" },
+    "feed-2":     { "kind": "display", "adsenseSlot": "", "html": "", "href": "", "img": "", "alt": "" },
+    "bottom":     { "kind": "display", "adsenseSlot": "", "html": "", "href": "", "img": "", "alt": "" }
+  }
+}
