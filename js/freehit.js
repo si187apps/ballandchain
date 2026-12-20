@@ -1,0 +1,124 @@
+import { TEAM } from './core.js?v=18';
+import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=18';
+import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=18';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const has = v => typeof v === 'number' && Number.isFinite(v);
+const disc = code => `<span class="disc" style="--tc:${(TEAM[code] || ['', '#78839A'])[1]}" aria-hidden="true">${esc(code || '')}</span>`;
+const POS_WORD = { GK: 'KEEPER', DEF: 'DEFENDER', MID: 'MIDFIELDER', FWD: 'FORWARD' };
+const tz = { timeZone: 'Europe/London' };
+const when = iso => { const d = new Date(iso); return `${d.toLocaleDateString('en-GB', { ...tz, weekday: 'short', day: 'numeric', month: 'short' })} ${d.toLocaleTimeString('en-GB', { ...tz, hour: '2-digit', minute: '2-digit' })}`; };
+
+let W = null, SIDE = null;
+
+function ptsCell(p) {
+  return has(p.actual)
+    ? `<span class="fh-pt fh-pt-act"><b>${p.actual}</b><small>pred ${pts(p.predicted)}</small></span>`
+    : `<span class="fh-pt"><b>${pts(p.predicted)}</b></span>`;
+}
+function row(p, diffKeys, who) {
+  const diff = diffKeys.has(keyOf(p));
+  return `<li class="fh-row ${diff ? 'is-diff fh-diff-' + who : 'is-same'}">
+    <span class="fh-pos">${esc(p.pos)}</span>${disc(p.team)}
+    <span class="fh-id"><b class="fh-nm">${esc(p.name)}${p.captain ? ' <i class="fh-c" title="Captain"><span class="sr-only">Captain</span><span aria-hidden="true">C</span></i>' : ''}</b><span class="fh-fx">${esc(p.fx)}</span></span>
+    <span class="fh-pr">${money(p.price)}</span>${ptsCell(p)}</li>`;
+}
+function benchLine(team) {
+  const names = (team.bench || []).map(b => `<li>${esc(b.name)}${b.team ? ` <span class="fh-bt">${esc(b.team)}</span>` : ''}${b.note ? ` <span class="fh-bt">${esc(b.note)}</span>` : ''}</li>`).join('');
+  return `<div class="fh-bench"><span class="c-k">BENCH</span><ul>${names}</ul></div>${team.benchNote ? `<p class="fh-benchnote">${esc(team.benchNote)}</p>` : ''}`;
+}
+function teamCard(team, who, diffKeys) {
+  const act = actualTotal(team);
+  const total = has(act)
+    ? `<div class="fh-tot fh-tot-gold"><span class="c-k">SCORED</span><b>${act}</b><span class="c-s">predicted ${pts(team.predicted)}</span></div>`
+    : `<div class="fh-tot"><span class="c-k">PREDICTED</span><b>${team.predictedApprox ? '~' : ''}${pts(team.predicted)}</b><span class="c-s">FPL points, captain counted twice</span></div>`;
+  const cap = captainOf(team);
+  return `<article class="pc pc-${who === 'coach' ? 'ai' : 'simon'} fh-team" aria-label="${esc(team.label)}'s team">
+    <header class="pc-head"><span class="fh-who"><img src="/img/${who === 'coach' ? 'fpl.png' : 'simon_avatar.webp'}" alt="" width="28" height="28"><span class="label">${esc(team.label)}</span></span><span class="oc-status k-none">${esc(team.formation)}</span></header>
+    ${total}
+    <p class="fh-built">${esc(team.built)}${cap ? ` Captain: ${esc(cap.name)}.` : ''}</p>
+    <ol class="fh-rows">${team.players.map(p => row(p, diffKeys, who)).join('')}</ol>
+    ${benchLine(team)}
+  </article>`;
+}
+function side(p, who, label) {
+  if (!p) return `<div class="fh-side fh-side-${who}"><span class="c-k">${label}</span><p class="fh-none">Same position, no change.</p></div>`;
+  const big = has(p.actual)
+    ? `<span class="fh-sn fh-sn-gold"><span class="c-k">SCORED</span><b>${p.actual}</b><span class="c-s">predicted ${pts(p.predicted)}</span></span>`
+    : `<span class="fh-sn"><span class="c-k">PREDICTED</span><b>${pts(p.predicted)}</b><span class="c-s">FPL points</span></span>`;
+  return `<div class="fh-side fh-side-${who}"><span class="c-k">${label}</span>
+    <span class="fh-sp">${disc(p.team)}<span class="fh-id"><b class="fh-nm">${esc(p.name)}</b><span class="fh-fx">${esc(p.fx)}</span><span class="fh-pr2">${money(p.price)}</span></span></span>${big}</div>`;
+}
+function diffCards(diffs) {
+  return diffs.map((d, i) => `<article class="pc fh-vote" aria-label="Difference ${i + 1} of ${diffs.length}">
+    <header class="pc-head"><span class="label">${i + 1} OF ${diffs.length}</span><span class="oc-status k-none">${POS_WORD[d.pos] || esc(d.pos)}</span></header>
+    <div class="fh-vs">${side(d.coach, 'ai', 'THE COACH')}<span class="fh-v" aria-hidden="true">v</span>${side(d.simon, 'simon', 'SIMON')}</div>
+    ${d.note ? `<p class="pc-why">${esc(d.note)}</p>` : ''}
+  </article>`).join('');
+}
+function ctaBlock() {
+  const ios = `<a class="btn btn-primary" data-store="ios" data-ev="app_click" data-app="fpl_ios" href="${IOS_URL}" target="_blank" rel="noopener"><span>APP STORE</span></a>`;
+  const and = `<a class="btn btn-ghost" data-store="android" data-ev="app_click" data-app="fpl_android" href="${PLAY_URL}" target="_blank" rel="noopener"><span>GOOGLE PLAY</span></a>`;
+  const btns = SIDE === 'ios' ? ios : SIDE === 'android' ? and : ios + and;
+  return `<aside class="fh-cta" aria-label="FPL Coach AI">
+    <img class="fh-cta-ic" src="/img/fpl.png" alt="" width="48" height="48">
+    <p class="fh-cta-t"><b>Built with FPL Coach AI.</b> Build your own Free Hit team free.</p>
+    <div class="fh-cta-b${SIDE === 'desktop' ? '' : ' is-one'}">${btns}</div>
+  </aside>`;
+}
+const shareIc = '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function render() {
+  const el = $('freehit'), w = W;
+  const { shared, differences } = compare(w);
+  const ck = new Set(differences.filter(d => d.coach).map(d => keyOf(d.coach)));
+  const sk = new Set(differences.filter(d => d.simon).map(d => keyOf(d.simon)));
+  const locked = new Date(w.deadline_utc) <= new Date();
+  el.innerHTML = `
+    <div class="sec-head"><h2 id="fh-h" class="h-sec">GW${w.gw} FREE HIT: THE COACH vs SIMON</h2>
+      <span class="oc-status ${locked ? 'k-none' : 'k-live'}">${locked ? 'TEAMS LOCKED' : 'DEADLINE ' + when(w.deadline_utc).toUpperCase() + ' GMT'}</span></div>
+    <p class="fh-lede">Same budget, same rules. 1 team built by the Coach, 1 built by Simon. <b>${shared.length} of 11 starters are the same</b>, so the vote comes down to ${differences.length} players.</p>
+    <p class="fh-budget"><span class="c-k">BUDGET</span><b>${money(w.budget)}</b><span>${esc(w.budgetNote || '')}</span></p>
+    <p class="fh-key"><span class="fh-ki"><span class="fh-sw fh-sw-same" aria-hidden="true"></span>Shaded rows: picked by both teams</span><span class="fh-ki"><span class="fh-sw fh-sw-diff" aria-hidden="true"></span>Bright edge: the ${differences.length} differences</span></p>
+    <div class="fh-teams">
+      <div class="fh-col">${teamCard(w.coach, 'coach', ck)}${ctaBlock()}</div>
+      <div class="fh-col">${teamCard(w.simon, 'simon', sk)}</div>
+    </div>
+    <div class="fh-diffs" id="fh-diffs">
+      <div class="sec-head"><h3 class="h-sec">THE ${differences.length} DIFFERENCES: <span class="fh-accent">YOU VOTE</span></h3></div>
+      ${w.story ? `<p class="fh-lede">${esc(w.story)}</p>` : ''}
+      <div class="fh-vgrid">${diffCards(differences)}</div>
+    </div>
+    <div class="pc fh-ballot" id="fh-ballot">
+      <div class="fh-ballot-t"><h3 class="label">CAST YOUR VOTE</h3><p>Vote in the comments on our YouTube video. Which team gets your Free Hit?</p></div>
+      <div class="fh-ballot-b">
+        <a class="btn btn-primary" id="fh-yt" data-ev="video_click" href="${YOUTUBE_URL}" target="_blank" rel="noopener"><span>VOTE ON YOUTUBE</span></a>
+        <button type="button" class="btn btn-ghost" id="fh-share" data-ev="share_click">${shareIc}<span>SHARE WITH MATES</span></button>
+      </div>
+      <p class="fh-msg" id="fh-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="fh-notes pc" id="fh-notes"><h3 class="label">HONEST NOTES</h3><ul>${(w.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
+  el.hidden = false;
+  document.querySelectorAll('#freehit [data-store]').forEach(a => { if (SIDE !== 'desktop' && a.dataset.store !== SIDE) a.remove(); });
+  $('fh-share').addEventListener('click', share);
+}
+
+async function share() {
+  const w = W, msg = $('fh-msg');
+  const url = 'https://ballandchain.si187apps.com/coach/#freehit';
+  const text = `GW${w.gw} Free Hit: the Coach v Simon. ${compare(w).shared.length} of 11 starters are the same. Which team gets your vote?`;
+  if (window.gtag) window.gtag('event', 'share_click', { network: typeof navigator.share === 'function' ? 'native' : 'copy_link', page: 'coach_freehit' });
+  if (typeof navigator.share === 'function') {
+    try { await navigator.share({ title: `GW${w.gw} Free Hit: The Coach v Simon`, text, url }); return; }
+    catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); msg.textContent = 'Link copied. Paste it to your mates.'; }
+  catch { msg.textContent = `Copy this link: ${url}`; }
+}
+
+SIDE = deviceStore(navigator.userAgent, navigator.platform, navigator.maxTouchPoints || 0);
+fetch('/data/freehit.json').then(r => r.json()).then(d => {
+  if (!isFreeHitFile(d)) return;
+  W = pickWeek(d);
+  if (W) render();
+}).catch(() => {});

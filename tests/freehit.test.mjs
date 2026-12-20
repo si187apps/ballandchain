@@ -1,0 +1,87 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { pickWeek, compare, computedTotal, captainOf, actualTotal, isFreeHitFile, YOUTUBE_URL, money } from "../js/freehit-core.js";
+
+const data = JSON.parse(readFileSync(new URL("../data/freehit.json", import.meta.url), "utf8"));
+const w = pickWeek(data);
+
+test("loads the GW17 week", () => {
+  assert.ok(isFreeHitFile(data));
+  assert.equal(w.gw, 17);
+  assert.equal(w.deadline_utc, "2026-12-26T11:00:00Z");
+  assert.equal(w.budget, 101.6);
+  assert.equal(pickWeek(data, 99).gw, 17, "unknown gw falls back to the newest");
+  assert.equal(pickWeek({ weeks: [] }), null);
+  assert.equal(pickWeek(null), null);
+});
+
+test("both teams are 3-4-3 with 11 starters and 4 on the bench", () => {
+  for (const t of [w.coach, w.simon]) {
+    const n = pos => t.players.filter(p => p.pos === pos).length;
+    assert.equal(t.players.length, 11);
+    assert.deepEqual([n("GK"), n("DEF"), n("MID"), n("FWD")], [1, 3, 4, 3]);
+    assert.equal(t.formation, "3-4-3");
+    assert.equal(t.bench.length, 4);
+  }
+});
+
+test("8 starters are shared and the 3 differences are keeper, Fernandes v Rogers, Gibbs-White v Wirtz", () => {
+  const c = compare(w);
+  assert.deepEqual(c.shared.sort(), ["Barry", "Bogle", "De Cuyper", "Gabriel", "Groß", "Haaland", "Thiago", "Ødegaard"]);
+  assert.equal(c.differences.length, 3);
+  assert.deepEqual(c.differences.map(d => [d.pos, d.coach.name, d.simon.name]),
+    [["GK", "Kinsky", "Verbruggen"], ["MID", "B.Fernandes", "Rogers"], ["MID", "Gibbs-White", "Wirtz"]]);
+  for (const d of c.differences) assert.ok(d.note.length > 20, d.coach.name + " has a note");
+});
+
+test("captain is Haaland for both teams", () => {
+  assert.equal(captainOf(w.coach).name, "Haaland");
+  assert.equal(captainOf(w.simon).name, "Haaland");
+  assert.equal(w.coach.players.filter(p => p.captain).length, 1);
+  assert.equal(w.simon.players.filter(p => p.captain).length, 1);
+});
+
+test("predicted totals match the players with the captain counted twice", () => {
+  assert.equal(w.coach.predicted, 62.7);
+  assert.equal(w.simon.predicted, 60);
+  assert.ok(Math.abs(computedTotal(w.coach) - w.coach.predicted) <= 0.15, String(computedTotal(w.coach)));
+  assert.equal(computedTotal(w.simon), 60.0);
+});
+
+test("shared players carry identical price, fixture and prediction in both teams", () => {
+  const byName = new Map(w.simon.players.map(p => [p.name, p]));
+  for (const p of w.coach.players) {
+    const s = byName.get(p.name);
+    if (!s) continue;
+    assert.deepEqual([s.price, s.fx, s.predicted, s.team, s.pos], [p.price, p.fx, p.predicted, p.team, p.pos], p.name);
+  }
+});
+
+test("actual points show only when present", () => {
+  assert.equal(actualTotal(w.coach), null);
+  const t = { players: [{ actual: 5, captain: true }, { actual: 2 }] };
+  assert.equal(actualTotal(t), 12);
+  assert.equal(actualTotal({ players: [{ predicted: 1 }], actual: 40 }), 40);
+});
+
+test("vote goes to the YouTube channel, no fake vote counts, no dashes or banned words in copy", () => {
+  assert.equal(YOUTUBE_URL, "https://www.youtube.com/@BallandChain187");
+  assert.equal(money(4.5), "£4.5m");
+  const raw = JSON.stringify(data);
+  assert.doesNotMatch(raw, /votes?":\s*\d/);
+  for (const s of [JSON.stringify(w.notes), JSON.stringify(w.diffNotes), w.story, w.budgetNote, w.coach.built, w.simon.built]) {
+    assert.doesNotMatch(s, /[—–]| - /);
+    assert.doesNotMatch(s, /\bsmall\b|guarantee/i);
+  }
+});
+
+test("coach page wires the section, scripts and tracked store links, with no betting", () => {
+  const h = readFileSync(new URL("../coach/index.html", import.meta.url), "utf8");
+  assert.match(h, /id="freehit"/);
+  assert.match(h, /\/js\/freehit\.js\?v=18/);
+  const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
+  assert.match(js, /IOS_URL/);
+  assert.match(js, /PLAY_URL/);
+  assert.doesNotMatch(js, /bet|gambl/i);
+});
