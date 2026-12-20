@@ -1,0 +1,84 @@
+{
+  "notes": "Our bet chains. Each tier is its own chain, one link per leg, and it lands only if every link holds. Tracked with a 10 pound stake at the best Oddschecker odds. Odds are a dated snapshot list: to add or update a price append an entry to oddsHistory, never edit an old one: {\"at\":\"2026-12-20T23:44:00Z\",\"fractional\":\"5/6\",\"decimal\":1.83,\"bookmaker\":\"Name\",\"source\":\"Oddschecker\"}. The site shows the latest entry and uses the last entry at or before kick-off for returns and profit or loss. If Oddschecker does not price a tier as one bet, leave oddsHistory empty and set oddsNote to the text to show. After the match set each leg result to true or false. status is derived from the legs by the site, never edit it by hand. Never edit or delete a bet once published.",
+  "bets": [
+    {
+      "id": "gw16-che-avl-banker",
+      "gw": 16,
+      "fixture": "che-avl",
+      "kickoff": "2026-12-21T20:00:00Z",
+      "tier": "banker",
+      "legs": [
+        {
+          "label": "Both teams to score",
+          "result": null
+        }
+      ],
+      "oddsHistory": [],
+      "oddsNote": null,
+      "stake": 10,
+      "status": "pending"
+    },
+    {
+      "id": "gw16-che-avl-hot",
+      "gw": 16,
+      "fixture": "che-avl",
+      "kickoff": "2026-12-21T20:00:00Z",
+      "tier": "hot",
+      "legs": [
+        {
+          "label": "Both teams to score",
+          "result": null
+        },
+        {
+          "label": "Over 2.5 goals",
+          "result": null
+        },
+        {
+          "label": "Nicolas Jackson (Villa) 1+ shot on target in the first half",
+          "result": null
+        },
+        {
+          "label": "Morgan Rogers (Chelsea) 1+ shot on target",
+          "result": null
+        }
+      ],
+      "oddsHistory": [],
+      "oddsNote": null,
+      "stake": 10,
+      "status": "pending"
+    },
+    {
+      "id": "gw16-che-avl-long",
+      "gw": 16,
+      "fixture": "che-avl",
+      "kickoff": "2026-12-21T20:00:00Z",
+      "tier": "long",
+      "legs": [
+        {
+          "label": "Both teams to score",
+          "result": null
+        },
+        {
+          "label": "Over 2.5 goals",
+          "result": null
+        },
+        {
+          "label": "Nicolas Jackson (Villa) 1+ shot on target in the first half",
+          "result": null
+        },
+        {
+          "label": "Morgan Rogers (Chelsea) 1+ shot on target",
+          "result": null
+        },
+        {
+          "label": "Draw",
+          "result": null
+        }
+      ],
+      "oddsHistory": [],
+      "oddsNote": null,
+      "stake": 10,
+      "status": "pending"
+    }
+  ]
+}

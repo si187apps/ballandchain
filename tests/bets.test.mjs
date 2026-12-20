@@ -1,0 +1,96 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { betStatus, legStates, decimalOdds, fractionText, settledOdds, returns, profit, totals, money, signedMoney, isBetsFile } from "../js/bets-core.js";
+
+const data = JSON.parse(readFileSync(new URL("../data/bets.json", import.meta.url), "utf8"));
+const by = t => data.bets.find(b => b.tier === t);
+const H = (...e) => e.map(([at, f, dec, bk]) => ({ at, fractional: f, decimal: dec, bookmaker: bk, source: "Oddschecker" }));
+const mk = (results, extra = {}) => ({ stake: 10, kickoff: "2026-12-21T20:00:00Z", oddsHistory: [], legs: results.map(r => ({ label: "x", result: r })), ...extra });
+
+test("data: Simon's bets, 1 / 4 / 5 links, long shot is the hot legs plus a draw", () => {
+  assert.ok(isBetsFile(data));
+  assert.equal(data.bets.length, 3);
+  assert.deepEqual(data.bets.map(b => b.tier), ["banker", "hot", "long"]);
+  assert.deepEqual(data.bets.map(b => b.legs.length), [1, 4, 5]);
+  assert.deepEqual(by("banker").legs.map(l => l.label), ["Both teams to score"]);
+  assert.deepEqual(by("hot").legs.map(l => l.label), [
+    "Both teams to score", "Over 2.5 goals",
+    "Nicolas Jackson (Villa) 1+ shot on target in the first half", "Morgan Rogers (Chelsea) 1+ shot on target"]);
+  assert.deepEqual(by("long").legs.map(l => l.label), [...by("hot").legs.map(l => l.label), "Draw"]);
+  for (const b of data.bets) {
+    assert.equal(b.gw, 16); assert.equal(b.fixture, "che-avl"); assert.equal(b.kickoff, "2026-12-21T20:00:00Z");
+    assert.equal(b.stake, 10); assert.deepEqual(b.oddsHistory, []); assert.equal(b.oddsNote, null);
+    assert.equal(b.status, "pending"); assert.ok(b.legs.every(l => l.result === null)); assert.equal(betStatus(b), "pending");
+  }
+});
+
+test("status: any false = lost, all true = landed, otherwise pending", () => {
+  assert.equal(betStatus(mk([true, true, true])), "landed");
+  assert.equal(betStatus(mk([true, false, null])), "lost");
+  assert.equal(betStatus(mk([null, false])), "lost");
+  assert.equal(betStatus(mk([true, null, true])), "pending");
+  assert.equal(betStatus(mk([null])), "pending");
+  assert.equal(betStatus(mk([])), "pending");
+});
+
+test("link states: first false snaps the chain and everything after goes dark", () => {
+  assert.deepEqual(legStates(mk([true, null, null]).legs), ["gold", "cyan", "cyan"]);
+  assert.deepEqual(legStates(mk([true, false, true, null]).legs), ["gold", "snap", "dark", "dark"]);
+});
+
+test("odds parse: decimal numbers, decimal strings, fractions, nothing", () => {
+  assert.equal(decimalOdds(4.5), 4.5); assert.equal(decimalOdds("4.5"), 4.5); assert.equal(decimalOdds("7/2"), 4.5);
+  assert.equal(decimalOdds(null), null); assert.equal(decimalOdds(""), null); assert.equal(decimalOdds(1), null); assert.equal(decimalOdds("x"), null);
+  assert.equal(fractionText(4.5), "7/2"); assert.equal(fractionText(2), "1/1"); assert.equal(fractionText(1.8333), "5/6"); assert.equal(fractionText(null), null);
+});
+
+test("returns and P/L use the last price at or before kick-off", () => {
+  const h = H(["2026-12-20T23:44:00Z", "5/6", 1.83, "A"], ["2026-12-21T18:00:00Z", "7/2", 4.5, "B"], ["2026-12-21T21:00:00Z", "10/1", 11, "C"]);
+  assert.equal(settledOdds(mk([true], { oddsHistory: h })).bookmaker, "B", "a price after kick-off never counts");
+  const landed = mk([true, true], { oddsHistory: h });
+  assert.equal(returns(landed), 45); assert.equal(profit(landed), 35);
+  assert.equal(returns(mk([true], { oddsHistory: H(["2026-12-20T23:44:00Z", "5/6", 1.83, "A"]) })), 18.3);
+  assert.equal(returns(mk([true], { oddsHistory: H(["2026-12-20T23:44:00Z", "7/2", null, "A"]) })), 45, "fraction alone is enough");
+  assert.equal(profit(mk([false], { oddsHistory: h })), -10);
+  assert.equal(profit(mk([null], { oddsHistory: h })), 0);
+  assert.equal(returns(mk([true])), null); assert.equal(profit(mk([true])), null);
+  assert.equal(money(45), "£45"); assert.equal(money(33.3), "£33.30"); assert.equal(signedMoney(35), "+£35"); assert.equal(signedMoney(-10), "-£10"); assert.equal(signedMoney(0), "£0");
+});
+
+test("running totals", () => {
+  const t = totals([mk([true], { oddsHistory: H(["2026-12-20T23:44:00Z", "2/1", 3, "A"]) }), mk([false], { oddsHistory: H(["2026-12-20T23:44:00Z", "4/1", 5, "A"]) }), mk([null])]);
+  assert.deepEqual(t, { placed: 3, landed: 1, lost: 1, pending: 1, staked: 30, returned: 30, profit: 10, complete: true });
+  const p = totals(data.bets);
+  assert.equal(p.placed, 3); assert.equal(p.pending, 3); assert.equal(p.staked, 30); assert.equal(p.returned, 0); assert.equal(p.profit, 0); assert.equal(p.complete, true);
+  assert.equal(totals([mk([true])]).complete, false, "landed with no odds recorded cannot give a profit figure");
+});
+
+test("odds render: pending, note, single snapshot, updated snapshot", async () => {
+  globalThis.document = { getElementById: () => null };
+  globalThis.fetch = () => new Promise(() => {});
+  const { oddsLine, betHTML } = await import("../js/bets.js");
+  assert.equal(oddsLine(by("hot")), "Odds at publication: added shortly");
+  const h = betHTML(by("hot"));
+  assert.match(h, /Odds at publication: added shortly/); assert.match(h, /Pending/); assert.doesNotMatch(h, /returns/);
+  assert.equal((h.match(/class="lk lk-cyan"/g) || []).length, 4);
+  assert.equal(oddsLine({ ...by("long"), oddsNote: "Not priced as one bet on Oddschecker" }), "Not priced as one bet on Oddschecker");
+  const one = { ...by("banker"), oddsHistory: H(["2026-12-20T23:44:00Z", "5/6", 1.83, "Bet365"]) };
+  assert.equal(oddsLine(one), "Best odds 5/6 at Bet365, as of 23:44, 20 Dec. £10 returns £18.30.");
+  const two = { ...by("banker"), oddsHistory: H(["2026-12-20T23:44:00Z", "5/6", 1.83, "Bet365"], ["2026-12-21T18:00:00Z", "7/4", 2.75, "Betfred"]) };
+  assert.equal(oddsLine(two), "Best odds 7/4 at Betfred. Updated 18:00, 21 Dec. First price 5/6 at Bet365, as of 23:44, 20 Dec. £10 returns £27.50.");
+});
+
+test("pages carry the section, the 18+ line with the BeGambleAware link, and no banned wording", () => {
+  for (const f of ["../index.html", "../record/index.html"]) {
+    const h = readFileSync(new URL(f, import.meta.url), "utf8");
+    assert.match(h, /18\+ \| Gamble responsibly \| <a href="https:\/\/www\.begambleaware\.org\/"[^>]*>BeGambleAware\.org<\/a>/, f);
+    assert.match(h, /\/js\/bets\.js\?v=21/, f);
+    assert.doesNotMatch(h, /guarantee/i, f);
+  }
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(home, /OUR BETS: CHELSEA V VILLA, MON 8PM/);
+  assert.ok(home.indexOf('id="bets-home"') > home.indexOf('class="ourchain"'));
+  assert.ok(home.indexOf('id="bets-home"') < home.indexOf('class="simon"'));
+  assert.match(readFileSync(new URL("../record/index.html", import.meta.url), "utf8"), /BET CHAINS/);
+});

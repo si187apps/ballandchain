@@ -1,6 +1,6 @@
-import { TEAM } from './core.js?v=20';
-import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=20';
-import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=20';
+import { TEAM } from './core.js?v=21';
+import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=21';
+import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=21';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const has = v => typeof v === 'number' && Number.isFinite(v);
