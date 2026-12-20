@@ -13,7 +13,7 @@
           "result": null
         }
       ],
-      "oddsHistory": [],
+      "oddsHistory": [{"at":"2026-12-20T23:50:00Z","fractional":"1/2","decimal":1.5,"bookmaker":"bet365","source":"Oddschecker"}],
       "oddsNote": null,
       "stake": 10,
       "status": "pending"
@@ -43,7 +43,7 @@
         }
       ],
       "oddsHistory": [],
-      "oddsNote": null,
+      "oddsNote": "Not priced as one bet on Oddschecker, and Jackson first-half shots on target is not listed. Leg prices as of 23:50, 20 Dec: both teams to score and over 2.5 goals 3/4 (William Hill), Rogers 1+ shot on target 5/12 (Unibet).",
       "stake": 10,
       "status": "pending"
     },
@@ -76,7 +76,7 @@
         }
       ],
       "oddsHistory": [],
-      "oddsNote": null,
+      "oddsNote": "Not priced as one bet on Oddschecker, and Jackson first-half shots on target is not listed. Leg prices as of 23:50, 20 Dec: both teams to score and over 2.5 goals 3/4 (William Hill), Rogers 1+ shot on target 5/12 (Unibet), draw 14/5 (bet365).",
       "stake": 10,
       "status": "pending"
     }

@@ -20,7 +20,7 @@ test("data: Simon's bets, 1 / 4 / 5 links, long shot is the hot legs plus a draw
   assert.deepEqual(by("long").legs.map(l => l.label), [...by("hot").legs.map(l => l.label), "Draw"]);
   for (const b of data.bets) {
     assert.equal(b.gw, 16); assert.equal(b.fixture, "che-avl"); assert.equal(b.kickoff, "2026-12-21T20:00:00Z");
-    assert.equal(b.stake, 10); assert.deepEqual(b.oddsHistory, []); assert.equal(b.oddsNote, null);
+    assert.equal(b.stake, 10); assert.ok(Array.isArray(b.oddsHistory)); assert.ok(b.oddsHistory.length || b.oddsNote, "every bet shows a price or a note");
     assert.equal(b.status, "pending"); assert.ok(b.legs.every(l => l.result === null)); assert.equal(betStatus(b), "pending");
   }
 });
@@ -70,8 +70,10 @@ test("odds render: pending, note, single snapshot, updated snapshot", async () =
   globalThis.document = { getElementById: () => null };
   globalThis.fetch = () => new Promise(() => {});
   const { oddsLine, betHTML } = await import("../js/bets.js");
-  assert.equal(oddsLine(by("hot")), "Odds at publication: added shortly");
-  const h = betHTML(by("hot"));
+  const pend = { ...by("hot"), oddsHistory: [], oddsNote: null };
+  assert.equal(oddsLine(pend), "Odds at publication: added shortly");
+  assert.equal(oddsLine(by("banker")), "Best odds 1/2 at bet365, as of 23:50, 20 Dec. £10 returns £15.");
+  const h = betHTML(pend);
   assert.match(h, /Odds at publication: added shortly/); assert.match(h, /Pending/); assert.doesNotMatch(h, /returns/);
   assert.equal((h.match(/class="lk lk-cyan"/g) || []).length, 4);
   assert.equal(oddsLine({ ...by("long"), oddsNote: "Not priced as one bet on Oddschecker" }), "Not priced as one bet on Oddschecker");
