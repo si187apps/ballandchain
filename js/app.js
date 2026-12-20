@@ -1,6 +1,6 @@
-import './install.js?v=15';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=15';
-import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=15';
+import './install.js?v=16';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=16';
+import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=16';
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const PAGE = document.body.dataset.page;
@@ -156,7 +156,10 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && W1
 // ---- share ----
 const EM = { exact:'🟨', result:'🟦', miss:'⬛', open:'⬜' };
 const CH = { gold:'🔗', cyan:'⬜', snap:'💥', dark:'⬛' };
-const linkFor = legs => `si187apps.com/?c=${shareCode(legs)}`;
+const SITE = 'ballandchain.si187apps.com';
+const YOUTUBE_URL = 'https://www.youtube.com/@BallandChain187';
+const TIKTOK_URL = 'https://www.tiktok.com/@ballandchain187';   // change here if the handle changes
+const linkFor = legs => `${SITE}/?c=${shareCode(legs)}`;
 function shareText(who, legs) {
   const s = chainSummary(legs), t = tally(D.weeks);
   return (who === 'us' ? [
@@ -178,12 +181,35 @@ function fitFrames() {
   document.querySelectorAll('.frame').forEach(fr => { const ifr = fr.querySelector('iframe'); const w = fr.classList.contains('frame-og') ? 1200 : 1080;
     ifr.style.transform = `scale(${fr.clientWidth / w})`; });
 }
+const legsFor = who => who === 'us' ? byId(W16.chain) : yourLegs();
+// Phones: hand the text and link to the native share sheet. The chain card is plain HTML in an
+// iframe (no canvas or PNG export exists), so we share text + url only and never attach a file.
+async function nativeShare(who) {
+  const legs = legsFor(who);
+  if (!legs.length) { openYours(true); return; }
+  if (typeof navigator.share !== 'function') return openShare(who);
+  const url = `https://${linkFor(legs)}`;
+  const text = shareText(who, legs).split('\n').slice(0, -1).join('\n');
+  try {
+    await navigator.share({ title: 'Ball and Chain GW16', text, url });
+    if (window.gtag) window.gtag('event', 'slip_shared', { gw: 16, who, via: 'native' });
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;   // the visitor closed the share sheet
+    openShare(who);
+  }
+}
 function openShare(who) {
-  const legs = who === 'us' ? byId(W16.chain) : yourLegs();
+  const legs = legsFor(who);
   if (!legs.length) { openYours(true); return; }
   $('sh-who').textContent = who === 'us' ? 'OUR CHAIN' : 'YOUR CHAIN';
   $('grid-text').textContent = shareText(who, legs);
   $('wa-code').textContent = shareCode(legs);
+  const enc = encodeURIComponent, full = `https://${linkFor(legs)}`, msg = shareText(who, legs);
+  $('sn-wa').href = `https://wa.me/?text=${enc(msg)}`;
+  $('sn-x').href = `https://twitter.com/intent/tweet?text=${enc(msg)}`;
+  $('sn-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(full)}`;
+  $('sn-yt').href = YOUTUBE_URL; $('sn-tt').href = TIKTOK_URL;
+  $('copy-link').dataset.url = full;
   $('f-og').src = cardSrc('og', who, legs); $('f-story').src = cardSrc('story', who, legs);
   $('sheet').hidden = false; document.body.classList.add('noscroll'); fitFrames();
   $('copy-msg').textContent = 'Pastes into WhatsApp, X and iMessage.';
@@ -237,13 +263,14 @@ function renderCard() {
     <div class="chain cd-chain">${chainHTML(legs)}</div>
     <p class="cd-status k-${s.kind}">${s.txt}</p>
     ${fmt === 'story' ? stats + `<p class="cd-bench">US <b>${t.right}</b> · ALWAYS BACK THE HOME SIDE <b>${t.home}</b> · SAME ${t.graded} GAMES</p><p class="cd-cta">CAN YOU BEAT IT?</p>` : `<p class="cd-season">SEASON <b>${t.right}/${t.graded}</b> RIGHT · <b>${t.exact}</b> EXACT · <b>${t.miss}</b> MISSED</p>`}
-    <p class="cd-url">si187apps.com/ballandchain</p></div>`;
+    <p class="cd-url">ballandchain.si187apps.com</p></div>`;
 }
 
 // ---- boot ----
 document.addEventListener('click', e => {
   const a = e.target.closest('.add'); if (a) { const id = a.dataset.id; picks = picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id]; if (window.gtag) window.gtag('event', 'slip_built', { gw: 16, picks: picks.length }); renderDays(); renderYours(); const b = document.querySelector(`.add[data-id="${id}"]`); b && b.focus({ preventScroll:true }); return; }
-  const sh = e.target.closest('[data-share]'); if (sh) return openShare(sh.dataset.share);
+  const sh = e.target.closest('[data-share]'); if (sh) return nativeShare(sh.dataset.share);
+  const nw = e.target.closest('[data-net]'); if (nw && window.gtag) window.gtag('event', 'share_click', { network: nw.dataset.net });
   if (e.target.closest('[data-close]')) return closeShare();
   const ev = e.target.closest('[data-ev]'); if (ev && window.gtag) window.gtag('event', ev.dataset.ev, { gw: 16, app: ev.dataset.app || undefined });
 });
@@ -266,5 +293,6 @@ fetch(BASE + 'data/record.json').then(r => r.json()).then(d => {
   $('dock').addEventListener('click', () => { if (!picks.length) $('add-ours').click(); else openYours(true); });
   $('yc-close').addEventListener('click', () => openYours(false));
   new IntersectionObserver(([e]) => document.body.classList.toggle('dock-on', !e.isIntersecting), { rootMargin: '0px 0px -40% 0px' }).observe(document.querySelector('.ourchain'));
+  $('copy-link').addEventListener('click', async () => { if (window.gtag) window.gtag('event', 'share_click', { network: 'copy_link' }); try { await navigator.clipboard.writeText($('copy-link').dataset.url); $('copy-msg').textContent = 'Copied'; } catch { $('copy-msg').textContent = 'Could not copy. Select the link in the message above.'; } });
   $('copy-text').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('grid-text').textContent); $('copy-msg').textContent = 'Copied. Paste it in the group chat.'; } catch { $('copy-msg').textContent = 'Select the text above to copy it.'; } });
 });

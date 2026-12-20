@@ -1,4 +1,4 @@
-import { installMode } from './install-core.js?v=15';
+import { installMode, showSaveStrip, DISMISS_KEY } from './install-core.js?v=16';
 
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const MODE = installMode(navigator.userAgent, navigator.platform, navigator.maxTouchPoints || 0, standalone);
@@ -13,7 +13,7 @@ const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const PHONE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
-let deferred = null, btn = null;
+let deferred = null, btn = null, strip = null;
 
 function mount() {
   const host = document.querySelector('.foot-in');
@@ -26,6 +26,27 @@ function mount() {
   btn = wrap.firstElementChild;
   wrap.hidden = MODE === 'android';        // Android waits for the browser to offer the install
   btn.addEventListener('click', onClick);
+  mountStrip();
+}
+
+// ---- the neon strip under the header (phones and tablets only, via CSS) ----
+function dismissedAt() { try { return localStorage.getItem(DISMISS_KEY); } catch { return null; } }
+function mountStrip() {
+  const top = document.querySelector('header.top');
+  if (!top || strip) return;
+  if (!showSaveStrip({ mode: MODE, standalone, dismissedAt: dismissedAt(), now: Date.now() })) return;
+  strip = document.createElement('div');
+  strip.className = 'save-strip';
+  strip.setAttribute('role', 'region');
+  strip.setAttribute('aria-label', 'Save Ball and Chain to your phone');
+  strip.innerHTML = `<div class="wrap save-in">${PHONE}<p class="save-t">Save Ball and Chain to your phone</p><button type="button" class="btn btn-primary save-go" data-ev="save_phone">SAVE</button><button type="button" class="icon-btn save-x" aria-label="Dismiss"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>`;
+  strip.hidden = MODE === 'android' && !deferred;   // Android: only once the browser offers the install
+  top.after(strip);
+  strip.querySelector('.save-go').addEventListener('click', onClick);
+  strip.querySelector('.save-x').addEventListener('click', () => {
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch {}
+    strip.hidden = true;
+  });
 }
 
 function sheet() {
@@ -59,15 +80,15 @@ async function onClick() {
   }
   if (MODE === 'android' && deferred) {
     const e = deferred; deferred = null;
-    btn.parentElement.hidden = true;
+    btn.parentElement.hidden = true; if (strip) strip.hidden = true;
     try { await e.prompt(); await e.userChoice; } catch {}
   }
 }
 
 if (MODE !== 'none') {
   if (MODE === 'android') {
-    addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; mount(); if (btn) btn.parentElement.hidden = false; });
-    addEventListener('appinstalled', () => { deferred = null; if (btn) btn.parentElement.hidden = true; });
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; mount(); if (btn) btn.parentElement.hidden = false; if (strip) strip.hidden = false; });
+    addEventListener('appinstalled', () => { deferred = null; if (btn) btn.parentElement.hidden = true; if (strip) strip.hidden = true; });
   } else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 }

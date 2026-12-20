@@ -8,3 +8,14 @@ export function installMode(ua = '', platform = '', touchPoints = 0, standalone 
   if (/Android/i.test(ua)) return 'android';
   return 'none';
 }
+
+// The save-to-phone strip: shown on phones and tablets only, never when installed, and not for
+// 30 days after the visitor dismissed it. `mode` comes from installMode(); desktop is 'none'.
+export const DISMISS_DAYS = 30;
+export const DISMISS_KEY = 'bc_save_dismissed';
+export function showSaveStrip({ mode = 'none', standalone = false, dismissedAt = null, now = Date.now() } = {}) {
+  if (standalone || (mode !== 'ios' && mode !== 'android')) return false;
+  const t = Number(dismissedAt);
+  if (dismissedAt != null && Number.isFinite(t) && t > 0 && now - t < DISMISS_DAYS * 86400000) return false;
+  return true;
+}
