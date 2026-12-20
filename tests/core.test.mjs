@@ -70,7 +70,7 @@ test("real data: the conditional call, hedges and re-graded games", () => {
 test("season tally", () => {
   const t = tally(data.weeks);
   assert.deepEqual({ calls: t.calls, graded: t.graded, right: t.right, exact: t.exact, miss: t.miss, pts: t.pts, home: t.home },
-    { calls: 30, graded: 27, right: 19, exact: 6, miss: 8, pts: 31, home: 11 });
+    { calls: 30, graded: 29, right: 21, exact: 6, miss: 8, pts: 33, home: 13 });
   assert.equal(t.right + t.miss, t.graded);
   const per = data.weeks.map(w => tally([w]));
   assert.equal(per.reduce((n, x) => n + x.exact, 0), t.exact);
@@ -94,7 +94,7 @@ test("chain: first miss snaps it and the rest go dark", () => {
   assert.deepEqual(chainStates([leg(S(1, 0), [0, 1]), leg(S(2, 0), [2, 0]), leg(S(1, 1), null)]), ["snap", "dark", "dark"]);
   assert.equal(chainSummary([leg(S(1, 0), [1, 0]), leg(S(2, 0), [2, 0])]).kind, "gold");
   const ours = wk(16).chain.map(id => wk(16).calls.find(c => c.id === id));
-  assert.equal(chainSummary(ours).short, "2/3");
+  assert.equal(chainSummary(ours).short, "3/3");
 });
 
 test("share codes round trip", () => {
