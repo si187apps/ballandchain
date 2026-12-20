@@ -28,14 +28,14 @@ test("legView: pick, fixture, state word and full time or kick-off line", () => 
   const won = legView(call("mci-hul"), "gold");
   assert.equal(won.pick, "MCI WIN"); assert.equal(won.fixture, "MCI v HUL");
   assert.equal(won.word, "LANDED"); assert.equal(won.line, "FT 2-1"); assert.equal(won.tone, "gold");
-  const open = legView(call("ars-mun"), "cyan");
+  const open = legView({ ...call("ars-mun"), ft: null }, "cyan");
   assert.equal(open.word, "TO PLAY"); assert.equal(open.line, "SUN 16:30");
   assert.equal(legView(call("bre-new"), "snap").word, "SNAPPED");
   assert.equal(legView(call("mci-hul"), "dark").word, "DARK");
 });
 
 test("legView: a live overlay shows WINNING / LOSING or the feed's full time", () => {
-  const c = call("ars-mun");
+  const c = { ...call("ars-mun"), ft: null };
   assert.deepEqual((({ word, line, tone }) => ({ word, line, tone }))(legView(c, "cyan", { score: [1, 0], final: false, word: "WINNING", tone: "win", kind: "result" })), { word: "WINNING", line: "LIVE 1-0", tone: "gold" });
   assert.deepEqual((({ word, line, tone }) => ({ word, line, tone }))(legView(c, "cyan", { score: [0, 1], final: true, word: "MISS", tone: "lose", kind: "miss" })), { word: "SNAPPED", line: "FT 0-1", tone: "snap" });
   // an official result always wins over the overlay
@@ -43,7 +43,7 @@ test("legView: a live overlay shows WINNING / LOSING or the feed's full time", (
 });
 
 test("cardModel: our chain, real GW16 data", () => {
-  const legs = legsFromParam(W16.chain.join(","), W16.calls);
+  const legs = legsFromParam(W16.chain.join(","), W16.calls).map(l => l.id === "ars-mun" ? { ...l, ft: null } : l); // ARS treated as unplayed so the test does not depend on live results
   const m = cardModel({ who: "us", legs, weeks: data.weeks, gw: 16 });
   const t = tally(data.weeks);
   assert.equal(m.title, "GW16"); assert.equal(m.who, "OUR CHAIN"); assert.equal(m.label, "OUR 3-LINK CHAIN");
@@ -92,7 +92,7 @@ test("copy rules: no dashes as punctuation, never 'small' in card text", () => {
 });
 
 test("cardModel: a game at full time on the live feed lands the link and the status agrees", () => {
-  const legs = legsFromParam(W16.chain.join(","), W16.calls);
+  const legs = legsFromParam(W16.chain.join(","), W16.calls).map(l => l.id === "ars-mun" ? { ...l, ft: null } : l); // ARS treated as unplayed so the test does not depend on live results
   const m = cardModel({ who: "us", legs, weeks: data.weeks, live: { "ars-mun": { score: [3, 2], final: true, kind: "result", word: "RESULT", tone: "win" } } });
   assert.deepEqual(m.legs.map(l => l.state), ["gold", "gold", "gold"]);
   assert.equal(m.legs[2].line, "FT 3-2"); assert.equal(m.status.txt, "CHAIN LANDED · 3 OF 3");
