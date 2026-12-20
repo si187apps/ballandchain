@@ -1,0 +1,6 @@
+{
+ "_note": "Simon's picks per gameweek, by player name and team code, exactly as he says them in the preview video. Never fill these in for him, and never put real picks in this committed file until he has said them. Each weeks[] entry is {\"gw\":17,\"captain\":{\"name\":\"Haaland\",\"team\":\"MCI\"},\"differentials\":[{\"name\":\"..\",\"team\":\"..\"} x3]}. An optional \"actual\" on any pick overrides the Coach file's points. With weeks empty the page shows the Coach alone. currentGw is where the page starts looking for Coach files: it shows the newest one published around it. firstGw is the first gameweek Simon takes part.",
+ "currentGw": 17,
+ "firstGw": 17,
+ "weeks": []
+}

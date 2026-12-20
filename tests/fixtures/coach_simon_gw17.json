@@ -1,0 +1,8 @@
+{
+ "_note": "TEST FIXTURE ONLY. Not Simon's real picks. Used by tests/coach.test.mjs and the UX screenshots to prove the side by side layout.",
+ "currentGw": 17,
+ "firstGw": 17,
+ "weeks": [
+  { "gw": 17, "captain": { "name": "Saka", "team": "ARS" }, "differentials": [ { "name": "Mateta", "team": "CRY" }, { "name": "Neto", "team": "CHE" }, { "name": "McGinn", "team": "AVL" } ] }
+ ]
+}

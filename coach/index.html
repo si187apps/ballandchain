@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>View from the Coach | Simon v FPL Coach AI | Ball and Chain</title>
+<meta name="description" content="FPL Coach AI's captain and differentials for the next gameweek, how its picks did last week, and Simon's own picks against it. Graded on real FPL points.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ballandchain.si187apps.com/coach/">
+<link rel="icon" href="/img/channel_logo.jpg">
+<meta name="theme-color" content="#07090F">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ball and Chain">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ballandchain.si187apps.com/coach/">
+<meta property="og:site_name" content="si187 Apps">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="View from the Coach · Simon v FPL Coach AI">
+<meta property="og:description" content="The Coach's captain and differentials for the next gameweek, graded on real FPL points.">
+<meta property="og:image" content="https://ballandchain.si187apps.com/share/og-gw16.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@si187apps">
+<meta name="twitter:image" content="https://ballandchain.si187apps.com/share/og-gw16.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=13">
+<link rel="stylesheet" href="/assets/css/cookie-banner.css?v=2">
+</head>
+<body data-page="coach">
+<a class="skip" href="#picks">Skip to the picks</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Ball and Chain home"><span class="logo"><img src="/img/channel_logo.jpg" alt="" width="40" height="40"></span><span class="brand-t">BALL AND CHAIN</span></a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="/">GW16</a>
+      <a href="/record/">THE RECORD</a>
+      <a href="/coach/" aria-current="page">COACH</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero coach-hero" aria-labelledby="h1">
+  <div class="wrap hero-in co-in">
+    <div class="co-copy">
+      <p class="kicker"><span class="live-dot" aria-hidden="true"></span><span id="kicker">THE NEXT GAMEWEEK</span></p>
+      <h1 id="h1" class="title"><span>VIEW FROM</span><span>THE COACH</span></h1>
+      <p class="lede co-lede">The Coach is the AI inside our free FPL app. Here is who it backs for <span id="lede-gw">the next gameweek</span>, and how it did last week.</p>
+      <p class="byline"><img src="/img/simon_avatar_coach.webp" alt="" width="28" height="28"><span>Simon takes on the Coach every gameweek on <a data-ev="video_click" href="https://www.youtube.com/@BallandChain187/videos">@BallandChain187</a>.</span></p>
+    </div>
+    <figure class="simon" aria-hidden="true"><img src="/img/simon_cut_coach.webp" alt="" width="690" height="980"></figure>
+  </div>
+</section>
+
+<section class="record-strip vs-strip" aria-labelledby="vs-h" id="vs-strip" hidden>
+  <div class="wrap">
+    <div class="rs-head">
+      <h2 id="vs-h" class="label">SIMON v THE COACH <span class="muted">CAPTAIN HEAD TO HEAD</span></h2>
+    </div>
+    <div class="tally tally-4" id="vs-tally"></div>
+    <p class="bench" id="vs-rule">Each gameweek, the captain with more actual FPL points takes it. Level points is a draw.</p>
+  </div>
+</section>
+
+<main class="wrap co-main" id="picks" tabindex="-1">
+  <section class="co-sec" aria-labelledby="cap-h">
+    <div class="sec-head"><h2 id="cap-h" class="h-sec">CAPTAIN <span class="muted sm" id="cap-gw"></span></h2></div>
+    <div class="cap-grid" id="cap"></div>
+    <a class="more co-cta" id="cap-cta" data-ev="app_click" href="#app">Get the Coach's captain pick for your own squad<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="pd-line" id="cap-simon"></p>
+  </section>
+
+  <section class="co-sec" aria-labelledby="dif-h">
+    <div class="sec-head"><h2 id="dif-h" class="h-sec">DIFFERENTIALS <span class="muted sm">OWNED BY UNDER 10%</span></h2></div>
+    <div class="dif-grid" id="dif"></div>
+    <div id="dif-simon"></div>
+  </section>
+
+  <section class="co-sec" aria-labelledby="lw-h" id="lw-sec">
+    <div class="sec-head"><h2 id="lw-h" class="h-sec">LAST WEEK, HOW THE COACH DID <span class="muted sm" id="lw-gw"></span></h2></div>
+    <div id="lw"></div>
+  </section>
+
+  <section class="app-card" id="app" aria-labelledby="app-h" tabindex="-1">
+    <img class="app-ic" src="/img/fpl.png" alt="" width="72" height="72">
+    <div class="app-txt">
+      <h2 id="app-h" class="h-sec">FPL COACH AI</h2>
+      <p>Every Coach pick on this page comes from our free FPL app. Open it for captain picks, differentials and the reasons behind them, for your own squad.</p>
+    </div>
+    <div class="app-btns">
+      <a class="btn btn-primary" data-store="ios" data-ev="app_click" data-app="fpl_ios" href="https://apps.apple.com/app/apple-store/id6770571590?pt=113544812&amp;ct=bcsite&amp;mt=8" target="_blank" rel="noopener"><span>APP STORE</span></a>
+      <a class="btn btn-ghost" data-store="android" data-ev="app_click" data-app="fpl_android" href="https://play.google.com/store/apps/details?id=com.si187apps.fplcoachai&amp;referrer=utm_source%3Dbcsite%26utm_medium%3Dsocial%26utm_campaign%3Dorganic" target="_blank" rel="noopener"><span>GOOGLE PLAY</span></a>
+    </div>
+  </section>
+  <p class="fine co-fine" id="co-fine">Premier League players only. Predicted points and ownership come from FPL Coach AI and the official Fantasy Premier League data.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-brand" data-ev="video_click" href="https://www.youtube.com/@BallandChain187"><img src="/img/channel_logo.jpg" alt="" width="56" height="56"><span><b>@BallandChain187</b><small>New calls every gameweek on YouTube</small></span></a>
+    <p class="fine">Free to play, for fun. 18+. © 2026 SI187 Enterprises Ltd · <a href="https://si187apps.com">si187apps.com</a> · <a href="https://si187apps.com/privacy/">Privacy</a> · <a href="https://si187apps.com/terms/">Terms</a> · <a href="#" onclick="window.si187CookiePrefs &amp;&amp; window.si187CookiePrefs(); return false;">Cookie preferences</a></p>
+  </div>
+</footer>
+<script type="module" src="/js/coach.js?v=13"></script>
+<script src="/assets/js/cookie-banner.js"></script>
+</body>
+</html>

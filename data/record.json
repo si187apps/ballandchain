@@ -1,0 +1,570 @@
+{
+ "_source": "Calls: our own GW14, GW15 and GW16 preview videos, re-read from the transcripts. Results: official Fantasy Premier League API (fantasy.premierleague.com/api/fixtures/), pulled 20 Dec 2026 16:40 UK. Conditional call resolved from FPL event live data.",
+ "pulled": "2026-12-20T16:40:00Z",
+ "weeks": [
+  {
+   "gw": 14,
+   "published": "Fri 5 Dec, before the 11:00 FPL deadline",
+   "video": null,
+   "firstKickoff": "2026-12-05T12:30:00Z",
+   "calls": [
+    {
+     "h": "CHE",
+     "a": "LIV",
+     "ko": "2026-12-05T12:30:00Z",
+     "ft": [
+      3,
+      0
+     ],
+     "said": "2-1 Liverpool, or 3-1 Liverpool",
+     "call": {
+      "h": 1,
+      "a": 2
+     },
+     "alts": [
+      {
+       "h": 1,
+       "a": 3
+      }
+     ],
+     "picks": null
+    },
+    {
+     "h": "AVL",
+     "a": "CRY",
+     "ko": "2026-12-05T15:00:00Z",
+     "ft": [
+      3,
+      3
+     ],
+     "said": "Villa win",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "H"
+     ]
+    },
+    {
+     "h": "BOU",
+     "a": "HUL",
+     "ko": "2026-12-05T15:00:00Z",
+     "ft": [
+      0,
+      2
+     ],
+     "said": "Bournemouth win",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "H"
+     ]
+    },
+    {
+     "h": "LEE",
+     "a": "IPS",
+     "ko": "2026-12-05T15:00:00Z",
+     "ft": [
+      2,
+      1
+     ],
+     "said": "Leeds win",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "H"
+     ]
+    },
+    {
+     "h": "MUN",
+     "a": "COV",
+     "ko": "2026-12-05T16:35:00Z",
+     "ft": [
+      3,
+      1
+     ],
+     "said": "2-1 or 3-1 Man Utd",
+     "call": {
+      "h": 2,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 3,
+       "a": 1
+      }
+     ],
+     "picks": null
+    },
+    {
+     "h": "NFO",
+     "a": "BHA",
+     "ko": "2026-12-05T17:30:00Z",
+     "ft": [
+      0,
+      0
+     ],
+     "said": "1-1 or 0-0",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 0,
+       "a": 0
+      }
+     ],
+     "picks": null
+    },
+    {
+     "h": "BRE",
+     "a": "MCI",
+     "ko": "2026-12-05T20:00:00Z",
+     "ft": [
+      1,
+      1
+     ],
+     "said": "1-1 or 2-0, settled on 1-1",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 0
+      }
+     ],
+     "picks": null
+    },
+    {
+     "h": "EVE",
+     "a": "FUL",
+     "ko": "2026-12-06T14:00:00Z",
+     "ft": [
+      2,
+      2
+     ],
+     "said": "Draw, or an Everton win",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "D",
+      "H"
+     ]
+    },
+    {
+     "h": "NEW",
+     "a": "SUN",
+     "ko": "2026-12-06T14:00:00Z",
+     "ft": [
+      0,
+      1
+     ],
+     "said": "Newcastle win",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "H"
+     ]
+    },
+    {
+     "h": "TOT",
+     "a": "ARS",
+     "ko": "2026-12-06T16:30:00Z",
+     "ft": [
+      1,
+      1
+     ],
+     "said": "1-1",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [],
+     "picks": null
+    }
+   ]
+  },
+  {
+   "gw": 15,
+   "published": "Sat 12 Dec 08:00",
+   "video": "uI24JEpPHrs",
+   "firstKickoff": "2026-12-12T15:00:00Z",
+   "calls": [
+    {
+     "h": "FUL",
+     "a": "BRE",
+     "ko": "2026-12-12T15:00:00Z",
+     "ft": [
+      0,
+      2
+     ],
+     "said": "Draw, or a Brentford win",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "D",
+      "A"
+     ]
+    },
+    {
+     "h": "IPS",
+     "a": "NEW",
+     "ko": "2026-12-12T15:00:00Z",
+     "ft": [
+      0,
+      3
+     ],
+     "said": "Newcastle win",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "A"
+     ]
+    },
+    {
+     "h": "LIV",
+     "a": "LEE",
+     "ko": "2026-12-12T15:00:00Z",
+     "ft": [
+      0,
+      0
+     ],
+     "said": "1-1",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "h": "MCI",
+     "a": "CHE",
+     "ko": "2026-12-12T17:30:00Z",
+     "ft": [
+      3,
+      3
+     ],
+     "said": "2-2",
+     "call": {
+      "h": 2,
+      "a": 2
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "h": "ARS",
+     "a": "BOU",
+     "ko": "2026-12-13T14:00:00Z",
+     "ft": [
+      4,
+      1
+     ],
+     "said": "2-1 Arsenal, maybe 1-0, worst case 1-1",
+     "call": {
+      "h": 2,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 1,
+       "a": 0
+      },
+      {
+       "h": 1,
+       "a": 1
+      }
+     ],
+     "picks": null
+    },
+    {
+     "h": "BHA",
+     "a": "EVE",
+     "ko": "2026-12-13T14:00:00Z",
+     "ft": [
+      2,
+      1
+     ],
+     "said": "A low scoring draw, 0-0 or 1-1",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "D"
+     ]
+    },
+    {
+     "h": "SUN",
+     "a": "NFO",
+     "ko": "2026-12-13T14:00:00Z",
+     "ft": [
+      2,
+      2
+     ],
+     "said": "1-1",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "h": "COV",
+     "a": "AVL",
+     "ko": "2026-12-13T16:30:00Z",
+     "ft": [
+      0,
+      6
+     ],
+     "said": "Villa win",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "A"
+     ]
+    },
+    {
+     "h": "CRY",
+     "a": "MUN",
+     "ko": "2026-12-13T19:00:00Z",
+     "ft": [
+      2,
+      1
+     ],
+     "said": "1-1 or 2-1 Palace",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 1
+      }
+     ],
+     "picks": null
+    },
+    {
+     "h": "HUL",
+     "a": "TOT",
+     "ko": "2026-12-14T20:00:00Z",
+     "ft": [
+      2,
+      0
+     ],
+     "said": "A draw, 0-0 or 1-1",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "D"
+     ]
+    }
+   ]
+  },
+  {
+   "gw": 16,
+   "published": "Sat 19 Dec 09:14",
+   "video": "n9bWPUIKtbY",
+   "firstKickoff": "2026-12-19T12:30:00Z",
+   "calls": [
+    {
+     "id": "bre-new",
+     "h": "BRE",
+     "a": "NEW",
+     "ko": "2026-12-19T12:30:00Z",
+     "ft": [
+      1,
+      4
+     ],
+     "said": "1-1 draw, or 2-2 at a push",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 2
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "mci-hul",
+     "h": "MCI",
+     "a": "HUL",
+     "ko": "2026-12-19T15:00:00Z",
+     "ft": [
+      2,
+      1
+     ],
+     "said": "City win, 1-0 or 2-0",
+     "call": {
+      "h": 1,
+      "a": 0
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 0
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "bou-cov",
+     "h": "BOU",
+     "a": "COV",
+     "ko": "2026-12-19T15:00:00Z",
+     "ft": [
+      1,
+      1
+     ],
+     "said": "Bournemouth win",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "H"
+     ]
+    },
+    {
+     "id": "lee-ful",
+     "h": "LEE",
+     "a": "FUL",
+     "ko": "2026-12-19T15:00:00Z",
+     "ft": [
+      3,
+      0
+     ],
+     "said": "Draw (0-0 or 1-1), but a Leeds win if Calvert-Lewin starts",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "D"
+     ],
+     "cond": {
+      "if": "Calvert-Lewin starts",
+      "happened": true,
+      "applied": {
+       "picks": [
+        "H"
+       ],
+       "said": "Leeds win"
+      },
+      "evidence": "Calvert-Lewin started, played 90 minutes and scored 2 (official FPL data)."
+     }
+    },
+    {
+     "id": "liv-tot",
+     "h": "LIV",
+     "a": "TOT",
+     "ko": "2026-12-19T17:30:00Z",
+     "ft": [
+      2,
+      1
+     ],
+     "said": "Liverpool win, 2-1 or 3-1",
+     "call": {
+      "h": 2,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 3,
+       "a": 1
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "sun-cry",
+     "h": "SUN",
+     "a": "CRY",
+     "ko": "2026-12-20T14:00:00Z",
+     "ft": [2, 2],
+     "said": "A draw, 1-1 or 0-0",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [{"h": 0, "a": 0}],
+     "picks": null
+    },
+    {
+     "id": "bha-ips",
+     "h": "BHA",
+     "a": "IPS",
+     "ko": "2026-12-20T14:00:00Z",
+     "ft": [4, 0],
+     "said": "Brighton win, 2-0",
+     "call": {
+      "h": 2,
+      "a": 0
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "nfo-eve",
+     "h": "NFO",
+     "a": "EVE",
+     "ko": "2026-12-20T14:00:00Z",
+     "ft": null,
+     "said": "Forest or a draw, 1-1, 1-0 or 2-0",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [{"h": 1, "a": 0}, {"h": 2, "a": 0}],
+     "picks": ["H", "D"]
+    },
+    {
+     "id": "ars-mun",
+     "h": "ARS",
+     "a": "MUN",
+     "ko": "2026-12-20T16:30:00Z",
+     "ft": null,
+     "said": "Arsenal win, 2-0 or 2-1",
+     "call": {
+      "h": 2,
+      "a": 0
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 1
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "che-avl",
+     "h": "CHE",
+     "a": "AVL",
+     "ko": "2026-12-21T20:00:00Z",
+     "ft": null,
+     "said": "A score draw, 2-2 or 3-3",
+     "call": {
+      "h": 2,
+      "a": 2
+     },
+     "alts": [
+      {
+       "h": 3,
+       "a": 3
+      }
+     ],
+     "picks": null
+    }
+   ],
+   "chain": [
+    "mci-hul",
+    "ars-mun",
+    "bha-ips"
+   ]
+  }
+ ]
+}
