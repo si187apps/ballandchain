@@ -224,11 +224,9 @@ h1,h2,h3,p{margin:0}
 .grid-text{margin:0 0 12px;padding:16px;border-radius:var(--r);background:#05070C;border:1px solid var(--line);font:600 14px/1.65 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word}
 .sh-text .fine{margin-top:8px;text-align:center}
 .frame{position:relative;overflow:hidden;background:#000}
-.frame iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+.frame .card-img{display:block;width:100%;height:100%;object-fit:cover}
 .frame-og{width:100%;aspect-ratio:1200/630}
-.frame-og iframe{width:1200px;height:630px}
 .frame-story{flex:none;width:112px;aspect-ratio:1080/1920;border-radius:6px;border:1px solid var(--line2)}
-.frame-story iframe{width:1080px;height:1920px}
 .wa{padding:12px;border-radius:var(--r);background:#0B141A}
 .wa-bubble{position:relative;margin-left:auto;max-width:330px;padding:4px 4px 8px;border-radius:8px 0 8px 8px;background:#005C4B;color:#E9EDEF}
 .wa-prev{border-radius:6px;overflow:hidden;background:#025144}
@@ -773,3 +771,17 @@ h1,h2,h3,p{margin:0}
 @media (min-width:600px){.sh-net{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .sh-follow .btn:last-child:nth-child(odd){grid-column:1/-1}
 @media (min-width:1024px){.sh-follow{grid-template-columns:repeat(3,minmax(0,1fr))}.sh-follow .btn:last-child:nth-child(odd){grid-column:auto}}
+/* share sheet: phones get the 2 big actions (story image or link), desktops download the story PNG */
+.frame:has(.card-img:not([src])){background:linear-gradient(110deg,#0B0F1A 30%,#141B2C 50%,#0B0F1A 70%) 0 0/300% 100%;animation:cardload 1.2s linear infinite}
+@keyframes cardload{to{background-position:-300% 0}}
+.sh-quick{border-color:var(--line2);border-top:2px solid var(--cyan)}
+.q-row{display:flex;gap:16px;align-items:stretch}
+.q-row .frame-story{width:104px;align-self:flex-start}
+.q-acts{display:grid;gap:12px;flex:1;min-width:0;align-content:start}
+.q-acts .sh-k{margin-bottom:0}
+.q-acts .fine{color:var(--ink2)}
+#share-story[disabled],#dl-story[disabled]{opacity:.6;cursor:progress;box-shadow:none}
+.sh-story{display:none}
+#dl-story{margin-top:4px}
+@media (min-width:1024px){.sh-quick{display:none}.sh-story{display:block}}
+.card-img:not([src]){visibility:hidden}

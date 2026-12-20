@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="Can you beat it? Our calls, graded in public.">
 <meta name="twitter:image" content="https://ballandchain.si187apps.com/share/og-gw16.png">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=18">
+<link rel="stylesheet" href="/css/site.css?v=19">
 <link rel="stylesheet" href="/assets/css/cookie-banner.css?v=3">
 </head>
 <body data-page="calls">
@@ -131,6 +131,17 @@
       <button type="button" class="icon-btn" data-close aria-label="Close share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </div>
     <div class="sheet-grid">
+      <section class="sh-card sh-quick" aria-labelledby="q-h">
+        <div class="q-row">
+          <div class="frame frame-story"><img class="card-img" id="q-story" alt="Your story card" width="1080" height="1920"></div>
+          <div class="q-acts">
+            <h3 class="sh-k" id="q-h">POST IT OR SEND IT</h3>
+            <button type="button" class="btn btn-primary btn-block" id="share-story" disabled aria-busy="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8v7M8.8 11.2 12 8l3.2 3.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="share-story-t">MAKING YOUR CARD</span></button>
+            <button type="button" class="btn btn-ghost btn-block" id="share-link"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SEND THE LINK</span></button>
+            <p class="fine" id="story-msg" role="status" aria-live="polite">Story posts the card to Instagram, TikTok or WhatsApp status. The link sends your chain to a chat.</p>
+          </div>
+        </div>
+      </section>
       <section class="sh-card sh-text">
         <h3 class="sh-k">TEXT · SPOILER FREE</h3>
         <pre class="grid-text" id="grid-text"></pre>
@@ -141,7 +152,7 @@
         <h3 class="sh-k">LINK PREVIEW · 1200 × 630</h3>
         <div class="wa">
           <div class="wa-bubble">
-            <div class="wa-prev"><div class="frame frame-og"><iframe id="f-og" title="Link preview card" tabindex="-1"></iframe></div>
+            <div class="wa-prev"><div class="frame frame-og"><img class="card-img" id="f-og" alt="Link preview card" width="1200" height="630"></div>
               <div class="wa-meta"><b>Ball and Chain · GW16 chain</b><span>Can you beat it? Our calls, graded in public.</span><small>ballandchain.si187apps.com</small></div></div>
             <p class="wa-msg">ballandchain.si187apps.com/?c=<span id="wa-code">MCI-ARS-BHA</span></p>
             <span class="wa-time" aria-hidden="true"></span>
@@ -151,9 +162,11 @@
       <section class="sh-card sh-story">
         <h3 class="sh-k">STORY · 1080 × 1920</h3>
         <div class="story-row">
-          <div class="frame frame-story"><iframe id="f-story" title="Story card" tabindex="-1"></iframe></div>
+          <div class="frame frame-story"><img class="card-img" id="f-story" alt="Story card" width="1080" height="1920"></div>
           <div class="story-copy">
-            <p>For Instagram, TikTok and WhatsApp status. Screenshot the card to post it.</p>
+            <p>For Instagram, TikTok and WhatsApp status. Save it, then post it from your phone.</p>
+            <button type="button" class="btn btn-ghost btn-block" id="dl-story" disabled><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DOWNLOAD IMAGE</span></button>
+            <p class="fine" id="dl-msg" role="status" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -175,8 +188,8 @@
     </div>
   </div>
 </div>
-<script type="module" src="/js/app.js?v=16"></script>
-<script type="module" src="/js/ads.js?v=16"></script>
+<script type="module" src="/js/app.js?v=17"></script>
+<script type="module" src="/js/ads.js?v=17"></script>
 <script src="/assets/js/cookie-banner.js?v=3"></script>
 </body>
 </html>

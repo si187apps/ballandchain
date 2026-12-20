@@ -1,6 +1,8 @@
-import './install.js?v=16';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=16';
-import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=16';
+import './install.js?v=17';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=17';
+import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=17';
+import { cardModel } from './card-core.js?v=17';
+import { renderCard, toPng } from './card-draw.js?v=17';
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const PAGE = document.body.dataset.page;
@@ -177,31 +179,77 @@ function shareText(who, legs) {
     linkFor(legs)
   ]).join('\n');
 }
-const cardSrc = (fmt, who, legs) => `${BASE}card.html?fmt=${fmt}&who=${who}&c=${legs.map(c => c.id).join(',')}`;
-function fitFrames() {
-  document.querySelectorAll('.frame').forEach(fr => { const ifr = fr.querySelector('iframe'); const w = fr.classList.contains('frame-og') ? 1200 : 1080;
-    ifr.style.transform = `scale(${fr.clientWidth / w})`; });
-}
 const legsFor = who => who === 'us' ? byId(W16.chain) : yourLegs();
-// Phones: hand the text and link to the native share sheet. The chain card is plain HTML in an
-// iframe (no canvas or PNG export exists), so we share text + url only and never attach a file.
-async function nativeShare(who) {
-  const legs = legsFor(who);
-  if (!legs.length) { openYours(true); return; }
-  if (typeof navigator.share !== 'function') return openShare(who);
-  const url = `https://${linkFor(legs)}`;
-  const text = shareText(who, legs).split('\n').slice(0, -1).join('\n');
+const track = network => { if (window.gtag) window.gtag('event', 'share_click', { network }); };
+
+// The story and link-preview cards are drawn on a canvas (js/card-draw.js) as soon as the sheet opens,
+// so the PNG is ready before the tap: phones need the share call inside the tap, with no wait.
+let shareWho = 'us', cardJob = 0, story = null;
+const urls = [];
+const blobUrl = b => { const u = URL.createObjectURL(b); urls.push(u); return u; };
+const liveFor = legs => Object.fromEntries(legs.map(c => [c.id, provOf(c)]).filter(([, pv]) => pv));
+function storyBusy(on) {
+  for (const id of ['share-story', 'dl-story']) { const b = $(id); b.disabled = on; b.setAttribute('aria-busy', String(on)); }
+  document.querySelector('.share-story-t').textContent = on ? 'MAKING YOUR CARD' : 'SHARE TO STORY';
+}
+async function buildCards(who, legs) {
+  const job = ++cardJob;
+  story = null; storyBusy(true);
+  while (urls.length) URL.revokeObjectURL(urls.pop());
+  for (const id of ['q-story', 'f-story', 'f-og']) $(id).removeAttribute('src');
   try {
-    await navigator.share({ title: 'Ball and Chain GW16', text, url });
-    if (window.gtag) window.gtag('event', 'slip_shared', { gw: 16, who, via: 'native' });
+    const model = cardModel({ who, legs, weeks: D.weeks, gw: W16.gw, live: liveFor(legs) });
+    const st = await toPng(await renderCard('story', model));
+    if (job !== cardJob) return;
+    story = { blob: st, name: model.file };
+    const su = blobUrl(st); $('q-story').src = su; $('f-story').src = su;
+    storyBusy(false);
+    const og = await toPng(await renderCard('og', model));
+    if (job === cardJob) $('f-og').src = blobUrl(og);
   } catch (err) {
-    if (err && err.name === 'AbortError') return;   // the visitor closed the share sheet
-    openShare(who);
+    console.warn('Share card could not be drawn.', err);
+    if (job === cardJob) { $('story-msg').textContent = 'The card could not be made on this device. Send the link instead.'; document.querySelector('.share-story-t').textContent = 'CARD UNAVAILABLE'; }
   }
+}
+function saveImage(blob, name) {
+  const a = document.createElement('a'), u = URL.createObjectURL(blob);
+  a.href = u; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 10000);
+}
+// SHARE TO STORY: the PNG file only. Adding text or a url makes Instagram drop its "Add to story" option.
+async function shareStory() {
+  if (!story) return;
+  track('story');
+  const file = new File([story.blob], story.name, { type: 'image/png' });
+  if (typeof navigator.share === 'function' && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'Ball and Chain GW16' }); return; }
+    catch (err) { if (err && err.name === 'AbortError') return; }   // closed the share sheet: do nothing
+  }
+  saveImage(story.blob, story.name);
+  $('story-msg').textContent = 'Saved. Add it to your story from your photos.';
+}
+// SEND THE LINK: text and url, for chats.
+async function shareLink() {
+  const legs = legsFor(shareWho);
+  track('link');
+  const url = `https://${linkFor(legs)}`, text = shareText(shareWho, legs).split('\n').slice(0, -1).join('\n');
+  if (typeof navigator.share === 'function') {
+    try { await navigator.share({ title: 'Ball and Chain GW16', text, url }); return; }
+    catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); $('story-msg').textContent = 'Link copied. Paste it in the group chat.'; }
+  catch { $('story-msg').textContent = 'Could not share here. Use the buttons below.'; }
+}
+function downloadStory() {
+  if (!story) return;
+  track('download');
+  saveImage(story.blob, story.name);
+  $('dl-msg').textContent = 'Saved to your downloads.';
 }
 function openShare(who) {
   const legs = legsFor(who);
   if (!legs.length) { openYours(true); return; }
+  shareWho = who;
   $('sh-who').textContent = who === 'us' ? 'OUR CHAIN' : 'YOUR CHAIN';
   $('grid-text').textContent = shareText(who, legs);
   $('wa-code').textContent = shareCode(legs);
@@ -211,9 +259,11 @@ function openShare(who) {
   $('sn-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(full)}`;
   $('sn-yt').href = YOUTUBE_URL; $('sn-tt').href = TIKTOK_URL; $('sn-ig').href = INSTAGRAM_URL;
   $('copy-link').dataset.url = full;
-  $('f-og').src = cardSrc('og', who, legs); $('f-story').src = cardSrc('story', who, legs);
-  $('sheet').hidden = false; document.body.classList.add('noscroll'); fitFrames();
+  $('sheet').hidden = false; document.body.classList.add('noscroll');
   $('copy-msg').textContent = 'Pastes into WhatsApp, X and iMessage.';
+  $('story-msg').textContent = 'Story posts the card to Instagram, TikTok or WhatsApp status. The link sends your chain to a chat.';
+  $('dl-msg').textContent = '';
+  buildCards(who, legs);
   if (window.gtag) window.gtag('event', 'slip_shared', { gw: 16, who });
 }
 function closeShare() { $('sheet').hidden = true; document.body.classList.remove('noscroll'); }
@@ -249,38 +299,18 @@ function renderRecord() {
   }).join('');
 }
 
-// ---- card page (share images) ----
-function renderCard() {
-  const fmt = Q.get('fmt') || 'og', who = Q.get('who') || 'us';
-  const ids = (Q.get('c') || W16.chain.join(',')).split(',').filter(Boolean);
-  const legs = byId(ids), s = chainSummary(legs), t = tally(D.weeks);
-  document.body.classList.add('fmt-' + fmt);
-  const head = who === 'us' ? (fmt === 'story' ? 'OUR 3-LINK<br>CHAIN' : 'OUR 3-LINK CHAIN') : (fmt === 'story' ? `MY ${legs.length}-LINK<br>CHAIN` : `MY ${legs.length}-LINK CHAIN`);
-  const stats = `<div class="cd-stats"><div><b>${t.right}/${t.graded}</b><span>RIGHT RESULTS</span></div><div><b>${t.exact}</b><span>EXACT SCORES</span></div><div><b>${t.miss}</b><span>MISSED</span></div></div>`;
-  $('card').innerHTML = `<div class="cd cd-${fmt}">
-    <div class="cd-bg"></div>${fmt === 'story' || fmt === 'og' ? `<img class="cd-simon" src="${BASE}img/simon_cut.webp" alt="">` : ''}
-    <div class="cd-top"><img class="cd-logo" src="${BASE}img/channel_logo.jpg" alt=""><span class="cd-brand">BALL AND CHAIN</span></div>
-    <div class="cd-title"><span class="cd-gw">GW16</span><span class="cd-h">${head}</span></div>
-    <div class="chain cd-chain">${chainHTML(legs)}</div>
-    <p class="cd-status k-${s.kind}">${s.txt}</p>
-    ${fmt === 'story' ? stats + `<p class="cd-bench">US <b>${t.right}</b> · ALWAYS BACK THE HOME SIDE <b>${t.home}</b> · SAME ${t.graded} GAMES</p><p class="cd-cta">CAN YOU BEAT IT?</p>` : `<p class="cd-season">SEASON <b>${t.right}/${t.graded}</b> RIGHT · <b>${t.exact}</b> EXACT · <b>${t.miss}</b> MISSED</p>`}
-    <p class="cd-url">ballandchain.si187apps.com</p></div>`;
-}
-
 // ---- boot ----
 document.addEventListener('click', e => {
   const a = e.target.closest('.add'); if (a) { const id = a.dataset.id; picks = picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id]; if (window.gtag) window.gtag('event', 'slip_built', { gw: 16, picks: picks.length }); renderDays(); renderYours(); const b = document.querySelector(`.add[data-id="${id}"]`); b && b.focus({ preventScroll:true }); return; }
-  const sh = e.target.closest('[data-share]'); if (sh) return nativeShare(sh.dataset.share);
+  const sh = e.target.closest('[data-share]'); if (sh) return openShare(sh.dataset.share);
   const nw = e.target.closest('[data-net]'); if (nw && window.gtag) window.gtag('event', 'share_click', { network: nw.dataset.net });
   if (e.target.closest('[data-close]')) return closeShare();
   const ev = e.target.closest('[data-ev]'); if (ev && window.gtag) window.gtag('event', ev.dataset.ev, { gw: 16, app: ev.dataset.app || undefined });
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('sheet') && !$('sheet').hidden) closeShare(); else if ($('yours')) openYours(false); } });
-addEventListener('resize', () => $('sheet') && !$('sheet').hidden && fitFrames());
 
 fetch(BASE + 'data/record.json').then(r => r.json()).then(d => {
   D = d; W16 = d.weeks.find(w => w.gw === 16);
-  if (PAGE === 'card') return renderCard();
   if (PAGE === 'record') return renderRecord();
   let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
   picks = Q.get('c') ? idsFromCode(Q.get('c'), W16.calls) : saved;
@@ -295,5 +325,8 @@ fetch(BASE + 'data/record.json').then(r => r.json()).then(d => {
   $('yc-close').addEventListener('click', () => openYours(false));
   new IntersectionObserver(([e]) => document.body.classList.toggle('dock-on', !e.isIntersecting), { rootMargin: '0px 0px -40% 0px' }).observe(document.querySelector('.ourchain'));
   $('copy-link').addEventListener('click', async () => { if (window.gtag) window.gtag('event', 'share_click', { network: 'copy_link' }); try { await navigator.clipboard.writeText($('copy-link').dataset.url); $('copy-msg').textContent = 'Copied'; } catch { $('copy-msg').textContent = 'Could not copy. Select the link in the message above.'; } });
+  $('share-story').addEventListener('click', shareStory);
+  $('share-link').addEventListener('click', shareLink);
+  $('dl-story').addEventListener('click', downloadStory);
   $('copy-text').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('grid-text').textContent); $('copy-msg').textContent = 'Copied. Paste it in the group chat.'; } catch { $('copy-msg').textContent = 'Select the text above to copy it.'; } });
 });
