@@ -158,7 +158,8 @@ const EM = { exact:'🟨', result:'🟦', miss:'⬛', open:'⬜' };
 const CH = { gold:'🔗', cyan:'⬜', snap:'💥', dark:'⬛' };
 const SITE = 'ballandchain.si187apps.com';
 const YOUTUBE_URL = 'https://www.youtube.com/@BallandChain187';
-const TIKTOK_URL = 'https://www.tiktok.com/@ballandchainfootball';   // change here if the handle changes
+const TIKTOK_URL = 'https://www.tiktok.com/@ballandchainfootball';
+const INSTAGRAM_URL = 'https://www.instagram.com/ballandchainfootball/';   // change here if the handle changes
 const linkFor = legs => `${SITE}/?c=${shareCode(legs)}`;
 function shareText(who, legs) {
   const s = chainSummary(legs), t = tally(D.weeks);
@@ -208,7 +209,7 @@ function openShare(who) {
   $('sn-wa').href = `https://wa.me/?text=${enc(msg)}`;
   $('sn-x').href = `https://twitter.com/intent/tweet?text=${enc(msg)}`;
   $('sn-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(full)}`;
-  $('sn-yt').href = YOUTUBE_URL; $('sn-tt').href = TIKTOK_URL;
+  $('sn-yt').href = YOUTUBE_URL; $('sn-tt').href = TIKTOK_URL; $('sn-ig').href = INSTAGRAM_URL;
   $('copy-link').dataset.url = full;
   $('f-og').src = cardSrc('og', who, legs); $('f-story').src = cardSrc('story', who, legs);
   $('sheet').hidden = false; document.body.classList.add('noscroll'); fitFrames();
