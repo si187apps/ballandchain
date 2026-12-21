@@ -992,3 +992,33 @@ h1,h2,h3,p{margin:0}
 .fh-ballot{margin-top:8px}
 .fh-vote{display:flex;flex-direction:column;gap:16px}
 .fh-vote .fh-dv{margin-top:auto}
+
+/* ---------- house ads: our own apps ---------- */
+.hs{margin:48px 0 0;padding:32px 0;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(25,240,255,.03),transparent)}
+.hs-head{margin-bottom:16px}
+.hs-row{list-style:none;margin:0 calc(var(--gut) * -1);padding:4px var(--gut) 12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--gut);-webkit-overflow-scrolling:touch}
+.hs-row>li{flex:0 0 min(300px,82vw);display:flex;scroll-snap-align:start}
+.hs-card{position:relative;display:flex;flex-direction:column;gap:12px;width:100%;padding:16px;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg2)}
+.hs-card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;border-radius:var(--r) var(--r) 0 0;background:var(--line2)}
+.hs-card.hs-lead{border-color:rgba(25,240,255,.45)}
+.hs-card.hs-lead::before{background:var(--cyan)}
+.hs-top{display:flex;align-items:center;gap:12px}
+.hs-top img{width:64px;height:64px;border-radius:14px;flex:none;background:var(--surf2)}
+.hs-top div{display:grid;gap:6px;min-width:0}
+.hs-top h3{font:800 var(--s3)/1.15 var(--f);font-stretch:90%;letter-spacing:.02em}
+.hs-tag{font:800 var(--s1)/1 var(--f);letter-spacing:.12em;color:var(--ink2)}
+.hs-lead .hs-tag{color:var(--cyan)}
+.hs-card>p{color:var(--ink2);flex:1}
+.hs-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hs-btns:has(> :only-child){grid-template-columns:1fr}
+.hs-btns .btn,.hp .app-btns .btn{min-height:44px;padding:10px 8px;font-size:var(--s1);letter-spacing:.08em}
+.hs-lead .hs-btns>.btn-ghost:only-child{background:var(--cyan);color:#03181B;border-color:transparent;box-shadow:0 0 18px rgba(25,240,255,.35)}
+@media (min-width:1024px){
+  .hs-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin:0;padding:4px 0 0;gap:16px}
+  .hs-row:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hs-row>li{flex:none}
+}
+.hp{margin:32px auto}
+.hp-k{font:800 var(--s1)/1 var(--f);letter-spacing:.14em;color:var(--cyan)}
+.rec-main .hp{margin:0}
+.hp .h-sec{margin:0}
