@@ -1,7 +1,9 @@
 // Pure logic for our bet chains. No DOM access, so it can be tested with `node --test`.
 // Each tier is its own chain, one link per leg. It lands only if every leg holds.
 
-export const TIER = { banker: 'Banker', hot: 'Hot bet', long: 'Long shot' };
+// Fallback display names by tier. Each bet's own "name" field wins, so a rename is a one-line data change.
+export const TIER = { banker: 'Banker', hot: 'Long shot', long: 'Moon shot' };
+export const nameOf = b => (b && b.name) || TIER[b && b.tier] || 'Bet';
 
 // any false = lost, all true = landed, otherwise pending
 export function betStatus(bet) {

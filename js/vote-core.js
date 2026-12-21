@@ -70,3 +70,38 @@ export async function castVote(fetchFn, vote, choice, timeoutMs = TIMEOUT_MS) {
     return { kind: 'unavailable' };
   } catch { return { kind: 'unavailable' }; }
 }
+
+// ---- many polls in one call (team vote + 4 head-to-heads) ----
+export const resultsUrl = (api, polls) => `${api}/results?polls=${polls.map(encodeURIComponent).join(',')}`;
+const okResult = c => { const counts = cleanCounts(c); return { kind: 'ok', counts, total: totalOf(counts) }; };
+
+// One poll, with a distinct 'notopen' when the Worker has not allowlisted it yet (400/404).
+export async function loadPoll(fetchFn, api, poll, timeoutMs = TIMEOUT_MS) {
+  try {
+    const r = await call(fetchFn, `${api}/results?poll=${encodeURIComponent(poll)}`, { method: 'GET' }, timeoutMs);
+    if (r.status === 400 || r.status === 404) return { kind: 'notopen' };
+    if (!r.ok || !r.body || !r.body.counts) return { kind: 'unavailable' };
+    return okResult(r.body.counts);
+  } catch { return { kind: 'unavailable' }; }
+}
+
+// Returns { [poll]: { kind: 'ok', counts, total } | { kind: 'notopen' } | { kind: 'unavailable' } }.
+// Tries the single multi poll call first; if the Worker answers 400/404 (not updated yet) it falls back to one GET per poll.
+export async function loadAllResults(fetchFn, api, polls, timeoutMs = TIMEOUT_MS) {
+  const out = {};
+  let fallback = false;
+  try {
+    const r = await call(fetchFn, resultsUrl(api, polls), { method: 'GET' }, timeoutMs);
+    if (r.status === 400 || r.status === 404) fallback = true;
+    else if (r.ok && r.body && r.body.results && typeof r.body.results === 'object') {
+      for (const p of polls) {
+        const e = r.body.results[p];
+        out[p] = e && e.counts ? okResult(e.counts) : { kind: 'notopen' };
+      }
+      return out;
+    } else for (const p of polls) out[p] = { kind: 'unavailable' };
+  } catch { for (const p of polls) out[p] = { kind: 'unavailable' }; }
+  if (!fallback) return out;
+  await Promise.all(polls.map(async p => { out[p] = await loadPoll(fetchFn, api, p, timeoutMs); }));
+  return out;
+}

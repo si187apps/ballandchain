@@ -1,8 +1,8 @@
-import './install.js?v=22';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=22';
-import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=22';
-import { cardModel } from './card-core.js?v=22';
-import { renderCard, toPng } from './card-draw.js?v=22';
+import './install.js?v=23';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=23';
+import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=23';
+import { cardModel } from './card-core.js?v=23';
+import { renderCard, toPng } from './card-draw.js?v=23';
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const PAGE = document.body.dataset.page;

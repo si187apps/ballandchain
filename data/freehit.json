@@ -263,6 +263,7 @@
         ],
         "benchNote": "Simon fancies Brentford against Ipswich, so Dango and Kayode start. Wirtz is his first sub."
       },
+      "diffPolls": {"Kinsky": "gw17-fh-gk", "Bogle": "gw17-fh-def", "B.Fernandes": "gw17-fh-mid1", "Gibbs-White": "gw17-fh-mid2"},
       "diffNotes": {
         "Kinsky": "The model rates Verbruggen higher (3.7 v 3.5). The Coach chose Kinsky only to save £0.4m. Verbruggen has 90 pts and 10 clean sheets this season, Kinsky has 61 pts and 6.",
         "Bogle": "The model prefers Bogle (3.8 v 3.3). Simon fancies Brentford against Ipswich.",

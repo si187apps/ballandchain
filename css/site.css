@@ -950,3 +950,42 @@ h1,h2,h3,p{margin:0}
 .bt-r-t small{font:600 var(--s1)/1 var(--f);color:var(--ink3);margin-left:6px;letter-spacing:.08em;text-transform:uppercase}
 .bt-r-o,.bt-r-p{grid-column:1/-1;color:var(--ink2)}
 .bt-r-p{font-weight:800;letter-spacing:.06em;font-size:var(--s1)}
+
+/* ---------- GW16 home: treble + bets in a 2 column grid on desktop ---------- */
+.oc-kick{margin:0 0 8px;font:800 var(--s1)/1.2 var(--f);letter-spacing:.1em;color:var(--ink3)}
+@media (min-width:900px){
+  .hero-in{display:block;min-height:0;padding-top:40px;padding-bottom:40px}
+  .hero-main{max-width:none}
+  .simon{display:block;position:absolute;top:28px;bottom:auto;right:var(--gut);width:230px;height:185px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  .simon img{width:100%;height:auto}
+  .gw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:40px;align-items:stretch}
+  .gw-grid .ourchain{grid-column:1;grid-row:1 / 4;margin-top:0;max-width:none;display:flex;flex-direction:column}
+  .gw-grid .ourchain .chain{margin:auto 0}
+  .gw-grid .ourbets,.gw-grid .bets-list{display:contents}
+  .gw-grid .ourbets>.label{grid-column:2;grid-row:1;align-self:end}
+  .gw-grid .bt-intro{grid-column:2;grid-row:2;margin:0;max-width:none}
+  .gw-grid .bet{min-width:0;display:flex;flex-direction:column}
+  .gw-grid .bet .bt-odds{margin-top:auto}
+  .gw-grid .bt-legs{margin-bottom:12px}
+  .gw-grid .bet-banker{grid-column:2;grid-row:3}
+  .gw-grid .bet-hot{grid-column:1;grid-row:4}
+  .gw-grid .bet-long{grid-column:2;grid-row:4}
+  .gw-grid .bt-18{grid-column:1 / -1;grid-row:5;margin-top:0}
+  .gw-grid .bet{padding:16px}
+}
+@media (min-width:1024px){.gw-grid .bet,.gw-grid .ourchain{padding:24px}}
+
+/* ---------- Free Hit: head-to-head votes on each difference card ---------- */
+.fh-dv{display:grid;gap:10px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.fh-dv-h{margin:0}
+.fh-dv .fh-vote-btns{grid-template-columns:1fr 1fr;gap:8px}
+.fh-dv .fh-vb{min-height:48px;padding:8px 10px;min-width:0}
+.fh-dv .fh-vb-t{font-size:var(--s2);overflow-wrap:anywhere}
+.fh-dv .fh-vb-s{font-size:var(--s1)}
+.fh-dv .fh-bar{height:12px}
+.fh-dv .fh-res-n{font-size:var(--s1)}
+.fh-dv .fh-res-t{font-size:var(--s1);color:var(--ink2)}
+.fh-ballot{margin-top:8px}
+.fh-vote{display:flex;flex-direction:column;gap:16px}
+.fh-vote .fh-dv{margin-top:auto}

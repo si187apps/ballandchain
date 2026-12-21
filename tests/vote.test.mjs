@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { percents, isClosed, readStored, writeStored, viewState, loadResults, castVote, votesLine, storageKey } from "../js/vote-core.js";
+import { percents, isClosed, readStored, writeStored, viewState, loadResults, loadAllResults, loadPoll, resultsUrl, castVote, votesLine, storageKey } from "../js/vote-core.js";
 
 const vote = { poll: "gw17-freehit", api: "https://votes.example", closesAt: "2026-12-26T11:00:00Z" };
 const mem = (init = {}) => { const m = { ...init }; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = v; }, m }; };
@@ -77,10 +77,79 @@ test("wiring: data, page, privacy, service worker", () => {
   const d = JSON.parse(readFileSync(new URL("../data/freehit.json", import.meta.url), "utf8"));
   assert.deepEqual(d.vote, { poll: "gw17-freehit", api: "https://votes.si187apps.com", closesAt: "2026-12-26T11:00:00Z" });
   const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
-  assert.match(js, /vote-core\.js\?v=22/);
+  assert.match(js, /vote-core\.js\?v=23/);
   const p = readFileSync(new URL("../privacy/index.html", import.meta.url), "utf8");
   assert.match(p, /FREE HIT VOTE/); assert.match(p, /21 December 2026/); assert.doesNotMatch(p, /20 December 2026/);
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
   assert.match(sw, /votes\.si187apps\.com/);
   assert.match(sw, /url\.origin !== self\.location\.origin/);
+});
+
+const POLLS = ["gw17-freehit", "gw17-fh-gk", "gw17-fh-def", "gw17-fh-mid1", "gw17-fh-mid2"];
+const api = "https://votes.example";
+
+test("one multi call loads every poll", async () => {
+  const urls = [];
+  const body = { results: Object.fromEntries(POLLS.map((p, i) => [p, { counts: { coach: i + 1, simon: 2 }, total: i + 3 }])) };
+  const r = await loadAllResults(async u => { urls.push(u); return reply(200, body)(); }, api, POLLS);
+  assert.deepEqual(urls, [api + "/results?polls=" + POLLS.join(",")]);
+  assert.deepEqual(r["gw17-fh-gk"], { kind: "ok", counts: { coach: 2, simon: 2 }, total: 4 });
+  assert.equal(Object.keys(r).length, 5);
+});
+
+test("multi call: a poll missing from the answer is 'notopen', not an error", async () => {
+  const r = await loadAllResults(reply(200, { results: { "gw17-freehit": { counts: { coach: 7, simon: 5 }, total: 12 } } }), api, POLLS);
+  assert.equal(r["gw17-freehit"].kind, "ok");
+  assert.equal(r["gw17-fh-def"].kind, "notopen");
+});
+
+test("multi 400/404 falls back to one GET per poll; unallowlisted polls are 'notopen'", async () => {
+  for (const code of [400, 404]) {
+    const urls = [];
+    const f = async u => {
+      urls.push(u);
+      if (u.includes("polls=")) return reply(code, { error: "bad_poll" })();
+      if (u.endsWith("gw17-freehit") || u.endsWith("gw17-fh-gk")) return reply(200, { counts: { coach: 3, simon: 4 } })();
+      return reply(400, { error: "bad_poll" })();
+    };
+    const r = await loadAllResults(f, api, POLLS);
+    assert.equal(urls.length, 6);
+    assert.equal(urls.filter(u => u.includes("?poll=")).length, 5);
+    assert.deepEqual(r["gw17-fh-gk"], { kind: "ok", counts: { coach: 3, simon: 4 }, total: 7 });
+    assert.equal(r["gw17-fh-def"].kind, "notopen");
+  }
+});
+
+test("multi call 500 or offline marks every poll unavailable with no fallback storm", async () => {
+  let n = 0;
+  const a = await loadAllResults(async () => { n++; return reply(500, {})(); }, api, POLLS);
+  assert.equal(n, 1); assert.ok(POLLS.every(p => a[p].kind === "unavailable"));
+  const b = await loadAllResults(async () => { throw new Error("offline"); }, api, POLLS);
+  assert.ok(POLLS.every(p => b[p].kind === "unavailable"));
+  assert.equal((await loadPoll(reply(500, {}), api, "x")).kind, "unavailable");
+  assert.equal(resultsUrl(api, ["a", "b"]), api + "/results?polls=a,b");
+});
+
+test("per-poll state: each poll has its own localStorage key and POST body", async () => {
+  const s = mem();
+  writeStored(s, "gw17-fh-gk", "coach"); writeStored(s, "gw17-fh-def", "simon");
+  assert.equal(readStored(s, "gw17-fh-gk"), "coach");
+  assert.equal(readStored(s, "gw17-fh-def"), "simon");
+  assert.equal(readStored(s, "gw17-fh-mid1"), null);
+  assert.equal(readStored(s, "gw17-freehit"), null);
+  assert.equal(storageKey("gw17-fh-gk"), "bc_vote_gw17-fh-gk");
+  let sent;
+  const r = await castVote(async (u, i) => { sent = JSON.parse(i.body); return reply(200, { counts: { coach: 4, simon: 4 } })(); }, { api, poll: "gw17-fh-mid1" }, "coach");
+  assert.deepEqual(sent, { poll: "gw17-fh-mid1", choice: "coach" });
+  assert.equal(r.kind, "voted");
+});
+
+test("data: each difference carries its poll id", async () => {
+  const { compare } = await import("../js/freehit-core.js");
+  const d = JSON.parse(readFileSync(new URL("../data/freehit.json", import.meta.url), "utf8"));
+  const diffs = compare(d.weeks[0]).differences;
+  assert.deepEqual(diffs.map(x => x.poll), ["gw17-fh-gk", "gw17-fh-def", "gw17-fh-mid1", "gw17-fh-mid2"]);
+  assert.deepEqual(diffs.map(x => [x.coach.name, x.simon.name]), [["Kinsky", "Verbruggen"], ["Bogle", "Kayode"], ["B.Fernandes", "Rogers"], ["Gibbs-White", "Dango"]]);
+  const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
+  assert.ok(js.indexOf('id="fh-ballot"') < js.indexOf('id="fh-diffs"'), "team vote sits above the differences");
 });

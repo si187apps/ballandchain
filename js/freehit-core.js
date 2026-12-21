@@ -39,7 +39,7 @@ export function compare(week) {
     const a = onlyC.filter(p => p.pos === pos), b = onlyS.filter(p => p.pos === pos);
     for (let i = 0; i < Math.max(a.length, b.length); i++) {
       const coach = a[i] || null, simon = b[i] || null;
-      differences.push({ pos, coach, simon, note: (week.diffNotes && coach && week.diffNotes[coach.name]) || '' });
+      differences.push({ pos, coach, simon, note: (week.diffNotes && coach && week.diffNotes[coach.name]) || '', poll: (week.diffPolls && coach && week.diffPolls[coach.name]) || null });
     }
   }
   return { shared, differences };

@@ -1,5 +1,5 @@
 // Renders our bet chains on the home page (#bets-list) and the record page (#bets-record).
-import { TIER, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, money, signedMoney } from './bets-core.js?v=22';
+import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, money, signedMoney } from './bets-core.js?v=23';
 const BASE = '/';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const tz = { timeZone:'Europe/London' };
@@ -36,8 +36,8 @@ function chainArt(b) {
 export function betHTML(b) {
   const s = betStatus(b), st = legStates(b.legs), n = b.legs.length;
   return `<article class="bet bet-${b.tier} bet-${s}" data-bet="${esc(b.id)}">
-    <div class="oc-head"><h3 class="label">${TIER[b.tier].toUpperCase()} <span class="muted">${n} ${n === 1 ? 'LINK' : 'LINKS'}</span></h3><p class="oc-status ${PILL[s]} bt-pill">${STATUS[s]}</p></div>
-    <div class="chain bet-chain" style="--n:${n}" role="img" aria-label="${esc(TIER[b.tier])} chain, ${n} ${n === 1 ? 'link' : 'links'}: ${STATUS[s].toLowerCase()}">${chainArt(b)}</div>
+    <div class="oc-head"><h3 class="label">${esc(nameOf(b)).toUpperCase()} <span class="muted">${n} ${n === 1 ? 'LINK' : 'LINKS'}</span></h3><p class="oc-status ${PILL[s]} bt-pill">${STATUS[s]}</p></div>
+    <div class="chain bet-chain" style="--n:${n}" role="img" aria-label="${esc(nameOf(b))} chain, ${n} ${n === 1 ? 'link' : 'links'}: ${STATUS[s].toLowerCase()}">${chainArt(b)}</div>
     <ol class="yc-legs bt-legs">${b.legs.map((l, i) => `<li class="st-${st[i]}"><span class="n">${i + 1}</span><span class="t">${esc(l.label)}</span><span class="w">${WORD[st[i]]}</span></li>`).join('')}</ol>
     <p class="bt-odds">${oddsLine(b)}</p>
   </article>`;
@@ -57,7 +57,7 @@ function renderRecord(d) {
     + cell('PROFIT OR LOSS', pl, t.complete ? 'returned minus staked, settled bets' : 'odds not yet added', t.complete && t.profit < 0 ? 'c-miss' : '');
   el.querySelector('.bets-list').innerHTML = d.bets.map(b => {
     const s = betStatus(b), p = profit(b);
-    return `<li class="bt-row"><span class="bt-r-t">${TIER[b.tier]} <small>${b.legs.length} ${b.legs.length === 1 ? 'link' : 'links'}</small></span><span class="oc-status ${PILL[s]} bt-pill">${STATUS[s]}</span><span class="bt-r-o">${oddsLine(b)}</span><span class="bt-r-p">${s === 'pending' ? 'P/L: pending' : p == null ? 'P/L: pending odds' : 'P/L: ' + signedMoney(p)}</span></li>`;
+    return `<li class="bt-row"><span class="bt-r-t">${esc(nameOf(b))} <small>${b.legs.length} ${b.legs.length === 1 ? 'link' : 'links'}</small></span><span class="oc-status ${PILL[s]} bt-pill">${STATUS[s]}</span><span class="bt-r-o">${oddsLine(b)}</span><span class="bt-r-p">${s === 'pending' ? 'P/L: pending' : p == null ? 'P/L: pending odds' : 'P/L: ' + signedMoney(p)}</span></li>`;
   }).join('');
 }
 fetch(BASE + 'data/bets.json').then(r => r.json()).then(d => { if (!d || !Array.isArray(d.bets)) return; renderHome(d); renderRecord(d); })

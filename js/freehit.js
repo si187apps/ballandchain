@@ -1,6 +1,6 @@
-import { TEAM } from './core.js?v=22';
-import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=22';
-import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=22';
+import { TEAM } from './core.js?v=23';
+import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=23';
+import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=23';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const has = v => typeof v === 'number' && Number.isFinite(v);
@@ -9,8 +9,9 @@ const POS_WORD = { GK: 'KEEPER', DEF: 'DEFENDER', MID: 'MIDFIELDER', FWD: 'FORWA
 const tz = { timeZone: 'Europe/London' };
 const when = iso => { const d = new Date(iso); return `${d.toLocaleDateString('en-GB', { ...tz, weekday: 'short', day: 'numeric', month: 'short' })} ${d.toLocaleTimeString('en-GB', { ...tz, hour: '2-digit', minute: '2-digit' })}`; };
 
-import { percents, isClosed, readStored, writeStored, viewState, loadResults, castVote, votesLine, label as voteLabel } from './vote-core.js?v=22';
-let W = null, SIDE = null, VOTE = null, VOTE_CFG = null, VS = { stored: null, closed: false, unavailable: false, counts: null, total: 0 };
+import { percents, isClosed, readStored, writeStored, viewState, loadAllResults, castVote, votesLine, label as voteLabel } from './vote-core.js?v=23';
+let W = null, SIDE = null, VOTE_CFG = null;
+const ST = {};   // per poll: { stored, closed, unavailable, notopen, counts, total }
 
 function ptsCell(p) {
   return has(p.actual)
@@ -52,11 +53,31 @@ function side(p, who, label) {
   return `<div class="fh-side fh-side-${who}"><span class="c-k">${label}</span>
     <span class="fh-sp">${disc(p.team)}<span class="fh-id"><b class="fh-nm">${esc(p.name)}</b><span class="fh-fx">${esc(p.fx)}</span><span class="fh-pr2">${money(p.price)}</span></span></span>${big}</div>`;
 }
+function resBlock() {
+  return `<div class="fh-res" hidden>
+        <div class="fh-bar" aria-hidden="true"><span class="fh-bar-c"></span><span class="fh-bar-s"></span></div>
+        <div class="fh-res-n"><span class="fh-res-c"><b class="fh-pc-c"></b> <span class="fh-n-c"></span></span><span class="fh-res-s"><b class="fh-pc-s"></b> <span class="fh-n-s"></span></span></div>
+        <p class="fh-res-t"></p>
+      </div>`;
+}
+function diffVote(d) {
+  const id = `fhv-${d.poll}`;
+  return `<div class="fh-dv" data-poll="${esc(d.poll)}" data-lc="${esc(d.coach.name)}" data-ls="${esc(d.simon.name)}" role="group" aria-labelledby="${id}">
+    <p class="fh-dv-h c-k" id="${id}">YOUR VOTE: ${esc(d.coach.name)} OR ${esc(d.simon.name)}?</p>
+    <div class="fh-vote-btns fh-dv-btns">
+      <button type="button" class="btn fh-vb fh-vb-coach" data-choice="coach"><span class="fh-vb-t">${esc(d.coach.name)}</span><span class="fh-vb-s"></span></button>
+      <button type="button" class="btn fh-vb fh-vb-simon" data-choice="simon"><span class="fh-vb-t">${esc(d.simon.name)}</span><span class="fh-vb-s"></span></button>
+    </div>
+    ${resBlock()}
+    <p class="fh-msg fh-vmsg" role="status" aria-live="polite"></p>
+  </div>`;
+}
 function diffCards(diffs) {
   return diffs.map((d, i) => `<article class="pc fh-vote" aria-label="Difference ${i + 1} of ${diffs.length}">
     <header class="pc-head"><span class="label">${i + 1} OF ${diffs.length}</span><span class="oc-status k-none">${POS_WORD[d.pos] || esc(d.pos)}</span></header>
     <div class="fh-vs">${side(d.coach, 'ai', 'THE COACH')}<span class="fh-v" aria-hidden="true">v</span>${side(d.simon, 'simon', 'SIMON')}</div>
     ${d.note ? `<p class="pc-why">${esc(d.note)}</p>` : ''}
+    ${d.poll && d.coach && d.simon ? diffVote(d) : ''}
   </article>`).join('');
 }
 function ctaBlock() {
@@ -89,29 +110,25 @@ function render() {
       <div class="fh-col">${teamCard(w.simon, 'simon', sk, w.benchNoteAll)}</div>
     </div>
     ${w.benchSummary ? `<p class="fh-benchsum">${esc(w.benchSummary)}</p>` : ''}
-    <div class="fh-diffs" id="fh-diffs">
-      <div class="sec-head"><h3 class="h-sec">THE ${differences.length} DIFFERENCES: <span class="fh-accent">YOU VOTE</span></h3></div>
-      ${w.story ? `<p class="fh-lede">${esc(w.story)}</p>` : ''}
-      <div class="fh-vgrid">${diffCards(differences)}</div>
-    </div>
-    <div class="pc fh-ballot" id="fh-ballot">
+    <div class="pc fh-ballot" id="fh-ballot" data-poll="${esc(VOTE_CFG && VOTE_CFG.poll)}" data-lc="The Coach" data-ls="Simon">
       <div class="fh-ballot-t"><h3 class="label" id="fh-vote-h">Cast your vote: which team gets your Free Hit?</h3></div>
       <div class="fh-vote-btns" role="group" aria-labelledby="fh-vote-h">
         <button type="button" class="btn fh-vb fh-vb-coach" data-choice="coach"><span class="fh-vb-t">The Coach</span><span class="fh-vb-s" aria-live="off"></span></button>
         <button type="button" class="btn fh-vb fh-vb-simon" data-choice="simon"><span class="fh-vb-t">Simon</span><span class="fh-vb-s" aria-live="off"></span></button>
       </div>
-      <div class="fh-res" id="fh-res" hidden>
-        <div class="fh-bar" aria-hidden="true"><span class="fh-bar-c" id="fh-bar-c"></span><span class="fh-bar-s" id="fh-bar-s"></span></div>
-        <div class="fh-res-n"><span class="fh-res-c"><b id="fh-pc-c"></b> <span id="fh-n-c"></span></span><span class="fh-res-s"><b id="fh-pc-s"></b> <span id="fh-n-s"></span></span></div>
-        <p class="fh-res-t" id="fh-res-t"></p>
-      </div>
-      <p class="fh-msg" id="fh-vmsg" role="status" aria-live="polite"></p>
-      <p class="fh-yt-fallback" id="fh-yt-fb" hidden>Votes are unavailable right now. <a data-ev="video_click" href="${YOUTUBE_URL}" target="_blank" rel="noopener">Vote in the comments on our YouTube video</a></p>
+      ${resBlock()}
+      <p class="fh-msg fh-vmsg" role="status" aria-live="polite"></p>
+      <p class="fh-yt-fallback" hidden>Votes are unavailable right now. <a data-ev="video_click" href="${YOUTUBE_URL}" target="_blank" rel="noopener">Vote in the comments on our YouTube video</a></p>
       <div class="fh-ballot-b">
         <button type="button" class="btn btn-ghost" id="fh-share" data-ev="share_click">${shareIc}<span>SHARE WITH MATES</span></button>
         <a class="fh-yt-link" id="fh-yt" data-ev="video_click" href="${YOUTUBE_URL}" target="_blank" rel="noopener">Or tell us why in the YouTube comments</a>
       </div>
       <p class="fh-msg" id="fh-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="fh-diffs" id="fh-diffs">
+      <div class="sec-head"><h3 class="h-sec">THE ${differences.length} DIFFERENCES: <span class="fh-accent">YOU VOTE</span></h3></div>
+      ${w.story ? `<p class="fh-lede">${esc(w.story)}</p>` : ''}
+      <div class="fh-vgrid">${diffCards(differences)}</div>
     </div>
     <div class="fh-notes pc" id="fh-notes"><h3 class="label">HONEST NOTES</h3><ul>${(w.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
   el.hidden = false;
@@ -120,57 +137,68 @@ function render() {
   setupVote();
 }
 
-function paintVote() {
-  const state = viewState(VS), root = $('fh-ballot');
-  root.dataset.state = state;
-  const btns = [...root.querySelectorAll('.fh-vb')];
-  const locked = state !== 'idle';
-  btns.forEach(b => {
-    const mine = VS.stored === b.dataset.choice;
+function roots() { return [...document.querySelectorAll('#freehit [data-poll]')]; }
+function paint(root) {
+  const S = ST[root.dataset.poll] || { unavailable: true };
+  const state = viewState(S), team = root.id === 'fh-ballot';
+  const locked = state !== 'idle' || !!S.notopen;
+  const lab = c => (c === 'coach' ? root.dataset.lc : root.dataset.ls);
+  root.dataset.state = S.notopen ? 'notopen' : state;
+  root.querySelectorAll('.fh-vb').forEach(b => {
+    const mine = S.stored === b.dataset.choice;
     b.disabled = locked;
     b.classList.toggle('is-mine', mine);
     b.setAttribute('aria-pressed', mine ? 'true' : 'false');
-    b.querySelector('.fh-vb-s').textContent = mine ? 'You voted ' + voteLabel(b.dataset.choice) : '';
+    b.querySelector('.fh-vb-s').textContent = mine ? 'You voted ' + lab(b.dataset.choice) : '';
   });
-  $('fh-vmsg').textContent = state === 'closed' ? 'Voting closed. Final result below.' : state === 'voted' ? 'Thanks, your vote is in.' : '';
-  const un = state === 'unavailable';
-  $('fh-yt-fb').hidden = !un;
-  $('fh-res').hidden = un || !VS.counts;
-  if (un || !VS.counts) return;
-  const p = percents(VS.counts);
-  $('fh-bar-c').style.width = p.coach + '%'; $('fh-bar-s').style.width = p.simon + '%';
-  $('fh-pc-c').textContent = 'The Coach ' + p.coach + '%'; $('fh-pc-s').textContent = 'Simon ' + p.simon + '%';
-  $('fh-n-c').textContent = '(' + VS.counts.coach + ')'; $('fh-n-s').textContent = '(' + VS.counts.simon + ')';
-  $('fh-res-t').textContent = state === 'closed' ? VS.total + ' votes in total' : votesLine(VS.total);
+  const msg = root.querySelector('.fh-vmsg'), res = root.querySelector('.fh-res');
+  if (S.notopen) {
+    msg.textContent = 'Votes open shortly'; res.hidden = true; return;
+  }
+  msg.textContent = state === 'closed' ? 'Voting closed. Final result below.' : state === 'voted' ? (team ? 'Thanks, your vote is in.' : '') : '';
+  const un = state === 'unavailable', fb = root.querySelector('.fh-yt-fallback');
+  if (fb) fb.hidden = !un;
+  else if (un) msg.textContent = 'Votes are unavailable right now.';
+  res.hidden = un || !S.counts;
+  if (un || !S.counts) return;
+  const p = percents(S.counts), q = sel => root.querySelector(sel);
+  q('.fh-bar-c').style.width = p.coach + '%'; q('.fh-bar-s').style.width = p.simon + '%';
+  q('.fh-pc-c').textContent = lab('coach') + ' ' + p.coach + '%'; q('.fh-pc-s').textContent = lab('simon') + ' ' + p.simon + '%';
+  q('.fh-n-c').textContent = '(' + S.counts.coach + ')'; q('.fh-n-s').textContent = '(' + S.counts.simon + ')';
+  q('.fh-res-t').textContent = state === 'closed' ? S.total + ' votes in total' : votesLine(S.total);
 }
+const paintAll = () => roots().forEach(paint);
 
 async function setupVote() {
-  VOTE = VOTE_CFG;
-  const ballot = $('fh-ballot');
-  if (!VOTE || !VOTE.api || !VOTE.poll) { VS.unavailable = true; paintVote(); return; }
-  VS.stored = readStored(localStorage, VOTE.poll);
-  VS.closed = isClosed(VOTE);
-  paintVote();
-  ballot.querySelectorAll('.fh-vb').forEach(b => b.addEventListener('click', () => doVote(b.dataset.choice)));
-  const r = await loadResults(fetch.bind(window), VOTE);
-  if (r.kind === 'ok') { VS.counts = r.counts; VS.total = r.total; VS.unavailable = false; } else VS.unavailable = true;
-  paintVote();
+  const v = VOTE_CFG, rs = roots();
+  const polls = rs.map(r => r.dataset.poll);
+  if (!v || !v.api || !v.poll) { polls.forEach(p => { ST[p] = { unavailable: true }; }); paintAll(); return; }
+  polls.forEach(p => { ST[p] = { stored: readStored(localStorage, p), closed: isClosed(v), unavailable: false, notopen: false, counts: null, total: 0 }; });
+  paintAll();
+  rs.forEach(r => r.querySelectorAll('.fh-vb').forEach(b => b.addEventListener('click', () => doVote(r, b.dataset.choice))));
+  const all = await loadAllResults(fetch.bind(window), v.api, polls);
+  polls.forEach(p => {
+    const r = all[p] || { kind: 'unavailable' }, S = ST[p];
+    if (r.kind === 'ok') { S.counts = r.counts; S.total = r.total; S.unavailable = false; S.notopen = false; }
+    else if (r.kind === 'notopen') { S.notopen = true; S.unavailable = false; }
+    else S.unavailable = true;
+  });
+  paintAll();
 }
 
-async function doVote(choice) {
-  if (viewState(VS) !== 'idle') return;
-  const btns = document.querySelectorAll('#fh-ballot .fh-vb');
-  btns.forEach(b => { b.disabled = true; });
-  if (window.gtag) window.gtag('event', 'freehit_vote', { choice, page: 'coach_freehit' });
-  const r = await castVote(fetch.bind(window), VOTE, choice);
-  if (r.kind === 'voted') { VS.stored = choice; writeStored(localStorage, VOTE.poll, choice); }
-  else if (r.kind === 'already') { VS.stored = VS.stored || choice; }
-  else if (r.kind === 'closed') { VS.closed = true; }
-  else { VS.unavailable = true; }
-  if (r.counts) { VS.counts = r.counts; VS.total = r.total; VS.unavailable = false; }
-  if (r.kind === 'already' && !VS.stored) VS.stored = choice;
-  paintVote();
-  if (r.kind === 'already') $('fh-vmsg').textContent = 'You have already voted. Here is the latest result.';
+async function doVote(root, choice) {
+  const poll = root.dataset.poll, S = ST[poll], v = { api: VOTE_CFG.api, poll };
+  if (!S || S.notopen || viewState(S) !== 'idle') return;
+  root.querySelectorAll('.fh-vb').forEach(b => { b.disabled = true; });
+  if (window.gtag) window.gtag('event', 'freehit_vote', { choice, poll, page: 'coach_freehit' });
+  const r = await castVote(fetch.bind(window), v, choice);
+  if (r.kind === 'voted') { S.stored = choice; writeStored(localStorage, poll, choice); }
+  else if (r.kind === 'already') { S.stored = S.stored || choice; }
+  else if (r.kind === 'closed') { S.closed = true; }
+  else { S.unavailable = true; }
+  if (r.counts) { S.counts = r.counts; S.total = r.total; S.unavailable = false; }
+  paint(root);
+  if (r.kind === 'already') root.querySelector('.fh-vmsg').textContent = 'You have already voted. Here is the latest result.';
 }
 
 async function share() {
