@@ -11,7 +11,7 @@
       "legs": [
         {
           "label": "Both teams to score",
-          "result": null
+          "result": false
         }
       ],
       "oddsHistory": [
@@ -37,15 +37,15 @@
       "legs": [
         {
           "label": "Both teams to score",
-          "result": null
+          "result": false
         },
         {
           "label": "Over 2.5 goals",
-          "result": null
+          "result": false
         },
         {
           "label": "Nicolas Jackson (Villa) 1+ shot on target in the first half",
-          "result": null
+          "result": false
         },
         {
           "label": "Morgan Rogers (Chelsea) 1+ shot on target",
@@ -67,15 +67,15 @@
       "legs": [
         {
           "label": "Both teams to score",
-          "result": null
+          "result": false
         },
         {
           "label": "Over 2.5 goals",
-          "result": null
+          "result": false
         },
         {
           "label": "Nicolas Jackson (Villa) to score in the first half",
-          "result": null
+          "result": false
         },
         {
           "label": "Morgan Rogers (Chelsea) 1+ shot on target",
@@ -83,7 +83,7 @@
         },
         {
           "label": "Draw",
-          "result": null
+          "result": false
         }
       ],
       "oddsHistory": [],

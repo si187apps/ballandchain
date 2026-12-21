@@ -70,7 +70,7 @@ test("real data: the conditional call, hedges and re-graded games", () => {
 test("season tally", () => {
   const t = tally(data.weeks);
   assert.deepEqual({ calls: t.calls, graded: t.graded, right: t.right, exact: t.exact, miss: t.miss, pts: t.pts, home: t.home },
-    { calls: 30, graded: 29, right: 21, exact: 6, miss: 8, pts: 33, home: 13 });
+    { calls: 30, graded: 30, right: 21, exact: 6, miss: 9, pts: 33, home: 13 });
   assert.equal(t.right + t.miss, t.graded);
   const per = data.weeks.map(w => tally([w]));
   assert.equal(per.reduce((n, x) => n + x.exact, 0), t.exact);

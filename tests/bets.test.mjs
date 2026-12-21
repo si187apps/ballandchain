@@ -26,7 +26,7 @@ test("data: Simon's bets, 1 / 4 / 5 links, moon shot has its own 5 legs", () => 
   for (const b of data.bets) {
     assert.equal(b.gw, 16); assert.equal(b.fixture, "che-avl"); assert.equal(b.kickoff, "2026-12-21T20:00:00Z");
     assert.equal(b.stake, 10); assert.ok(Array.isArray(b.oddsHistory)); assert.ok(b.oddsHistory.length || b.oddsNote, "every bet shows a price or a note");
-    assert.equal(b.status, "pending"); assert.ok(b.legs.every(l => l.result === null)); assert.equal(betStatus(b), "pending");
+    assert.equal(betStatus(b), "lost", "GW16: Chelsea 0-2 Villa, every chain snapped"); assert.equal(b.legs[0].result, false, "both teams to score did not land");
   }
 });
 
@@ -67,7 +67,7 @@ test("running totals", () => {
   const t = totals([mk([true], { oddsHistory: H(["2026-12-20T23:44:00Z", "2/1", 3, "A"]) }), mk([false], { oddsHistory: H(["2026-12-20T23:44:00Z", "4/1", 5, "A"]) }), mk([null])]);
   assert.deepEqual(t, { placed: 3, landed: 1, lost: 1, pending: 1, staked: 30, returned: 30, profit: 10, complete: true });
   const p = totals(data.bets);
-  assert.equal(p.placed, 3); assert.equal(p.pending, 3); assert.equal(p.staked, 30); assert.equal(p.returned, 0); assert.equal(p.profit, 0); assert.equal(p.complete, true);
+  assert.equal(p.placed, 3); assert.equal(p.lost, 3); assert.equal(p.pending, 0); assert.equal(p.staked, 30); assert.equal(p.returned, 0); assert.equal(p.profit, -30); assert.equal(p.complete, true);
   assert.equal(totals([mk([true])]).complete, false, "landed with no odds recorded cannot give a profit figure");
 });
 
@@ -75,7 +75,7 @@ test("odds render: pending, note, single snapshot, updated snapshot", async () =
   globalThis.document = { getElementById: () => null };
   globalThis.fetch = () => new Promise(() => {});
   const { oddsLine, betHTML } = await import("../js/bets.js");
-  const pend = { ...by("hot"), oddsHistory: [], oddsNote: null };
+  const pend = { ...by("hot"), oddsHistory: [], oddsNote: null, legs: by("hot").legs.map(l => ({ ...l, result: null })) };
   assert.equal(oddsLine(pend), "Odds at publication: added shortly");
   assert.equal(oddsLine(by("banker")), "Best odds 1/2 at bet365, as of 23:50, 20 Dec. £10 returns £15.");
   const h = betHTML(pend);
