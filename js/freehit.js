@@ -1,6 +1,6 @@
-import { TEAM } from './core.js?v=23';
-import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=23';
-import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=23';
+import { TEAM } from './core.js?v=24';
+import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=24';
+import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=24';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const has = v => typeof v === 'number' && Number.isFinite(v);
@@ -9,7 +9,7 @@ const POS_WORD = { GK: 'KEEPER', DEF: 'DEFENDER', MID: 'MIDFIELDER', FWD: 'FORWA
 const tz = { timeZone: 'Europe/London' };
 const when = iso => { const d = new Date(iso); return `${d.toLocaleDateString('en-GB', { ...tz, weekday: 'short', day: 'numeric', month: 'short' })} ${d.toLocaleTimeString('en-GB', { ...tz, hour: '2-digit', minute: '2-digit' })}`; };
 
-import { percents, isClosed, readStored, writeStored, viewState, loadAllResults, castVote, votesLine, label as voteLabel } from './vote-core.js?v=23';
+import { percents, isClosed, readStored, writeStored, viewState, loadAllResults, castVote, votesLine, label as voteLabel } from './vote-core.js?v=24';
 let W = null, SIDE = null, VOTE_CFG = null;
 const ST = {};   // per poll: { stored, closed, unavailable, notopen, counts, total }
 

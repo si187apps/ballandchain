@@ -88,7 +88,7 @@ test("vote goes to the YouTube channel, no fake vote counts, no dashes or banned
 test("coach page wires the section, scripts and tracked store links, with no betting", () => {
   const h = readFileSync(new URL("../coach/index.html", import.meta.url), "utf8");
   assert.match(h, /id="freehit"/);
-  assert.match(h, /\/js\/freehit\.js\?v=23/);
+  assert.match(h, /\/js\/freehit\.js\?v=24/);
   const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
   assert.match(js, /IOS_URL/);
   assert.match(js, /PLAY_URL/);

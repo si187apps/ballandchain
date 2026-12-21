@@ -8,7 +8,7 @@ const by = t => data.bets.find(b => b.tier === t);
 const H = (...e) => e.map(([at, f, dec, bk]) => ({ at, fractional: f, decimal: dec, bookmaker: bk, source: "Oddschecker" }));
 const mk = (results, extra = {}) => ({ stake: 10, kickoff: "2026-12-21T20:00:00Z", oddsHistory: [], legs: results.map(r => ({ label: "x", result: r })), ...extra });
 
-test("data: Simon's bets, 1 / 4 / 5 links, moon shot is the long shot legs plus a draw", () => {
+test("data: Simon's bets, 1 / 4 / 5 links, moon shot has its own 5 legs", () => {
   assert.ok(isBetsFile(data));
   assert.equal(data.bets.length, 3);
   assert.deepEqual(data.bets.map(b => b.tier), ["banker", "hot", "long"]);
@@ -17,7 +17,8 @@ test("data: Simon's bets, 1 / 4 / 5 links, moon shot is the long shot legs plus 
   assert.deepEqual(by("hot").legs.map(l => l.label), [
     "Both teams to score", "Over 2.5 goals",
     "Nicolas Jackson (Villa) 1+ shot on target in the first half", "Morgan Rogers (Chelsea) 1+ shot on target"]);
-  assert.deepEqual(by("long").legs.map(l => l.label), [...by("hot").legs.map(l => l.label), "Draw"]);
+  assert.deepEqual(by("long").legs.map(l => l.label), [
+    "Both teams to score", "Over 2.5 goals", "Nicolas Jackson (Villa) to score in the first half", "Morgan Rogers (Chelsea) 1+ shot on target", "Draw"]);
   assert.deepEqual(data.bets.map(nameOf), ["Banker", "Long shot", "Moon shot"]);
   assert.equal(nameOf({ tier: "hot" }), "Long shot", "falls back to the tier name when a bet has no name field");
   assert.equal(nameOf({ tier: "long", name: "Renamed" }), "Renamed", "the data name wins, so a rename is one line of data");
@@ -91,7 +92,7 @@ test("pages carry the section, the 18+ line with the BeGambleAware link, and no 
   for (const f of ["../index.html", "../record/index.html"]) {
     const h = readFileSync(new URL(f, import.meta.url), "utf8");
     assert.match(h, /18\+ \| Gamble responsibly \| <a href="https:\/\/www\.begambleaware\.org\/"[^>]*>BeGambleAware\.org<\/a>/, f);
-    assert.match(h, /\/js\/bets\.js\?v=23/, f);
+    assert.match(h, /\/js\/bets\.js\?v=24/, f);
     assert.doesNotMatch(h, /guarantee/i, f);
   }
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");

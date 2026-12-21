@@ -1,7 +1,7 @@
 // Share card renderer: ONE canvas renderer for the story (1080x1920) and the link preview (1200x630).
 // card.html shows this canvas, the share sheet previews it and phones share its PNG, so preview = shared image.
 // All art is same origin, so the canvas is never tainted and toBlob always works.
-import { STORY, OG, chainGrid } from './card-core.js?v=23';
+import { STORY, OG, chainGrid } from './card-core.js?v=24';
 
 const C = { bg: '#07090F', bg2: '#0B0F1A', ink: '#E8ECF4', ink2: '#A9B2C4', ink3: '#78839A', cyan: '#19F0FF', gold: '#FFC93C', mag: '#FF2BD6', white: '#FFFFFF' };
 const TONE = { gold: C.gold, cyan: C.cyan, snap: C.mag, dark: C.ink3 };
@@ -125,13 +125,15 @@ function chain(x, art, m, X, Y, W, o) {
       const ar = im.width / im.height, w = Math.min(faceW, faceH * ar), h = w / ar;
       x.save();
       if (L.state !== 'dark') { x.shadowColor = GLOW[L.tone]; x.shadowBlur = 34 * k; }
+      if (L.state === 'gold') x.filter = 'saturate(.92) brightness(.9)';
       x.drawImage(im, cx - w / 2, y0 + (faceH - h) / 2, w, h);
       x.restore();
       o.label(x, L, cx, y0 + faceH, cell, k);
     });
     idx.slice(0, -1).forEach((i, j) => {
       const s = art['side_' + m.sides[i]], sw = cell * .568, sh = sw * s.height / s.width;
-      x.drawImage(s, x0 + cell * (j + 1) - sw / 2, y0 + faceH / 2 - sh / 2, sw, sh);
+      x.save(); if (m.sides[i] === 'gold') x.filter = 'saturate(.92) brightness(.9)';
+      x.drawImage(s, x0 + cell * (j + 1) - sw / 2, y0 + faceH / 2 - sh / 2, sw, sh); x.restore();
     });
   }
   return rows * rowH + (rows - 1) * gap;

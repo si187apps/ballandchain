@@ -86,6 +86,9 @@ h1,h2,h3,p{margin:0}
 .lk .face{width:80%;aspect-ratio:347/250;object-fit:contain;position:relative;z-index:1}
 .side{position:absolute;top:0;z-index:2;width:calc(56.8% / var(--n));margin-top:calc(28.8% / var(--n));transform:translate(-50%,-50%);pointer-events:none}
 .lk-dark .face{opacity:.9}
+/* landed gold toned down: less glare, still clearly gold */
+.lk-gold .face,.side[src*="side_gold"]{filter:saturate(.92) brightness(.9)}
+.lg-st>span{color:var(--ink2);font-weight:700}
 
 .lg-l{display:grid;justify-items:center;gap:6px;margin-top:10px;text-align:center;white-space:nowrap}
 .lg-fx{font:700 var(--s2)/1 var(--f);font-stretch:85%;letter-spacing:.04em;color:var(--ink)}
