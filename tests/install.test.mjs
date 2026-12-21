@@ -50,7 +50,7 @@ test("every page links the manifest, touch icon and theme colour, and all asset 
     assert.doesNotMatch(h, /site\.css\?v=(?!27)\d+/, f);
   }
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const CACHE = 'bc-v28'/);
+  assert.match(sw, /const CACHE = 'bc-v29'/);
   assert.match(sw, /\/css\/site\.css\?v=27/);
 });
 
