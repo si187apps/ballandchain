@@ -47,11 +47,11 @@ test("every page links the manifest, touch icon and theme colour, and all asset 
   for (const f of ["../index.html", "../record/index.html", "../coach/index.html", "../privacy/index.html", "../card.html"]) {
     const h = readFileSync(new URL(f, import.meta.url), "utf8");
     assert.doesNotMatch(h, /"\/js\/[\w-]+\.js\?v=(?!25)\d+/, f);
-    assert.doesNotMatch(h, /site\.css\?v=(?!26)\d+/, f);
+    assert.doesNotMatch(h, /site\.css\?v=(?!27)\d+/, f);
   }
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const CACHE = 'bc-v27'/);
-  assert.match(sw, /\/css\/site\.css\?v=26/);
+  assert.match(sw, /const CACHE = 'bc-v28'/);
+  assert.match(sw, /\/css\/site\.css\?v=27/);
 });
 
 test("service worker never touches other origins and is network first for pages and json", () => {
