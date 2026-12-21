@@ -1,8 +1,8 @@
-import './install.js?v=24';
-import { TEAM } from './core.js?v=24';
+import './install.js?v=25';
+import { TEAM } from './core.js?v=25';
 import { AI_URL, isDifferential, actualFor, runningScore, phase, samePlayer, simonWeek,
   IOS_URL, PLAY_URL, deviceStore, isCoachFile, probeGws, pickWeeks, captainSlots, lastWeek, simonLast,
-  resultsFor, applyResults, gradePick, VERDICT_WORD, summarisePicks, applyExclusions } from './coach-core.js?v=24';
+  resultsFor, applyResults, gradePick, VERDICT_WORD, summarisePicks, applyExclusions } from './coach-core.js?v=25';
 const $ = id => document.getElementById(id);
 const BASE = '/';
 const YT_VIDEOS = 'https://www.youtube.com/@BallandChain187/videos';
@@ -205,6 +205,6 @@ document.addEventListener('click', e => {
   const ev = e.target.closest('[data-ev]'); if (ev && window.gtag) window.gtag('event', ev.dataset.ev, { page: 'coach', gw: NEXT ? NEXT.gw : undefined, app: ev.dataset.app || undefined });
 });
 
-fetch(BASE + 'data/coach.json').then(r => r.json()).then(c => { CFG = c; })
+fetch(BASE + 'data/coach.json', { cache: 'no-cache' }).then(r => r.json()).then(c => { CFG = c; })
   .catch(() => { CFG = { currentGw: 17, firstGw: 17, weeks: [] }; })
   .then(() => { render(); load(); });

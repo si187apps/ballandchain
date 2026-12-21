@@ -2,7 +2,7 @@
 // Pages and JSON go network first so predictions are never stale; the cache is only the offline fallback.
 // The live vote counter (votes.si187apps.com) is another origin, so it always goes straight to the network and is never cached.
 // Anything outside / (the live scores and Coach hosts, analytics, the cookie banner) is never touched.
-const CACHE = 'bc-v26';
+const CACHE = 'bc-v27';
 const SHELL = ['/', '/record/', '/coach/', '/css/site.css?v=26', '/img/channel_logo.jpg'];
 
 self.addEventListener('install', e => {

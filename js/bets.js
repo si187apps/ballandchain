@@ -1,5 +1,5 @@
 // Renders our bet chains on the home page (#bets-list) and the record page (#bets-record).
-import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, money, signedMoney } from './bets-core.js?v=24';
+import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, money, signedMoney } from './bets-core.js?v=25';
 const BASE = '/';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const tz = { timeZone:'Europe/London' };
@@ -60,5 +60,5 @@ function renderRecord(d) {
     return `<li class="bt-row"><span class="bt-r-t">${esc(nameOf(b))} <small>${b.legs.length} ${b.legs.length === 1 ? 'link' : 'links'}</small></span><span class="oc-status ${PILL[s]} bt-pill">${STATUS[s]}</span><span class="bt-r-o">${oddsLine(b)}</span><span class="bt-r-p">${s === 'pending' ? 'P/L: pending' : p == null ? 'P/L: pending odds' : 'P/L: ' + signedMoney(p)}</span></li>`;
   }).join('');
 }
-fetch(BASE + 'data/bets.json').then(r => r.json()).then(d => { if (!d || !Array.isArray(d.bets)) return; renderHome(d); renderRecord(d); })
+fetch(BASE + 'data/bets.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { if (!d || !Array.isArray(d.bets)) return; renderHome(d); renderRecord(d); })
   .catch(() => { for (const id of ['bets-home', 'bets-record']) { const e = document.getElementById(id); if (e) e.hidden = true; } });

@@ -1,6 +1,6 @@
-import { TEAM } from './core.js?v=24';
-import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=24';
-import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=24';
+import { TEAM } from './core.js?v=25';
+import { IOS_URL, PLAY_URL, deviceStore } from './coach-core.js?v=25';
+import { YOUTUBE_URL, isFreeHitFile, pickWeek, captainOf, computedTotal, actualTotal, compare, keyOf, money, pts } from './freehit-core.js?v=25';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const has = v => typeof v === 'number' && Number.isFinite(v);
@@ -9,7 +9,7 @@ const POS_WORD = { GK: 'KEEPER', DEF: 'DEFENDER', MID: 'MIDFIELDER', FWD: 'FORWA
 const tz = { timeZone: 'Europe/London' };
 const when = iso => { const d = new Date(iso); return `${d.toLocaleDateString('en-GB', { ...tz, weekday: 'short', day: 'numeric', month: 'short' })} ${d.toLocaleTimeString('en-GB', { ...tz, hour: '2-digit', minute: '2-digit' })}`; };
 
-import { percents, isClosed, readStored, writeStored, viewState, loadAllResults, castVote, votesLine, label as voteLabel } from './vote-core.js?v=24';
+import { percents, isClosed, readStored, writeStored, viewState, loadAllResults, castVote, votesLine, label as voteLabel } from './vote-core.js?v=25';
 let W = null, SIDE = null, VOTE_CFG = null;
 const ST = {};   // per poll: { stored, closed, unavailable, notopen, counts, total }
 
@@ -215,7 +215,7 @@ async function share() {
 }
 
 SIDE = deviceStore(navigator.userAgent, navigator.platform, navigator.maxTouchPoints || 0);
-fetch('/data/freehit.json').then(r => r.json()).then(d => {
+fetch('/data/freehit.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   if (!isFreeHitFile(d)) return;
   VOTE_CFG = d.vote || null;
   W = pickWeek(d);

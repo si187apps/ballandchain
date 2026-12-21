@@ -1,8 +1,8 @@
-import './install.js?v=24';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=24';
-import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=24';
-import { cardModel } from './card-core.js?v=24';
-import { renderCard, toPng } from './card-draw.js?v=24';
+import './install.js?v=25';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=25';
+import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=25';
+import { cardModel } from './card-core.js?v=25';
+import { renderCard, toPng } from './card-draw.js?v=25';
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const PAGE = document.body.dataset.page;
@@ -309,7 +309,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('sheet') && !$('sheet').hidden) closeShare(); else if ($('yours')) openYours(false); } });
 
-fetch(BASE + 'data/record.json').then(r => r.json()).then(d => {
+fetch(BASE + 'data/record.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   D = d; W16 = d.weeks.find(w => w.gw === 16);
   if (PAGE === 'record') return renderRecord();
   let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}

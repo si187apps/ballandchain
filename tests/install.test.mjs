@@ -42,15 +42,15 @@ test("every page links the manifest, touch icon and theme colour, and all asset 
     assert.doesNotMatch(h, /v=11/, f);
   }
   for (const f of ["app.js", "coach.js", "coach-core.js", "live-core.js", "install.js", "ads.js", "freehit.js", "freehit-core.js", "card.js", "card-core.js", "card-draw.js"]) {
-    assert.doesNotMatch(readFileSync(new URL("../js/" + f, import.meta.url), "utf8"), /\?v=(?!24)\d+/, f);
+    assert.doesNotMatch(readFileSync(new URL("../js/" + f, import.meta.url), "utf8"), /\?v=(?!25)\d+/, f);
   }
   for (const f of ["../index.html", "../record/index.html", "../coach/index.html", "../privacy/index.html", "../card.html"]) {
     const h = readFileSync(new URL(f, import.meta.url), "utf8");
-    assert.doesNotMatch(h, /"\/js\/[\w-]+\.js\?v=(?!24)\d+/, f);
+    assert.doesNotMatch(h, /"\/js\/[\w-]+\.js\?v=(?!25)\d+/, f);
     assert.doesNotMatch(h, /site\.css\?v=(?!26)\d+/, f);
   }
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(sw, /const CACHE = 'bc-v26'/);
+  assert.match(sw, /const CACHE = 'bc-v27'/);
   assert.match(sw, /\/css\/site\.css\?v=26/);
 });
 
