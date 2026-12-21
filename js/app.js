@@ -158,7 +158,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && W1
 // ---- share ----
 const EM = { exact:'🟨', result:'🟦', miss:'⬛', open:'⬜' };
 const CH = { gold:'🔗', cyan:'⬜', snap:'💥', dark:'⬛' };
-const SITE = 'ballandchain.si187apps.com';
+const SITE = 'https://ballandchain.si187apps.com';
 const YOUTUBE_URL = 'https://www.youtube.com/@BallandChain187';
 const TIKTOK_URL = 'https://www.tiktok.com/@ballandchainfootball';
 const INSTAGRAM_URL = 'https://www.instagram.com/ballandchainfootball/';   // change here if the handle changes
@@ -232,7 +232,7 @@ async function shareStory() {
 async function shareLink() {
   const legs = legsFor(shareWho);
   track('link');
-  const url = `https://${linkFor(legs)}`, text = shareText(shareWho, legs).split('\n').slice(0, -1).join('\n');
+  const url = linkFor(legs), text = shareText(shareWho, legs).split('\n').slice(0, -1).join('\n');
   if (typeof navigator.share === 'function') {
     try { await navigator.share({ title: 'Ball and Chain GW16', text, url }); return; }
     catch (err) { if (err && err.name === 'AbortError') return; }
@@ -253,7 +253,7 @@ function openShare(who) {
   $('sh-who').textContent = who === 'us' ? 'OUR CHAIN' : 'YOUR CHAIN';
   $('grid-text').textContent = shareText(who, legs);
   $('wa-code').textContent = shareCode(legs);
-  const enc = encodeURIComponent, full = `https://${linkFor(legs)}`, msg = shareText(who, legs);
+  const enc = encodeURIComponent, full = linkFor(legs), msg = shareText(who, legs);
   $('sn-wa').href = `https://wa.me/?text=${enc(msg)}`;
   $('sn-x').href = `https://twitter.com/intent/tweet?text=${enc(msg)}`;
   $('sn-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(full)}`;
