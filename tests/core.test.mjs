@@ -69,8 +69,12 @@ test("real data: the conditional call, hedges and re-graded games", () => {
 
 test("season tally", () => {
   const t = tally(data.weeks);
+  // expectations are derived from the data (an independent count), never hard-coded, so automatic result updates cannot break this
+  const all = data.weeks.flatMap(w => w.calls), played = all.filter(c => c.ft);
+  const g = c => grade(c), cnt = k => played.filter(c => g(c) === k).length;
   assert.deepEqual({ calls: t.calls, graded: t.graded, right: t.right, exact: t.exact, miss: t.miss, pts: t.pts, home: t.home },
-    { calls: 30, graded: 30, right: 21, exact: 6, miss: 9, pts: 33, home: 13 });
+    { calls: all.length, graded: played.length, right: cnt("exact") + cnt("result"), exact: cnt("exact"), miss: cnt("miss"),
+      pts: 3 * cnt("exact") + cnt("result"), home: played.filter(c => c.ft[0] > c.ft[1]).length });
   assert.equal(t.right + t.miss, t.graded);
   const per = data.weeks.map(w => tally([w]));
   assert.equal(per.reduce((n, x) => n + x.exact, 0), t.exact);

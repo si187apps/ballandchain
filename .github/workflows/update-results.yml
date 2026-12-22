@@ -1,0 +1,61 @@
+name: Update results
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-results
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Pull results from the FPL fixtures feed
+        run: python3 scripts/update_results.py
+
+      - name: Decide whether anything changed
+        id: diff
+        run: |
+          if git diff --quiet -- data/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No data changes. Nothing to do."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- data/
+          fi
+
+      - name: Run the tests
+        id: tests
+        if: steps.diff.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          node --test tests/*.test.mjs
+
+      - name: Tests failed, not pushing
+        if: steps.diff.outputs.changed == 'true' && steps.tests.outcome != 'success'
+        run: |
+          echo "::warning::Automatic results would have broken the tests, so nothing was pushed. Fix the tests or edit the data by hand."
+          git checkout -- data/
+
+      - name: Commit and push
+        if: steps.diff.outputs.changed == 'true' && steps.tests.outcome == 'success'
+        run: |
+          git config user.name "Si187Apps"
+          git config user.email "studio@si187apps.com"
+          git add data/record.json data/bets.json
+          git commit -m "Auto: results from FPL fixtures feed"
+          git push

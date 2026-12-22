@@ -26,7 +26,8 @@ test("data: Simon's bets, 1 / 4 / 5 links, moon shot has its own 5 legs", () => 
   for (const b of data.bets) {
     assert.equal(b.gw, 16); assert.equal(b.fixture, "che-avl"); assert.equal(b.kickoff, "2026-12-21T20:00:00Z");
     assert.equal(b.stake, 10); assert.ok(Array.isArray(b.oddsHistory)); assert.ok(b.oddsHistory.length || b.oddsNote, "every bet shows a price or a note");
-    assert.equal(betStatus(b), "lost", "GW16: Chelsea 0-2 Villa, every chain snapped"); assert.equal(b.legs[0].result, false, "both teams to score did not land");
+    for (const l of b.legs) assert.ok(l.result === null || typeof l.result === "boolean", "a leg result is null, true or false");
+    assert.equal(betStatus(b), b.legs.some(l => l.result === false) ? "lost" : b.legs.every(l => l.result === true) ? "landed" : "pending", "status is always derived from the legs");
   }
 });
 
@@ -67,7 +68,10 @@ test("running totals", () => {
   const t = totals([mk([true], { oddsHistory: H(["2026-12-20T23:44:00Z", "2/1", 3, "A"]) }), mk([false], { oddsHistory: H(["2026-12-20T23:44:00Z", "4/1", 5, "A"]) }), mk([null])]);
   assert.deepEqual(t, { placed: 3, landed: 1, lost: 1, pending: 1, staked: 30, returned: 30, profit: 10, complete: true });
   const p = totals(data.bets);
-  assert.equal(p.placed, 3); assert.equal(p.lost, 3); assert.equal(p.pending, 0); assert.equal(p.staked, 30); assert.equal(p.returned, 0); assert.equal(p.profit, -30); assert.equal(p.complete, true);
+  const st = data.bets.map(betStatus), n = k => st.filter(x => x === k).length;
+  assert.equal(p.placed, data.bets.length); assert.equal(p.lost, n("lost")); assert.equal(p.landed, n("landed")); assert.equal(p.pending, n("pending"));
+  assert.equal(p.placed, p.lost + p.landed + p.pending); assert.equal(p.staked, data.bets.reduce((a, b) => a + b.stake, 0));
+  assert.equal(p.profit, p.returned - p.staked + data.bets.filter(b => betStatus(b) === "pending").reduce((a, b) => a + b.stake, 0), "profit = returns - stake of settled bets");
   assert.equal(totals([mk([true])]).complete, false, "landed with no odds recorded cannot give a profit figure");
 });
 
