@@ -213,7 +213,10 @@ h1,h2,h3,p{margin:0}
 .foot-app img{width:40px;height:40px;border-radius:9px}
 .foot-brand span,.foot-app span{display:grid;gap:4px}
 .foot-brand small,.foot-app small{color:var(--ink3);font-size:var(--s1)}
-@media (min-width:1024px){.foot-in{grid-template-columns:auto auto 1fr;align-items:center;gap:40px}.foot-in .fine{text-align:right}}
+.foot-odds{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:44px;justify-self:start;color:var(--ink2);font-size:var(--s1);text-decoration:none}
+.foot-odds img{width:126px;height:14px}
+.foot-odds:hover span{text-decoration:underline}
+@media (min-width:1024px){.foot-in{grid-template-columns:auto auto 1fr;align-items:center;gap:40px}.foot-in .fine{grid-column:1/-1}}
 
 /* ---------- share sheet ---------- */
 .sheet{position:fixed;inset:0;z-index:80}

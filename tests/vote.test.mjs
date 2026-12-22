@@ -79,7 +79,7 @@ test("wiring: data, page, privacy, service worker", () => {
   const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
   assert.match(js, /vote-core\.js\?v=25/);
   const p = readFileSync(new URL("../privacy/index.html", import.meta.url), "utf8");
-  assert.match(p, /FREE HIT VOTE/); assert.match(p, /21 December 2026/); assert.doesNotMatch(p, /20 December 2026/);
+  assert.match(p, /FREE HIT VOTE/); assert.match(p, /22 December 2026/); assert.doesNotMatch(p, /20 December 2026/);
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
   assert.match(sw, /votes\.si187apps\.com/);
   assert.match(sw, /url\.origin !== self\.location\.origin/);
