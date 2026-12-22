@@ -1025,3 +1025,16 @@ h1,h2,h3,p{margin:0}
 .hp-k{font:800 var(--s1)/1 var(--f);letter-spacing:.14em;color:var(--cyan)}
 .rec-main .hp{margin:0}
 .hp .h-sec{margin:0}
+
+/* ---------- bookmaker odds ---------- */
+.r-odds{grid-column:1/-1;grid-row:3;min-height:44px;margin-top:8px;border:1px solid var(--line2);border-radius:var(--r);background:rgba(25,240,255,.06);color:var(--cyan);font:800 var(--s1)/1 var(--f);letter-spacing:.1em;cursor:pointer}
+.r-odds::before{content:"COMPARE "}
+.r-odds:hover{border-color:var(--cyan)}
+@media (min-width:1024px){.r-odds{grid-column:6;grid-row:1;margin:0}.r-odds::before{content:""}.row.has-odds .r-st{display:none}}
+.odds{width:min(640px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--cyan);border-radius:12px;background:var(--bg2);color:var(--ink);overflow:auto}
+.odds::backdrop{background:rgba(3,4,8,.78)}
+.odds-in{padding:16px}
+.odds-call{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.odds-msg{margin:0 0 16px;color:var(--ink2);font-size:var(--s2);line-height:1.5}
+#odds-body{min-height:120px;margin:8px 0 16px}
+.odds .fine{margin:8px 0 0}

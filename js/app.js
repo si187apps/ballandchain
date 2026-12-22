@@ -1,8 +1,10 @@
-import './install.js?v=25';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=25';
-import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=25';
-import { cardModel } from './card-core.js?v=25';
-import { renderCard, toPng } from './card-draw.js?v=25';
+import './install.js?v=26';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=26';
+import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=26';
+import { cardModel } from './card-core.js?v=26';
+import { renderCard, toPng } from './card-draw.js?v=26';
+import { showOdds, matchId } from './odds-core.js?v=26';
+import { openOdds } from './odds.js?v=26';
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const PAGE = document.body.dataset.page;
@@ -24,7 +26,7 @@ const pickPlain = c => outcomeLabel(c) + (scoreList(c).length ? ' ' + scoreList(
 const disc = code => `<span class="disc" style="--tc:${TEAM[code][1]}" aria-hidden="true">${code}</span>`;
 const tagsHTML = c => (isConditional(c) ? '<span class="tag tag-if">CONDITIONAL</span>' : '');
 
-let D, W16, picks = [];
+let D, W16, picks = [], ODDS = {};
 // Live overlay (provisional, from the score feed). The official record never changes from the browser.
 const FEED = 'https://live.si187apps.com/live';
 let LIVE = {};
@@ -78,13 +80,14 @@ function rowHTML(c) {
     : `<button type="button" class="r-act add${on ? ' on' : ''}" data-id="${c.id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${TEAM[c.h][0]} v ${TEAM[c.a][0]} ${on ? 'from' : 'to'} your chain"><img src="${BASE}img/link_cyan.png" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${on ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 6v12M6 12h12'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   const tags = tagsHTML(c);
   const pvCls = pv ? ` is-prov pv-${pv.tone}${pv.final ? ' pv-ft pk-' + pv.kind : ' pv-live'}` : '';
-  return `<li class="row g-${g}${tags ? ' has-tag' : ''}${pvCls}">
+  return `<li class="row${showOdds(ODDS, W16.gw, c, NOW()) ? ' has-odds' : ''} g-${g}${tags ? ' has-tag' : ''}${pvCls}">
     ${left}${ours ? `<span class="r-ours" title="In our 3-link chain"><img src="${BASE}img/side_cyan.png" alt="In our chain"></span>` : ''}
     <span class="r-tm r-h">${disc(c.h)}<span class="nm">${TEAM[c.h][0]}</span></span>${sc('H', 0)}
     <span class="r-tm r-a">${disc(c.a)}<span class="nm">${TEAM[c.a][0]}</span></span>${sc('A', 1)}
     <span class="r-pick"><span class="pk-k">${pv ? pv.word : g === 'open' ? 'OUR PICK' : VERD[g] + ' · ' + PTS[g]}</span>${pickHTML(c, pv && pv.final ? lv : null)}${tags ? `<span class="tags">${tags}</span>` : ''}</span>
     <span class="r-ft">${live ? `<span class="tag tag-live">LIVE</span>` : ''}${sh ? `<span class="r-fs">${sh[0]}-${sh[1]}</span>` : ''}</span>
     <span class="r-st">${pv ? `<span class="vchip ${pv.final ? 'v-' + pv.kind : 'v-lv v-lv-' + pv.tone}">${pv.word}</span>` : `<span class="vchip v-${g}">${g === 'open' ? (lock ? 'LIVE' : 'TO PLAY') : VERD[g] + ' · ' + PTS[g]}</span>`}</span>
+    ${showOdds(ODDS, W16.gw, c, NOW()) ? `<button type="button" class="r-odds" data-odds="${c.id}" aria-haspopup="dialog" aria-label="Compare odds for ${TEAM[c.h][0]} v ${TEAM[c.a][0]}">ODDS</button>` : ''}
     ${act}</li>`;
 }
 function renderDays() {
@@ -302,6 +305,7 @@ function renderRecord() {
 // ---- boot ----
 document.addEventListener('click', e => {
   const a = e.target.closest('.add'); if (a) { const id = a.dataset.id; picks = picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id]; if (window.gtag) window.gtag('event', 'slip_built', { gw: 16, picks: picks.length }); renderDays(); renderYours(); const b = document.querySelector(`.add[data-id="${id}"]`); b && b.focus({ preventScroll:true }); return; }
+  const od = e.target.closest('[data-odds]'); if (od) { const c = W16.calls.find(x => x.id === od.dataset.odds); return openOdds({ id: matchId(ODDS, W16.gw, c.id), title: `${TEAM[c.h][0]} v ${TEAM[c.a][0]}`, call: pickHTML(c) }); }
   const sh = e.target.closest('[data-share]'); if (sh) return openShare(sh.dataset.share);
   const nw = e.target.closest('[data-net]'); if (nw && window.gtag) window.gtag('event', 'share_click', { network: nw.dataset.net });
   if (e.target.closest('[data-close]')) return closeShare();
@@ -316,6 +320,7 @@ fetch(BASE + 'data/record.json', { cache: 'no-cache' }).then(r => r.json()).then
   picks = Q.get('c') ? idsFromCode(Q.get('c'), W16.calls) : saved;
   picks = picks.filter(id => W16.calls.some(c => c.id === id));
   renderHero(); renderDays(); renderYours();
+  fetch(BASE + 'data/odds.json', { cache: 'no-cache' }).then(r => r.json()).then(o => { ODDS = o; renderDays(); }).catch(() => {});
   liveLoop();
   const t = tally(D.weeks);
   $('tally').innerHTML = tallyHTML(t);

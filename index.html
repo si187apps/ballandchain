@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="Can you beat it? Our calls, graded in public.">
 <meta name="twitter:image" content="https://ballandchain.si187apps.com/share/og-gw16.png">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=28">
+<link rel="stylesheet" href="/css/site.css?v=29">
 <link rel="stylesheet" href="/assets/css/cookie-banner.css?v=3">
 </head>
 <body data-page="calls">
@@ -146,16 +146,6 @@
         <p>Your AI menswear stylist. Tell it where you are going and what you want to spend, and it builds 3 outfits.</p>
         <div class="hs-btns"><a class="btn btn-ghost" data-hs="ios" data-ev="app_click" data-app="strip_togged_ios" href="https://apps.apple.com/app/apple-store/id6830407645?pt=113544812&amp;ct=bcsite&amp;mt=8" target="_blank" rel="noopener" aria-label="Togged: AI Stylist on the App Store"><span>APP STORE</span></a><a class="btn btn-ghost" data-hs="android" data-ev="app_click" data-app="strip_togged_android" href="https://play.google.com/store/apps/details?id=com.si187apps.outfitstylist&amp;referrer=utm_source%3Dbcsite%26utm_medium%3Dsocial%26utm_campaign%3Dhouse_ad" target="_blank" rel="noopener" aria-label="Togged: AI Stylist on Google Play"><span>GOOGLE PLAY</span></a></div>
       </article></li>
-      <li><article class="hs-card" aria-labelledby="hs-santa">
-        <div class="hs-top"><img src="/img/app_santa.png" alt="Save Santa: Christmas Maze app icon" width="64" height="64" loading="lazy"><div><span class="hs-tag">FOR THE FAMILY</span><h3 id="hs-santa">Save Santa: Christmas Maze</h3></div></div>
-        <p>Tilt your phone to roll Rudolph through icy mazes, find Santa and break his chains.</p>
-        <div class="hs-btns"><a class="btn btn-ghost" data-hs="ios" data-ev="app_click" data-app="strip_santa_ios" href="https://apps.apple.com/app/apple-store/id942528532?pt=113544812&amp;ct=bcsite&amp;mt=8" target="_blank" rel="noopener" aria-label="Save Santa: Christmas Maze on the App Store"><span>APP STORE</span></a><a class="btn btn-ghost" data-hs="android" data-ev="app_click" data-app="strip_santa_android" href="https://play.google.com/store/apps/details?id=com.si187apps.savesanta&amp;referrer=utm_source%3Dbcsite%26utm_medium%3Dsocial%26utm_campaign%3Dhouse_ad" target="_blank" rel="noopener" aria-label="Save Santa: Christmas Maze on Google Play"><span>GOOGLE PLAY</span></a></div>
-      </article></li>
-      <li><article class="hs-card" aria-labelledby="hs-petmaze">
-        <div class="hs-top"><img src="/img/app_petmaze.png" alt="My Pet Maze: Storybook Game app icon" width="64" height="64" loading="lazy"><div><span class="hs-tag">FOR THE FAMILY</span><h3 id="hs-petmaze">My Pet Maze: Storybook Game</h3></div></div>
-        <p>A gentle maze adventure for children aged 4 to 10. Guide a friendly pet and unlock a storybook chapter.</p>
-        <div class="hs-btns"><a class="btn btn-ghost" data-hs="ios" data-ev="app_click" data-app="strip_petmaze_ios" href="https://apps.apple.com/app/apple-store/id6787447871?pt=113544812&amp;ct=bcsite&amp;mt=8" target="_blank" rel="noopener" aria-label="My Pet Maze: Storybook Game on the App Store"><span>APP STORE</span></a><a class="btn btn-ghost" data-hs="android" data-ev="app_click" data-app="strip_petmaze_android" href="https://play.google.com/store/apps/details?id=com.si187apps.mypetmaze&amp;referrer=utm_source%3Dbcsite%26utm_medium%3Dsocial%26utm_campaign%3Dhouse_ad" target="_blank" rel="noopener" aria-label="My Pet Maze: Storybook Game on Google Play"><span>GOOGLE PLAY</span></a></div>
-      </article></li>
     </ul>
   </div>
 </section>
@@ -168,6 +158,17 @@
     <p class="fine">Free to play, for fun. 18+. © 2026 SI187 Enterprises Ltd · <a href="https://si187apps.com">si187apps.com</a> · <a href="/privacy/">Privacy</a> · <a href="https://si187apps.com/terms/">Terms</a> · <a href="#" onclick="window.si187CookiePrefs &amp;&amp; window.si187CookiePrefs(); return false;">Cookie preferences</a></p>
   </div>
 </footer>
+
+<dialog class="odds" id="odds" aria-labelledby="odds-t">
+  <div class="odds-in">
+    <div class="sheet-head"><h2 class="label" id="odds-t"></h2><button type="button" class="icon-btn" data-odds-close aria-label="Close odds"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <p class="odds-call"><span class="pk-k">OUR PICK</span><span id="odds-call"></span></p>
+    <p class="ad-label">Advertisement: bookmaker prices and links</p>
+    <div id="odds-body"></div>
+    <p class="fine bt-18">18+ | <a href="https://www.begambleaware.org/" target="_blank" rel="noopener">BeGambleAware.org</a> | Gamble responsibly</p>
+    <p class="fine">Prices are supplied by Oddspedia and can change. Check the price with the bookmaker before you bet.</p>
+  </div>
+</dialog>
 
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-scrim" data-close></div>
@@ -234,10 +235,10 @@
     </div>
   </div>
 </div>
-<script type="module" src="/js/app.js?v=25"></script>
-<script type="module" src="/js/ads.js?v=25"></script>
-<script type="module" src="/js/bets.js?v=25"></script>
-<script src="/js/house-ads.js?v=25" defer></script>
+<script type="module" src="/js/app.js?v=26"></script>
+<script type="module" src="/js/ads.js?v=26"></script>
+<script type="module" src="/js/bets.js?v=26"></script>
+<script src="/js/house-ads.js?v=26" defer></script>
 <script src="/assets/js/cookie-banner.js?v=3"></script>
 </body>
 </html>

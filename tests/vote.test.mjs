@@ -77,7 +77,7 @@ test("wiring: data, page, privacy, service worker", () => {
   const d = JSON.parse(readFileSync(new URL("../data/freehit.json", import.meta.url), "utf8"));
   assert.deepEqual(d.vote, { poll: "gw17-freehit", api: "https://votes.si187apps.com", closesAt: "2026-12-26T11:00:00Z" });
   const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
-  assert.match(js, /vote-core\.js\?v=25/);
+  assert.match(js, /vote-core\.js\?v=26/);
   const p = readFileSync(new URL("../privacy/index.html", import.meta.url), "utf8");
   assert.match(p, /FREE HIT VOTE/); assert.match(p, /22 December 2026/); assert.doesNotMatch(p, /20 December 2026/);
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");

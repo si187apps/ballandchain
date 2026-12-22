@@ -2,8 +2,8 @@
 // Pages and JSON go network first so predictions are never stale; the cache is only the offline fallback.
 // The live vote counter (votes.si187apps.com) is another origin, so it always goes straight to the network and is never cached.
 // Anything outside / (the live scores and Coach hosts, analytics, the cookie banner) is never touched.
-const CACHE = 'bc-v30';
-const SHELL = ['/', '/record/', '/coach/', '/css/site.css?v=28', '/img/channel_logo.jpg'];
+const CACHE = 'bc-v31';
+const SHELL = ['/', '/record/', '/coach/', '/css/site.css?v=29', '/img/channel_logo.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting()));

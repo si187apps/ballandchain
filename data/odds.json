@@ -1,0 +1,15 @@
+{
+  "_source": "Oddspedia match IDs from widgets.oddspedia.com, Game Odds Comparison, Premier League. Key = call id in record.json (home-away, lower case).",
+  "17": {
+    "avl-lee": "10120021",
+    "eve-sun": "10120024",
+    "ful-bha": "10120025",
+    "ips-bre": "10120027",
+    "tot-bou": "10120030",
+    "hul-liv": "10120026",
+    "new-mci": "10120029",
+    "cov-che": "10120022",
+    "mun-nfo": "10120028",
+    "cry-ars": "10120023"
+  }
+}
