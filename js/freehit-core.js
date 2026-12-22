@@ -28,20 +28,26 @@ export function actualTotal(team) {
   return num(team.actual) ?? round1(ps.reduce((s, p) => s + p.actual * (p.captain ? 2 : 1), 0));
 }
 
-// Shared starters, and the differences paired by position (in listed order within a position).
+// Shared starters, and the differences paired by position (in listed order within a position),
+// then any left over because the formations differ.
 export function compare(week) {
   const c = week.coach.players, s = week.simon.players;
   const sk = new Set(s.map(keyOf)), ck = new Set(c.map(keyOf));
   const shared = c.filter(p => sk.has(keyOf(p))).map(p => p.name);
   const onlyC = c.filter(p => !sk.has(keyOf(p))), onlyS = s.filter(p => !ck.has(keyOf(p)));
-  const differences = [];
+  const differences = [], restC = [], restS = [];
+  const add = (coach, simon) => {
+    const pos = coach && simon && coach.pos !== simon.pos ? `${coach.pos}/${simon.pos}` : (coach || simon).pos;
+    differences.push({ pos, coach, simon, note: (week.diffNotes && coach && week.diffNotes[coach.name]) || '', poll: (week.diffPolls && coach && week.diffPolls[coach.name]) || null });
+  };
   for (const pos of POS_ORDER) {
     const a = onlyC.filter(p => p.pos === pos), b = onlyS.filter(p => p.pos === pos);
-    for (let i = 0; i < Math.max(a.length, b.length); i++) {
-      const coach = a[i] || null, simon = b[i] || null;
-      differences.push({ pos, coach, simon, note: (week.diffNotes && coach && week.diffNotes[coach.name]) || '', poll: (week.diffPolls && coach && week.diffPolls[coach.name]) || null });
-    }
+    const n = Math.min(a.length, b.length);
+    for (let i = 0; i < n; i++) add(a[i], b[i]);
+    restC.push(...a.slice(n)); restS.push(...b.slice(n));
   }
+  // Different formations leave spare players in different positions: pair those with each other.
+  for (let i = 0; i < Math.max(restC.length, restS.length); i++) add(restC[i] || null, restS[i] || null);
   return { shared, differences };
 }
 

@@ -148,8 +148,8 @@ test("data: each difference carries its poll id", async () => {
   const { compare } = await import("../js/freehit-core.js");
   const d = JSON.parse(readFileSync(new URL("../data/freehit.json", import.meta.url), "utf8"));
   const diffs = compare(d.weeks[0]).differences;
-  assert.deepEqual(diffs.map(x => x.poll), ["gw17-fh-gk", "gw17-fh-def", "gw17-fh-mid1", "gw17-fh-mid2"]);
-  assert.deepEqual(diffs.map(x => [x.coach.name, x.simon.name]), [["Kinsky", "Verbruggen"], ["Bogle", "Kayode"], ["B.Fernandes", "Rogers"], ["Gibbs-White", "Dango"]]);
+  assert.deepEqual(diffs.map(x => x.poll), ["gw17-fh-gk", null, "gw17-fh-def", "gw17-fh-mid1", "gw17-fh-mid2", null]);
+  assert.deepEqual(diffs.map(x => [x.coach.name, x.simon.name]), [["Raya", "Verbruggen"], ["Muharemović", "Gvardiol"], ["Hume", "Branthwaite"], ["Gibbs-White", "Dango"], ["Delap", "Thiago"], ["Wirtz", "Barry"]]);
   const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
   assert.ok(js.indexOf('id="fh-ballot"') < js.indexOf('id="fh-diffs"'), "team vote sits above the differences");
 });

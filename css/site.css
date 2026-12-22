@@ -828,6 +828,7 @@ h1,h2,h3,p{margin:0}
 .fh-id{display:grid;gap:4px;min-width:0}
 .fh-nm{font:800 var(--s2)/1.1 var(--f);color:#fff;overflow-wrap:anywhere}
 .fh-c{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:4px;border-radius:50%;background:var(--gold);color:#1B1300;font:900 10px/1 var(--f);font-style:normal;vertical-align:1px}
+.fh-vc{background:var(--line2);color:var(--ink)}
 .fh-fx{font:600 var(--s1)/1.25 var(--f);color:var(--ink2)}
 .fh-pr{font:700 var(--s2)/1 var(--f);color:var(--ink2);white-space:nowrap;text-align:right}
 .fh-pt{display:grid;justify-items:end;gap:2px}

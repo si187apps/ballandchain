@@ -22,7 +22,7 @@ function row(p, diffKeys, who) {
   const diff = diffKeys.has(keyOf(p));
   return `<li class="fh-row ${diff ? 'is-diff fh-diff-' + who : 'is-same'}">
     <span class="fh-pos">${esc(p.pos)}</span>${disc(p.team)}
-    <span class="fh-id"><b class="fh-nm">${esc(p.name)}${p.captain ? ' <i class="fh-c" title="Captain"><span class="sr-only">Captain</span><span aria-hidden="true">C</span></i>' : ''}</b><span class="fh-fx">${esc(p.fx)}</span></span>
+    <span class="fh-id"><b class="fh-nm">${esc(p.name)}${p.captain ? ' <i class="fh-c" title="Captain"><span class="sr-only">Captain</span><span aria-hidden="true">C</span></i>' : p.vice ? ' <i class="fh-c fh-vc" title="Vice-captain"><span class="sr-only">Vice-captain</span><span aria-hidden="true">V</span></i>' : ''}</b><span class="fh-fx">${esc(p.fx)}</span></span>
     <span class="fh-pr">${money(p.price)}</span>${ptsCell(p)}</li>`;
 }
 function benchTotal(team) { return Math.round((team.bench || []).reduce((t, b) => t + (has(b.predicted) ? b.predicted : 0), 0) * 10) / 10; }
@@ -73,8 +73,9 @@ function diffVote(d) {
   </div>`;
 }
 function diffCards(diffs) {
-  return diffs.map((d, i) => `<article class="pc fh-vote" aria-label="Difference ${i + 1} of ${diffs.length}">
-    <header class="pc-head"><span class="label">${i + 1} OF ${diffs.length}</span><span class="oc-status k-none">${POS_WORD[d.pos] || esc(d.pos)}</span></header>
+  // Match-ups with a vote come first, so cards without one sit together.
+  return [...diffs].sort((a, b) => !!b.poll - !!a.poll).map((d, i) => `<article class="pc fh-vote" aria-label="Difference ${i + 1} of ${diffs.length}">
+    <header class="pc-head"><span class="label">${i + 1} OF ${diffs.length}</span><span class="oc-status k-none">${d.pos.split('/').map(x => POS_WORD[x] || esc(x)).join(' v ')}</span></header>
     <div class="fh-vs">${side(d.coach, 'ai', 'THE COACH')}<span class="fh-v" aria-hidden="true">v</span>${side(d.simon, 'simon', 'SIMON')}</div>
     ${d.note ? `<p class="pc-why">${esc(d.note)}</p>` : ''}
     ${d.poll && d.coach && d.simon ? diffVote(d) : ''}
@@ -101,7 +102,7 @@ function render() {
   el.innerHTML = `
     <div class="sec-head"><h2 id="fh-h" class="h-sec">GW${w.gw} FREE HIT: THE COACH vs SIMON</h2>
       <span class="oc-status ${locked ? 'k-none' : 'k-live'}">${locked ? 'TEAMS LOCKED' : 'DEADLINE ' + when(w.deadline_utc).toUpperCase() + ' GMT'}</span></div>
-    <p class="fh-lede">Same budget, same rules. 1 team built by the Coach, 1 built by Simon. <b>${shared.length} of 11 starters are the same</b>, so the vote comes down to ${differences.length} players.</p>
+    <p class="fh-lede">Same budget, same rules. 1 team built by the Coach, 1 built by Simon. <b>${shared.length} of 11 starters are the same</b>, so it comes down to ${differences.length} players.</p>
     <p class="fh-budget"><span class="c-k">BUDGET</span><b>${money(w.budget)}</b><span>${esc(w.budgetNote || '')}</span></p>
     ${w.disclaimer ? `<p class="fh-disclaimer" role="note">${esc(w.disclaimer)}</p>` : ''}
     <p class="fh-key"><span class="fh-ki"><span class="fh-sw fh-sw-same" aria-hidden="true"></span>Shaded rows: picked by both teams</span><span class="fh-ki"><span class="fh-sw fh-sw-diff" aria-hidden="true"></span>Bright edge: the ${differences.length} differences</span></p>
