@@ -1,5 +1,5 @@
 // Renders our bet chains on the home page (#bets-list) and the record page (#bets-record).
-import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, latestWeek, money, signedMoney } from './bets-core.js?v=31';
+import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, latestWeek, money, signedMoney } from './bets-core.js?v=32';
 const BASE = '/';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const tz = { timeZone:'Europe/London' };
@@ -23,6 +23,7 @@ export const oddsLine = b => {
     : `Best odds ${priceOf(last)}${at(last)}. Updated ${snap(last.at)}. First price ${priceOf(first)}${at(first)}, as of ${snap(first.at)}.`;
   const r = returns(b);
   if (r != null) t += ` ${money(b.stake)} returns ${money(r)}.`;
+  if (b.oddsNote) t += ` ${esc(b.oddsNote)}`;
   if (b.planned) t += ' Not placed yet: we check team news and fitness first.';
   return t;
 };

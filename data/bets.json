@@ -123,8 +123,17 @@
           "result": null
         }
       ],
-      "oddsHistory": [],
-      "oddsNote": "Price added once confirmed: we changed the Everton link to include under 3.5 goals.",
+      "oddsHistory": [
+        {
+          "at": "2026-12-22T22:03:00Z",
+          "combined": true,
+          "fractional": null,
+          "decimal": 7.2,
+          "bookmaker": "William Hill",
+          "source": "Oddschecker"
+        }
+      ],
+      "oddsNote": "Priced with Everton win or draw, before we added under 3.5 goals.",
       "stake": 10,
       "status": "pending"
     },
@@ -172,8 +181,17 @@
           "result": null
         }
       ],
-      "oddsHistory": [],
-      "oddsNote": "Price added once confirmed: we changed the Everton link to include under 3.5 goals.",
+      "oddsHistory": [
+        {
+          "at": "2026-12-22T22:03:00Z",
+          "combined": true,
+          "fractional": null,
+          "decimal": 71.42,
+          "bookmaker": "bet365",
+          "source": "Oddschecker"
+        }
+      ],
+      "oddsNote": "Priced with Everton win or draw, before we added under 3.5 goals.",
       "stake": 2.5,
       "status": "pending"
     },
