@@ -1,6 +1,6 @@
 // Pure share-card model for Ball and Chain. No DOM, so it can be tested with `node --test`.
 // The canvas renderer (card-draw.js) only draws what this returns: titles, leg states, record numbers.
-import { tally, chainSummary, outcomeLabel, scoreList } from './core.js?v=30';
+import { tally, chainSummary, outcomeLabel, scoreList } from './core.js?v=31';
 
 export const SITE = 'ballandchain.si187apps.com';
 export const STORY = { w: 1080, h: 1920, safeTop: 250, safeBottom: 300 };
@@ -37,7 +37,7 @@ const WORD = { gold: 'LANDED', cyan: 'TO PLAY', snap: 'SNAPPED', dark: 'DARK' };
 
 // One leg under its link. pv (optional) is the live overlay from live-core provisional().
 export function legView(c, state, pv = null) {
-  const v = { id: c.id, home: c.h, away: c.a, fixture: `${c.h} v ${c.a}`, pick: outcomeLabel(c), scores: scoreList(c), state, tone: state, word: WORD[state] };
+  const v = { id: c.id, home: c.h, away: c.a, fixture: `${c.h} v ${c.a}`, pick: outcomeLabel(c) + (c.under ? ` + U${c.under}` : ''), scores: scoreList(c), state, tone: state, word: WORD[state] };
   if (state === 'cyan' && pv) {
     const sc = `${pv.score[0]}-${pv.score[1]}`;
     v.word = pv.final ? (pv.kind === 'miss' ? 'SNAPPED' : 'LANDED') : pv.word;

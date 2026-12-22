@@ -1,4 +1,4 @@
-import { installMode, showSaveStrip, DISMISS_KEY } from './install-core.js?v=30';
+import { installMode, showSaveStrip, DISMISS_KEY } from './install-core.js?v=31';
 
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const MODE = installMode(navigator.userAgent, navigator.platform, navigator.maxTouchPoints || 0, standalone);

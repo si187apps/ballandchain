@@ -44,6 +44,8 @@ def grade_leg(label, hg, ag, home_names=(), away_names=()):
         return hg > ag > 0
     if label == "Away win and both teams to score":
         return ag > hg > 0
+    if label == "Home win or draw and under 3.5 goals":
+        return hg >= ag and total < 3.5
     m = re.fullmatch(r"(Over|Under) (\d+)\.5 goals", label)
     if m:
         line = int(m.group(2)) + 0.5

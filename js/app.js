@@ -1,10 +1,10 @@
-import './install.js?v=30';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=30';
-import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=30';
-import { cardModel } from './card-core.js?v=30';
-import { renderCard, toPng } from './card-draw.js?v=30';
-import { showOdds, matchId } from './odds-core.js?v=30';
-import { openOdds } from './odds.js?v=30';
+import './install.js?v=31';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, chainLegs, shareCode, idsFromCode, TEAM } from './core.js?v=31';
+import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=31';
+import { cardModel } from './card-core.js?v=31';
+import { renderCard, toPng } from './card-draw.js?v=31';
+import { showOdds, matchId } from './odds-core.js?v=31';
+import { openOdds } from './odds.js?v=31';
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const PAGE = document.body.dataset.page;
@@ -22,7 +22,7 @@ const pickHTML = (c, fin) => {
   const sc = scoreList(c), r = fin || c.ft, ft = r ? `${r[0]}-${r[1]}` : null;
   return `<span class="pk2"><b class="pk-o">${outcomeLabel(c)}</b>${sc.length ? `<span class="pk-s">${sc.map(x => `<i class="${x === ft ? 'hit' : ''}">${x}</i>`).join('<u>·</u>')}</span>` : ''}</span>`;
 };
-const pickPlain = c => outcomeLabel(c) + (scoreList(c).length ? ' ' + scoreList(c).join(' · ') : '');
+const pickPlain = c => outcomeLabel(c) + (c.under ? ` and under ${c.under} goals` : '') + (scoreList(c).length ? ' ' + scoreList(c).join(' · ') : '');
 const disc = code => `<span class="disc" style="--tc:${TEAM[code][1]}" aria-hidden="true">${code}</span>`;
 // A condition we said out loud, shown until team news settles it. It changes the pick if it happens.
 const condHTML = c => (c.cond && c.cond.happened == null && !c.ft && c.cond.applied ? `<span class="r-cond"><b>IF ${esc(c.cond.if).toUpperCase()}:</b> we switch to a ${esc(c.cond.applied.said)}</span>` : '');
@@ -38,6 +38,8 @@ const started = c => !!c.ft || new Date(c.ko) <= NOW();
 const VERD = { exact:'EXACT', result:'RESULT', miss:'MISS', open:'TO PLAY' };
 const byId = ids => ids.map(id => WK.calls.find(c => c.id === id)).filter(Boolean).sort((a, b) => new Date(a.ko) - new Date(b.ko));
 
+const ourLegs = () => chainLegs(WK, byId(WK.chain));
+
 function legLabel(c, s) {
   const pv = s === 'cyan' ? provOf(c) : null;
   const line2 = s === 'cyan' ? `${wd(c.ko)} ${hm(c.ko)}` : `FT ${c.ft[0]}-${c.ft[1]}`;
@@ -45,7 +47,7 @@ function legLabel(c, s) {
   // The chain bet is the result (WIN/DRAW); every score we stated sits underneath as context.
   const bet = outcomeLabel(c), n = scoreList(c);
   const sc = n.length ? `<span class="lg-sc">our score${n.length > 1 ? 's' : ''} <span class="nb">${n.join(' · ')}</span></span>` : '';
-  return `<span class="lg-l"><span class="lg-fx"><b>${bet}</b></span>${sc}${pv ? `<span class="lg-st st-${s} lv-${pv.tone}"><i>${legWord(pv)}</i></span>` : `<span class="lg-st st-${s}"><i>${word}</i><span>${line2}</span></span>`}</span>`;
+  return `<span class="lg-l"><span class="lg-fx"><b>${bet}</b>${c.under ? `<b class="lg-u">UNDER ${c.under} GOALS</b>` : ''}</span>${sc}${pv ? `<span class="lg-st st-${s} lv-${pv.tone}"><i>${legWord(pv)}</i></span>` : `<span class="lg-st st-${s}"><i>${word}</i><span>${line2}</span></span>`}</span>`;
 }
 function chainHTML(legs, { labels = true, empty = '' } = {}) {
   if (!legs.length) return `<div class="chain-empty">${empty}</div>`;
@@ -57,7 +59,7 @@ function chainHTML(legs, { labels = true, empty = '' } = {}) {
 }
 
 function tallyHTML(t) {
-  const cs = chainSummary(byId(WK.chain));
+  const cs = chainSummary(ourLegs());
   const cell = (k, n, sub, cls = '') => `<div class="cell ${cls}"><span class="c-k">${k}</span><b class="c-n">${n}</b><span class="c-s">${sub}</span></div>`;
   const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '0%';
   return cell('RIGHT RESULT', t.right, pct(t.right, t.graded) + ' of graded', 'c-right')
@@ -122,7 +124,7 @@ function renderYours() {
   try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch {}
 }
 function renderHero() {
-  const ours = byId(WK.chain), s = chainSummary(ours);
+  const ours = ourLegs(), s = chainSummary(ours);
   $('our-chain').innerHTML = chainHTML(ours);
   $('oc-status').innerHTML = s.txt; $('oc-status').className = 'oc-status k-' + s.kind;
   const played = WK.calls.filter(c => c.ft).length;
@@ -137,7 +139,7 @@ function applyLive(feed) {
   if (sig === lastSig) return;
   lastSig = sig; LIVE = m;
   const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.id : null;
-  renderDays(); renderYours(); $('our-chain').innerHTML = chainHTML(byId(WK.chain));
+  renderDays(); renderYours(); $('our-chain').innerHTML = chainHTML(ourLegs());
   if (f) { const b = document.querySelector(`.add[data-id="${f}"]`); b && b.focus({ preventScroll:true }); }
 }
 async function liveTick() {
@@ -184,7 +186,7 @@ function shareText(who, legs) {
     linkFor(legs)
   ]).join('\n');
 }
-const legsFor = who => who === 'us' ? byId(WK.chain) : yourLegs();
+const legsFor = who => who === 'us' ? ourLegs() : yourLegs();
 const track = network => { if (window.gtag) window.gtag('event', 'share_click', { network }); };
 
 // The story and link-preview cards are drawn on a canvas (js/card-draw.js) as soon as the sheet opens,

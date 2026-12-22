@@ -137,6 +137,11 @@ class TextEdits(unittest.TestCase):
         self.assertEqual(d[0]["status"], "pending", "status is never touched")
         self.assertIsNone(d[1]["legs"][0]["result"], "other bets untouched")
 
+    def test_double_chance_under(self):
+        l = "Home win or draw and under 3.5 goals"
+        self.assertEqual([u.grade_leg(l, *s) for s in [(1, 0), (1, 1), (2, 1), (3, 1), (2, 2), (0, 1)]],
+                         [True, True, True, False, False, False])
+
     def test_pulled(self):
         self.assertIn('"pulled": "2026-01-01T00:00:00Z"', u.set_pulled(REC, "2026-01-01T00:00:00Z"))
 

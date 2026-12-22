@@ -21,3 +21,14 @@ test("Mateta condition is on the prediction row and the Sunday chain leg", () =>
   assert.match(b.legs.find(l => l.fixture === "cry-ars").cond, /Mateta plays.*1-1 draw/);
   assert.match(readFileSync(new URL("../js/app.js", import.meta.url), "utf8"), /\$\{condHTML\(c\)\}<\/li>/);
 });
+
+test("Everton link: under 3.5 goals must hold too", async () => {
+  const { chainLegs, chainStates } = await import("../js/core.js");
+  const { provisional } = await import("../js/live-core.js");
+  const w = JSON.parse(readFileSync(new URL("../data/record.json", import.meta.url), "utf8")).weeks.find(x => x.gw === 17);
+  const eve = chainLegs(w, w.calls.filter(c => c.id === "eve-sun"))[0];
+  assert.equal(eve.under, 3.5);
+  const st = ft => chainStates([{ ...eve, ft }])[0];
+  assert.deepEqual([[1, 0], [1, 1], [2, 1], [3, 1], [2, 2], [0, 1]].map(st), ["gold", "gold", "gold", "snap", "snap", "snap"]);
+  assert.equal(provisional(eve, [3, 1], true).kind, "miss");
+});

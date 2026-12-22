@@ -781,7 +781,10 @@
     "ful-bha",
     "ips-bre",
     "new-mci"
-   ]
+   ],
+   "chainUnder": {
+    "eve-sun": 3.5
+   }
   }
  ]
 }

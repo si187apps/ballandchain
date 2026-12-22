@@ -93,6 +93,7 @@ h1,h2,h3,p{margin:0}
 .lg-l{display:grid;justify-items:center;gap:6px;margin-top:10px;text-align:center;white-space:nowrap}
 .lg-fx{font:700 var(--s2)/1 var(--f);font-stretch:85%;letter-spacing:.04em;color:var(--ink)}
 .lg-fx b{font-weight:900;color:#fff;padding:0 2px}
+.lg-u{display:block;font:800 var(--s1)/1.2 var(--f);letter-spacing:.02em;color:#fff}
 .lg-sc{font:500 var(--s1)/1 var(--f);letter-spacing:.02em;color:var(--ink2);margin-top:-2px}
 .lk-dark .lg-sc{color:var(--ink3)}
 .lg-st{display:grid;justify-items:center;gap:4px;font:600 var(--s1)/1 var(--f);font-stretch:85%;letter-spacing:.06em;color:var(--ink3)}

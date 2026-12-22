@@ -100,8 +100,8 @@
       "legs": [
         {
           "fixture": "eve-sun",
-          "pick": "Home win or draw",
-          "label": "Everton v Sunderland: Everton win or draw",
+          "pick": "Home win or draw and under 3.5 goals",
+          "label": "Everton v Sunderland: Everton win or draw and under 3.5 goals",
           "result": null
         },
         {
@@ -123,17 +123,8 @@
           "result": null
         }
       ],
-      "oddsHistory": [
-        {
-          "at": "2026-12-22T22:03:00Z",
-          "combined": true,
-          "fractional": null,
-          "decimal": 7.2,
-          "bookmaker": "William Hill",
-          "source": "Oddschecker"
-        }
-      ],
-      "oddsNote": null,
+      "oddsHistory": [],
+      "oddsNote": "Price added once confirmed: we changed the Everton link to include under 3.5 goals.",
       "stake": 10,
       "status": "pending"
     },
@@ -152,8 +143,8 @@
         },
         {
           "fixture": "eve-sun",
-          "pick": "Home win or draw",
-          "label": "Everton v Sunderland: Everton win or draw",
+          "pick": "Home win or draw and under 3.5 goals",
+          "label": "Everton v Sunderland: Everton win or draw and under 3.5 goals",
           "result": null
         },
         {
@@ -181,17 +172,8 @@
           "result": null
         }
       ],
-      "oddsHistory": [
-        {
-          "at": "2026-12-22T22:03:00Z",
-          "combined": true,
-          "fractional": null,
-          "decimal": 71.42,
-          "bookmaker": "bet365",
-          "source": "Oddschecker"
-        }
-      ],
-      "oddsNote": null,
+      "oddsHistory": [],
+      "oddsNote": "Price added once confirmed: we changed the Everton link to include under 3.5 goals.",
       "stake": 2.5,
       "status": "pending"
     },
