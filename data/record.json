@@ -1,5 +1,5 @@
 {
- "_source": "Calls: our own GW14, GW15 and GW16 preview videos, re-read from the transcripts. Results: official Fantasy Premier League API (fantasy.premierleague.com/api/fixtures/), pulled 20 Dec 2026 16:40 UK. Conditional call resolved from FPL event live data.",
+ "_source": "Calls: our own GW14, GW15, GW16 and GW17 preview videos, re-read from the transcripts. Results: official Fantasy Premier League API (fantasy.premierleague.com/api/fixtures/), pulled 20 Dec 2026 16:40 UK. Conditional call resolved from FPL event live data.",
  "pulled": "2026-12-21T22:17:53Z",
  "weeks": [
   {
@@ -564,6 +564,223 @@
     "mci-hul",
     "ars-mun",
     "bha-ips"
+   ]
+  },
+  {
+   "gw": 17,
+   "published": "Wed 23 Dec 08:00",
+   "video": "VIDEO_ID_GW17",
+   "firstKickoff": "2026-12-26T12:30:00Z",
+   "calls": [
+    {
+     "id": "avl-lee",
+     "h": "AVL",
+     "a": "LEE",
+     "ko": "2026-12-26T12:30:00Z",
+     "ft": null,
+     "said": "Both teams to score, 1-1 draw",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "eve-sun",
+     "h": "EVE",
+     "a": "SUN",
+     "ko": "2026-12-26T15:00:00Z",
+     "ft": null,
+     "said": "Everton win or draw, under 3.5 goals. Score 1-0 or 2-0",
+     "call": {
+      "h": 1,
+      "a": 0
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 0
+      }
+     ],
+     "picks": [
+      "H",
+      "D"
+     ]
+    },
+    {
+     "id": "ful-bha",
+     "h": "FUL",
+     "a": "BHA",
+     "ko": "2026-12-26T15:00:00Z",
+     "ft": null,
+     "said": "Brighton win, 2-0 or 1-0",
+     "call": {
+      "h": 0,
+      "a": 2
+     },
+     "alts": [
+      {
+       "h": 0,
+       "a": 1
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "ips-bre",
+     "h": "IPS",
+     "a": "BRE",
+     "ko": "2026-12-26T15:00:00Z",
+     "ft": null,
+     "said": "Brentford win, 2-0 or 2-1",
+     "call": {
+      "h": 0,
+      "a": 2
+     },
+     "alts": [
+      {
+       "h": 1,
+       "a": 2
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "tot-bou",
+     "h": "TOT",
+     "a": "BOU",
+     "ko": "2026-12-26T15:00:00Z",
+     "ft": null,
+     "said": "Draw, under 3.5 goals. Score 1-1 or 0-0",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 0,
+       "a": 0
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "hul-liv",
+     "h": "HUL",
+     "a": "LIV",
+     "ko": "2026-12-26T17:30:00Z",
+     "ft": null,
+     "said": "Liverpool win or draw, under 3.5 goals. Score 2-1 Liverpool, 1-1 or 0-0",
+     "call": {
+      "h": 1,
+      "a": 2
+     },
+     "alts": [
+      {
+       "h": 1,
+       "a": 1
+      },
+      {
+       "h": 0,
+       "a": 0
+      }
+     ],
+     "picks": [
+      "D",
+      "A"
+     ]
+    },
+    {
+     "id": "new-mci",
+     "h": "NEW",
+     "a": "MCI",
+     "ko": "2026-12-26T20:00:00Z",
+     "ft": null,
+     "said": "Man City win 2-1, both teams to score",
+     "call": {
+      "h": 1,
+      "a": 2
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "cov-che",
+     "h": "COV",
+     "a": "CHE",
+     "ko": "2026-12-27T14:00:00Z",
+     "ft": null,
+     "said": "Chelsea win, 2-1 or 3-1",
+     "call": {
+      "h": 1,
+      "a": 2
+     },
+     "alts": [
+      {
+       "h": 1,
+       "a": 3
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "mun-nfo",
+     "h": "MUN",
+     "a": "NFO",
+     "ko": "2026-12-27T16:30:00Z",
+     "ft": null,
+     "said": "Both teams to score, a 1-1 or 2-2 draw",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 2
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "cry-ars",
+     "h": "CRY",
+     "a": "ARS",
+     "ko": "2026-12-27T19:00:00Z",
+     "ft": null,
+     "said": "Arsenal win, 2-1 or 2-0, but 1-1 if Mateta plays",
+     "call": {
+      "h": 1,
+      "a": 2
+     },
+     "alts": [
+      {
+       "h": 0,
+       "a": 2
+      }
+     ],
+     "picks": null,
+     "cond": {
+      "if": "Mateta plays",
+      "happened": null,
+      "applied": {
+       "call": {
+        "h": 1,
+        "a": 1
+       },
+       "picks": null,
+       "said": "1-1 draw"
+      },
+      "evidence": null
+     }
+    }
+   ],
+   "chain": [
+    "eve-sun",
+    "ful-bha",
+    "ips-bre",
+    "new-mci"
    ]
   }
  ]

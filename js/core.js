@@ -6,7 +6,7 @@ export const PTS = { exact: 3, result: 1, miss: 0 };
 export const outcome = (h, a) => (h > a ? 'H' : h < a ? 'A' : 'D');
 
 // The call that applies once any condition has been resolved.
-export const effective = c => (c.cond && c.cond.happened != null ? (c.cond.happened ? { ...c, ...c.cond.applied, call: null, alts: [] } : c) : c);
+export const effective = c => (c.cond && c.cond.happened != null ? (c.cond.happened ? { ...c, call: null, alts: [], ...c.cond.applied } : c) : c);
 
 export const scoreOpts = c => { const e = effective(c); return [e.call, ...(e.alts || [])].filter(Boolean); };
 export const outcomeOpts = c => {
