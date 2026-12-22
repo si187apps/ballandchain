@@ -633,6 +633,7 @@ h1,h2,h3,p{margin:0}
 .pk2{display:grid;gap:5px;justify-items:center;padding:6px 8px;border-radius:4px;min-width:64px;background:rgba(255,255,255,.07);border:1px solid var(--line2);text-align:center}
 .pk-o{font:900 var(--s2)/1 var(--f);font-stretch:85%;letter-spacing:.04em;color:#fff;white-space:nowrap}
 .pk-s{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px 5px;font:700 var(--s1)/1 var(--f);color:var(--ink2)}
+@media (max-width:719px){.pk-o{white-space:normal;line-height:1.15;text-wrap:balance}}
 .pk-s i{font-style:normal;padding:3px 4px;border-radius:3px}
 .pk-s u{text-decoration:none;color:var(--ink3)}
 .g-exact .pk-s i:not(.hit),.g-result .pk-s i,.g-miss .pk-s i{color:var(--ink3)}
