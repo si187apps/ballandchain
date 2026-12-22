@@ -1,7 +1,7 @@
 // Share card renderer: ONE canvas renderer for the story (1080x1920) and the link preview (1200x630).
 // card.html shows this canvas, the share sheet previews it and phones share its PNG, so preview = shared image.
 // All art is same origin, so the canvas is never tainted and toBlob always works.
-import { STORY, OG, chainGrid } from './card-core.js?v=29';
+import { STORY, OG, chainGrid } from './card-core.js?v=30';
 
 const C = { bg: '#07090F', bg2: '#0B0F1A', ink: '#E8ECF4', ink2: '#A9B2C4', ink3: '#78839A', cyan: '#19F0FF', gold: '#FFC93C', mag: '#FF2BD6', white: '#FFFFFF' };
 const TONE = { gold: C.gold, cyan: C.cyan, snap: C.mag, dark: C.ink3 };

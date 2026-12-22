@@ -16,3 +16,8 @@ test("Palace v Arsenal: Arsenal win stands unless Mateta plays, then 1-1", () =>
   assert.equal(grade({ ...on(false), ft: [0, 2] }), "exact"); assert.equal(grade({ ...on(true), ft: [1, 1] }), "exact"); assert.equal(grade({ ...on(true), ft: [0, 2] }), "miss");
   assert.equal(outcomeLabel(p), "ARS WIN"); assert.equal(effective(on(true)).said, "1-1 draw");
 });
+test("Mateta condition is on the prediction row and the Sunday chain leg", () => {
+  const b = JSON.parse(readFileSync(new URL("../data/bets.json", import.meta.url))).bets.find(x => x.id === "gw17-sunday");
+  assert.match(b.legs.find(l => l.fixture === "cry-ars").cond, /Mateta plays.*1-1 draw/);
+  assert.match(readFileSync(new URL("../js/app.js", import.meta.url), "utf8"), /\$\{condHTML\(c\)\}<\/li>/);
+});

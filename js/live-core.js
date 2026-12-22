@@ -1,6 +1,6 @@
 // Pure live-score logic for Ball and Chain. No DOM, no fetch, so it can be tested with `node --test`.
 // The official record stays in record.json: everything here is a provisional overlay.
-import { grade } from './core.js?v=29';
+import { grade } from './core.js?v=30';
 
 export const POLL_MS = 60000;
 const LEAD_MS = 15 * 60000;      // start polling this long before kick-off

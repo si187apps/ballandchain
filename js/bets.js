@@ -1,5 +1,5 @@
 // Renders our bet chains on the home page (#bets-list) and the record page (#bets-record).
-import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, latestWeek, money, signedMoney } from './bets-core.js?v=29';
+import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, latestWeek, money, signedMoney } from './bets-core.js?v=30';
 const BASE = '/';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const tz = { timeZone:'Europe/London' };
@@ -42,7 +42,7 @@ export function betHTML(b) {
   return `<article class="bet bet-${b.tier} bet-${s}" data-bet="${esc(b.id)}">
     <div class="oc-head"><h3 class="label">${esc(nameOf(b)).toUpperCase()} <span class="muted">${n} ${n === 1 ? 'LINK' : 'LINKS'}</span></h3><p class="oc-status ${PILL[s]} bt-pill">${money(b.stake)} STAKE · ${pillText(b, s)}</p></div>
     <div class="chain bet-chain" style="--n:${n}" role="img" aria-label="${esc(nameOf(b))} chain, ${n} ${n === 1 ? 'link' : 'links'}: ${pillText(b, s).toLowerCase()}">${chainArt(b)}</div>
-    <ol class="yc-legs bt-legs">${b.legs.map((l, i) => `<li class="st-${st[i]}"><span class="n">${i + 1}</span><span class="t">${esc(l.label)}</span><span class="w">${WORD[st[i]]}</span></li>`).join('')}</ol>
+    <ol class="yc-legs bt-legs">${b.legs.map((l, i) => `<li class="st-${st[i]}"><span class="n">${i + 1}</span><span class="t">${esc(l.label)}${l.cond && l.result == null ? `<small class="bt-if">${esc(l.cond)}</small>` : ''}</span><span class="w">${WORD[st[i]]}</span></li>`).join('')}</ol>
     <p class="bt-odds">${oddsLine(b)}</p>
   </article>`;
 }

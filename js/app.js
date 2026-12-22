@@ -1,10 +1,10 @@
-import './install.js?v=29';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=29';
-import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=29';
-import { cardModel } from './card-core.js?v=29';
-import { renderCard, toPng } from './card-draw.js?v=29';
-import { showOdds, matchId } from './odds-core.js?v=29';
-import { openOdds } from './odds.js?v=29';
+import './install.js?v=30';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=30';
+import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=30';
+import { cardModel } from './card-core.js?v=30';
+import { renderCard, toPng } from './card-draw.js?v=30';
+import { showOdds, matchId } from './odds-core.js?v=30';
+import { openOdds } from './odds.js?v=30';
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const PAGE = document.body.dataset.page;
@@ -24,6 +24,8 @@ const pickHTML = (c, fin) => {
 };
 const pickPlain = c => outcomeLabel(c) + (scoreList(c).length ? ' ' + scoreList(c).join(' · ') : '');
 const disc = code => `<span class="disc" style="--tc:${TEAM[code][1]}" aria-hidden="true">${code}</span>`;
+// A condition we said out loud, shown until team news settles it. It changes the pick if it happens.
+const condHTML = c => (c.cond && c.cond.happened == null && !c.ft && c.cond.applied ? `<span class="r-cond"><b>IF ${esc(c.cond.if).toUpperCase()}:</b> we switch to a ${esc(c.cond.applied.said)}</span>` : '');
 const tagsHTML = c => (isConditional(c) ? '<span class="tag tag-if">CONDITIONAL</span>' : '');
 
 let D, WK, picks = [], ODDS = {};
@@ -88,7 +90,7 @@ function rowHTML(c) {
     <span class="r-ft">${live ? `<span class="tag tag-live">LIVE</span>` : ''}${sh ? `<span class="r-fs">${sh[0]}-${sh[1]}</span>` : ''}</span>
     <span class="r-st">${pv ? `<span class="vchip ${pv.final ? 'v-' + pv.kind : 'v-lv v-lv-' + pv.tone}">${pv.word}</span>` : `<span class="vchip v-${g}">${g === 'open' ? (lock ? 'LIVE' : 'TO PLAY') : VERD[g] + ' · ' + PTS[g]}</span>`}</span>
     ${showOdds(ODDS, WK.gw, c, NOW()) ? `<button type="button" class="r-odds" data-odds="${c.id}" aria-haspopup="dialog" aria-label="Compare odds for ${TEAM[c.h][0]} v ${TEAM[c.a][0]}">ODDS</button>` : ''}
-    ${act}</li>`;
+    ${act}${condHTML(c)}</li>`;
 }
 function renderDays() {
   const groups = [];
