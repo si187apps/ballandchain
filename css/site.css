@@ -979,6 +979,8 @@ h1,h2,h3,p{margin:0}
   .gw-grid .bet-banker{grid-column:2;grid-row:3}
   .gw-grid .bet-hot{grid-column:1;grid-row:4}
   .gw-grid .bet-long{grid-column:2;grid-row:4}
+  .gw-grid .bet-hot:first-child{grid-column:2;grid-row:3}
+  .gw-grid .bet-sunday{grid-column:1 / -1;grid-row:4}
   .gw-grid .bt-18{grid-column:1 / -1;grid-row:5;margin-top:0}
   .gw-grid .bet{padding:16px}
 }

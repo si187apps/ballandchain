@@ -1,7 +1,7 @@
 // card.html: draws the share card with the same canvas renderer the share sheet uses and shows it at full size.
 // ?fmt=story|og  ?who=us|you  ?c=call ids or share codes (defaults to our chain)
-import { cardModel, legsFromParam } from './card-core.js?v=28';
-import { renderCard, toPng } from './card-draw.js?v=28';
+import { cardModel, legsFromParam } from './card-core.js?v=29';
+import { renderCard, toPng } from './card-draw.js?v=29';
 
 const Q = new URLSearchParams(location.search);
 const fmt = Q.get('fmt') === 'story' ? 'story' : 'og', who = Q.get('who') === 'you' ? 'you' : 'us';

@@ -1,5 +1,5 @@
 // Renders our bet chains on the home page (#bets-list) and the record page (#bets-record).
-import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, money, signedMoney } from './bets-core.js?v=28';
+import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, latestWeek, money, signedMoney } from './bets-core.js?v=29';
 const BASE = '/';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const tz = { timeZone:'Europe/London' };
@@ -10,7 +10,7 @@ const WORD = { cyan: 'TO PLAY', gold: 'LANDED', snap: 'MISSED', dark: 'DARK' };
 
 // "23:44, 20 Dec" in UK time
 const snap = iso => { const d = new Date(iso); return `${d.toLocaleTimeString('en-GB', { ...tz, hour:'2-digit', minute:'2-digit' })}, ${d.toLocaleDateString('en-GB', { ...tz, day:'numeric', month:'short' })}`; };
-const priceOf = e => { const dec = entryDecimal(e); return e.fractional || fractionText(dec) || dec.toFixed(2); };
+const priceOf = e => { const dec = entryDecimal(e); return e.combined ? dec.toFixed(2) : e.fractional || fractionText(dec) || dec.toFixed(2); };
 const priced = bet => (bet.oddsHistory || []).filter(e => entryDecimal(e) != null);
 
 export const oddsLine = b => {
@@ -23,6 +23,7 @@ export const oddsLine = b => {
     : `Best odds ${priceOf(last)}${at(last)}. Updated ${snap(last.at)}. First price ${priceOf(first)}${at(first)}, as of ${snap(first.at)}.`;
   const r = returns(b);
   if (r != null) t += ` ${money(b.stake)} returns ${money(r)}.`;
+  if (b.planned) t += ' Not placed yet: we check team news and fitness first.';
   return t;
 };
 
@@ -33,11 +34,14 @@ function chainArt(b) {
   return `<div class="ch-row" style="--n:${n}">${b.legs.map((_, i) => `<div class="lk lk-${st[i]}"><img class="face" src="${BASE}img/link_${st[i]}.png" alt=""><span class="lg-l"><span class="bt-num">${i + 1}</span></span></div>`).join('')}${sides}</div>`;
 }
 
+// A planned bet reads TO CONFIRM until we place it.
+const pillText = (b, s) => (b.planned && s === 'pending' ? 'To confirm' : STATUS[s]);
+
 export function betHTML(b) {
   const s = betStatus(b), st = legStates(b.legs), n = b.legs.length;
   return `<article class="bet bet-${b.tier} bet-${s}" data-bet="${esc(b.id)}">
-    <div class="oc-head"><h3 class="label">${esc(nameOf(b)).toUpperCase()} <span class="muted">${n} ${n === 1 ? 'LINK' : 'LINKS'}</span></h3><p class="oc-status ${PILL[s]} bt-pill">${STATUS[s]}</p></div>
-    <div class="chain bet-chain" style="--n:${n}" role="img" aria-label="${esc(nameOf(b))} chain, ${n} ${n === 1 ? 'link' : 'links'}: ${STATUS[s].toLowerCase()}">${chainArt(b)}</div>
+    <div class="oc-head"><h3 class="label">${esc(nameOf(b)).toUpperCase()} <span class="muted">${n} ${n === 1 ? 'LINK' : 'LINKS'}</span></h3><p class="oc-status ${PILL[s]} bt-pill">${money(b.stake)} STAKE · ${pillText(b, s)}</p></div>
+    <div class="chain bet-chain" style="--n:${n}" role="img" aria-label="${esc(nameOf(b))} chain, ${n} ${n === 1 ? 'link' : 'links'}: ${pillText(b, s).toLowerCase()}">${chainArt(b)}</div>
     <ol class="yc-legs bt-legs">${b.legs.map((l, i) => `<li class="st-${st[i]}"><span class="n">${i + 1}</span><span class="t">${esc(l.label)}</span><span class="w">${WORD[st[i]]}</span></li>`).join('')}</ol>
     <p class="bt-odds">${oddsLine(b)}</p>
   </article>`;
@@ -45,19 +49,21 @@ export function betHTML(b) {
 
 function renderHome(d) {
   const el = document.getElementById('bets-list'); if (!el) return;
-  el.innerHTML = d.bets.map(betHTML).join('');
+  const now = latestWeek(d.bets), main = now.find(b => b.tier === 'chain'), line = document.getElementById('oc-odds');
+  if (main && line) { line.innerHTML = `<b>${money(main.stake)} stake.</b> ${oddsLine(main)}`; line.hidden = false; }  // our main chain has its own card already
+  el.innerHTML = now.filter(b => b.tier !== 'chain').map(betHTML).join('');
 }
 function renderRecord(d) {
   const el = document.getElementById('bets-record'); if (!el) return;
   const t = totals(d.bets), pl = t.complete ? signedMoney(t.profit) : 'Pending odds';
   const cell = (k, n, sub, cls = '') => `<div class="cell ${cls}"><span class="c-k">${k}</span><b class="c-n">${n}</b><span class="c-s">${sub}</span></div>`;
-  el.querySelector('.bets-tally').innerHTML = cell('BETS PLACED', t.placed, 'one chain per tier')
+  el.querySelector('.bets-tally').innerHTML = cell('BETS PLACED', t.placed, 'each one its own chain')
     + cell('LANDED', t.landed, 'every link held') + cell('LOST', t.lost, 'a link snapped') + cell('PENDING', t.pending, 'still to play')
-    + cell('TOTAL STAKED', money(t.staked), `${money(d.bets[0] ? d.bets[0].stake : 10)} a bet`) + cell('TOTAL RETURNED', money(t.returned), 'landed bets only')
+    + cell('TOTAL STAKED', money(t.staked), 'all placed bets') + cell('TOTAL RETURNED', money(t.returned), 'landed bets only')
     + cell('PROFIT OR LOSS', pl, t.complete ? 'returned minus staked, settled bets' : 'odds not yet added', t.complete && t.profit < 0 ? 'c-miss' : '');
-  el.querySelector('.bets-list').innerHTML = d.bets.map(b => {
+  el.querySelector('.bets-list').innerHTML = d.bets.slice().reverse().sort((x, y) => y.gw - x.gw).map(b => {
     const s = betStatus(b), p = profit(b);
-    return `<li class="bt-row"><span class="bt-r-t">${esc(nameOf(b))} <small>${b.legs.length} ${b.legs.length === 1 ? 'link' : 'links'}</small></span><span class="oc-status ${PILL[s]} bt-pill">${STATUS[s]}</span><span class="bt-r-o">${oddsLine(b)}</span><span class="bt-r-p">${s === 'pending' ? 'P/L: pending' : p == null ? 'P/L: pending odds' : 'P/L: ' + signedMoney(p)}</span></li>`;
+    return `<li class="bt-row"><span class="bt-r-t">${esc(nameOf(b))} <small>GW${b.gw} · ${b.legs.length} ${b.legs.length === 1 ? 'link' : 'links'} · ${money(b.stake)} stake</small></span><span class="oc-status ${PILL[s]} bt-pill">${pillText(b, s)}</span><span class="bt-r-o">${oddsLine(b)}</span><span class="bt-r-p">${s === 'pending' ? 'P/L: pending' : p == null ? 'P/L: pending odds' : 'P/L: ' + signedMoney(p)}</span></li>`;
   }).join('');
 }
 fetch(BASE + 'data/bets.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { if (!d || !Array.isArray(d.bets)) return; renderHome(d); renderRecord(d); })

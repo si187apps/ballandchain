@@ -31,6 +31,13 @@ class GradeLeg(unittest.TestCase):
         self.assertIs(u.grade_leg("Away win", 1, 0), False)
         self.assertIs(u.grade_leg("Away win", 0, 2), True)
 
+    def test_double_chance_and_win_with_btts(self):
+        self.assertIs(u.grade_leg("Home win or draw", 1, 1), True)
+        self.assertIs(u.grade_leg("Home win or draw", 0, 1), False)
+        self.assertIs(u.grade_leg("Away win and both teams to score", 1, 2), True)
+        self.assertIs(u.grade_leg("Away win and both teams to score", 0, 2), False)
+        self.assertIs(u.grade_leg("Away win and both teams to score", 2, 2), False)
+
     def test_team_to_win(self):
         self.assertIs(u.grade_leg("Aston Villa to win", 0, 2, CHE, AVL), True)
         self.assertIs(u.grade_leg("Chelsea to win", 0, 2, CHE, AVL), False)

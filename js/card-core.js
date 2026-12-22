@@ -1,6 +1,6 @@
 // Pure share-card model for Ball and Chain. No DOM, so it can be tested with `node --test`.
 // The canvas renderer (card-draw.js) only draws what this returns: titles, leg states, record numbers.
-import { tally, chainSummary, outcomeLabel, scoreList } from './core.js?v=28';
+import { tally, chainSummary, outcomeLabel, scoreList } from './core.js?v=29';
 
 export const SITE = 'ballandchain.si187apps.com';
 export const STORY = { w: 1080, h: 1920, safeTop: 250, safeBottom: 300 };

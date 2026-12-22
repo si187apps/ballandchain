@@ -28,11 +28,15 @@ test("widget: UK fractional odds, odds table only, our domain", () => {
   const w = widgetConfig("1");
   assert.equal(w.odds_type, "3"); assert.equal(w.header, "false"); assert.equal(w.domain, "ballandchain.si187apps.com");
 });
-test("wiring: 18+ line in the panel, no children's apps on the odds page, privacy covers it", () => {
+test("wiring: 18+ line in the panel, app strip as Simon set it, privacy covers it", () => {
   const h = read("../index.html");
   const d = h.slice(h.indexOf("<dialog"), h.indexOf("</dialog>"));
   assert.match(d, /18\+/); assert.match(d, /BeGambleAware\.org/);
-  assert.doesNotMatch(h, /My Pet Maze|Save Santa/);
+  // 22 Dec 2026, Simon: all 3 apps on this page for GW17, Save Santa drops out after it.
+  for (const f of ["../index.html", "../coach/index.html", "../record/index.html"]) {
+    const s = read(f); assert.match(s, /id="hs-togged"/, f); assert.match(s, /id="hs-petmaze"/, f);
+    assert.match(s, /<li data-until="2026-12-28T00:00:00Z"><article class="hs-card" aria-labelledby="hs-santa">/, f);
+  }
   assert.doesNotMatch(h, /widgets\.oddspedia\.com/);
   assert.match(read("../privacy/index.html"), /BOOKMAKER ODDS/);
 });

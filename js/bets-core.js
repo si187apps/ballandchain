@@ -2,7 +2,7 @@
 // Each tier is its own chain, one link per leg. It lands only if every leg holds.
 
 // Fallback display names by tier. Each bet's own "name" field wins, so a rename is a one-line data change.
-export const TIER = { banker: 'Banker', hot: 'Long shot', long: 'Moon shot' };
+export const TIER = { banker: 'Banker', chain: 'Our chain', sunday: 'Sunday chain', hot: 'Long shot', long: 'Moon shot' };
 export const nameOf = b => (b && b.name) || TIER[b && b.tier] || 'Bet';
 
 // any false = lost, all true = landed, otherwise pending
@@ -77,7 +77,12 @@ export function profit(bet) {
   return 0;
 }
 
-export function totals(bets) {
+// A planned bet is shown but not placed yet, so it never counts in the totals.
+export const placedOnly = bets => bets.filter(b => !b.planned);
+export const latestWeek = bets => { const gw = Math.max(...bets.map(b => b.gw)); return bets.filter(b => b.gw === gw); };
+
+export function totals(all) {
+  const bets = placedOnly(all);
   const t = { placed: bets.length, landed: 0, lost: 0, pending: 0, staked: 0, returned: 0, profit: 0, complete: true };
   for (const b of bets) {
     const s = betStatus(b);
@@ -90,7 +95,7 @@ export function totals(bets) {
     const p = profit(b);
     if (p != null) t.profit += p;
   }
-  t.returned = round2(t.returned); t.profit = round2(t.profit);
+  t.staked = round2(t.staked); t.returned = round2(t.returned); t.profit = round2(t.profit);
   return t;
 }
 

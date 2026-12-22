@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { nameOf, betStatus, legStates, decimalOdds, fractionText, settledOdds, returns, profit, totals, money, signedMoney, isBetsFile } from "../js/bets-core.js";
+import { nameOf, betStatus, legStates, decimalOdds, fractionText, settledOdds, returns, profit, totals, money, signedMoney, isBetsFile, latestWeek } from "../js/bets-core.js";
 
-const data = JSON.parse(readFileSync(new URL("../data/bets.json", import.meta.url), "utf8"));
+const all = JSON.parse(readFileSync(new URL("../data/bets.json", import.meta.url), "utf8"));
+const data = { bets: all.bets.filter(b => b.gw === 16) }, wk17 = all.bets.filter(b => b.gw === 17), b17 = t => wk17.find(b => b.tier === t);
 const by = t => data.bets.find(b => b.tier === t);
 const H = (...e) => e.map(([at, f, dec, bk]) => ({ at, fractional: f, decimal: dec, bookmaker: bk, source: "Oddschecker" }));
 const mk = (results, extra = {}) => ({ stake: 10, kickoff: "2026-12-21T20:00:00Z", oddsHistory: [], legs: results.map(r => ({ label: "x", result: r })), ...extra });
@@ -25,7 +26,7 @@ test("data: Simon's bets, 1 / 4 / 5 links, moon shot has its own 5 legs", () => 
   assert.deepEqual(data.bets.map(b => b.id), ["gw16-che-avl-banker", "gw16-che-avl-hot", "gw16-che-avl-long"], "ids stay stable");
   for (const b of data.bets) {
     assert.equal(b.gw, 16); assert.equal(b.fixture, "che-avl"); assert.equal(b.kickoff, "2026-12-21T20:00:00Z");
-    assert.equal(b.stake, 10); assert.ok(Array.isArray(b.oddsHistory)); assert.ok(b.oddsHistory.length || b.oddsNote, "every bet shows a price or a note");
+    assert.equal(b.stake, { banker: 10, hot: 2.5, long: 1 }[b.tier]); assert.ok(Array.isArray(b.oddsHistory)); assert.ok(b.oddsHistory.length || b.oddsNote, "every bet shows a price or a note");
     for (const l of b.legs) assert.ok(l.result === null || typeof l.result === "boolean", "a leg result is null, true or false");
     assert.equal(betStatus(b), b.legs.some(l => l.result === false) ? "lost" : b.legs.every(l => l.result === true) ? "landed" : "pending", "status is always derived from the legs");
   }
@@ -96,12 +97,33 @@ test("pages carry the section, the 18+ line with the BeGambleAware link, and no 
   for (const f of ["../index.html", "../record/index.html"]) {
     const h = readFileSync(new URL(f, import.meta.url), "utf8");
     assert.match(h, /18\+ \| Gamble responsibly \| <a href="https:\/\/www\.begambleaware\.org\/"[^>]*>BeGambleAware\.org<\/a>/, f);
-    assert.match(h, /\/js\/bets\.js\?v=28/, f);
+    assert.match(h, /\/js\/bets\.js\?v=29/, f);
     assert.doesNotMatch(h, /guarantee/i, f);
   }
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(home, /OUR LAST BETS: CHELSEA V VILLA/);
+  assert.match(home, /OUR GW17 BETS/);
   assert.ok(home.indexOf('id="bets-home"') > home.indexOf('class="ourchain"'));
   assert.ok(home.indexOf('id="bets-home"') < home.indexOf('class="simon"'));
   assert.match(readFileSync(new URL("../record/index.html", import.meta.url), "utf8"), /BET CHAINS/);
+});
+
+test("GW17: chain 10, long shot 2.50, Sunday chain 10 and not placed yet", () => {
+  assert.deepEqual(wk17.map(b => [b.name, b.stake, b.legs.length]), [["Our chain", 10, 4], ["Long shot", 2.5, 6], ["Sunday chain", 10, 3]]);
+  const rec = JSON.parse(readFileSync(new URL("../data/record.json", import.meta.url), "utf8")).weeks.find(w => w.gw === 17);
+  assert.deepEqual(b17("chain").legs.map(l => l.fixture), rec.chain, "the bet is the same chain the page shows");
+  for (const b of wk17) {
+    const kos = b.legs.map(l => rec.calls.find(c => c.id === l.fixture).ko);
+    assert.deepEqual(kos, [...kos].sort(), "links run in kick-off order"); assert.equal(b.kickoff, kos[0]);
+  }
+  const rest = b17("hot").legs.filter(l => !["avl-lee", "tot-bou", "new-mci"].includes(l.fixture)).map(l => l.label);
+  assert.deepEqual(rest, b17("chain").legs.slice(0, 3).map(l => l.label), "long shot carries the chain's own links");
+  assert.deepEqual(wk17.map(returns), [72, 178.55, 90.2]);
+  assert.deepEqual(latestWeek(all.bets), wk17, "home shows GW17 only");
+});
+
+test("record totals: real stakes, and a planned bet does not count", () => {
+  assert.equal(totals(data.bets).staked, 13.5); assert.equal(totals(data.bets).profit, -13.5);
+  const pend = wk17.map(b => ({ ...b, legs: b.legs.map(l => ({ ...l, result: null })) }));
+  const planned = pend.map(b => ({ ...b, planned: b.tier === "sunday" })), t = totals(planned);
+  assert.equal(t.placed, 2); assert.equal(t.staked, 12.5);
 });

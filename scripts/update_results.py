@@ -36,6 +36,14 @@ def grade_leg(label, hg, ag, home_names=(), away_names=()):
         return hg > ag
     if label == "Away win":
         return ag > hg
+    if label == "Home win or draw":
+        return hg >= ag
+    if label == "Away win or draw":
+        return ag >= hg
+    if label == "Home win and both teams to score":
+        return hg > ag > 0
+    if label == "Away win and both teams to score":
+        return ag > hg > 0
     m = re.fullmatch(r"(Over|Under) (\d+)\.5 goals", label)
     if m:
         line = int(m.group(2)) + 0.5
@@ -156,18 +164,20 @@ def main(argv=None):
                     log.append(f"GW{w['gw']} {c['h']} v {c['a']}: ft = {fmt_ft(*res)}")
 
     for b in bets["bets"]:
-        nulls = [l["label"] for l in b["legs"] if l.get("result") is None]
-        if not nulls or "-" not in str(b.get("fixture", "")):
-            continue
-        h, a = [s.upper() for s in b["fixture"].split("-", 1)]
-        res = finished.get((b["gw"], h, a))
-        if not res:
-            continue
         vals = {}
-        for label in nulls:
-            g = grade_leg(label, res[0], res[1], names.get(h, ()), names.get(a, ()))
+        for l in b["legs"]:
+            if l.get("result") is not None:
+                continue
+            fx = str(l.get("fixture") or b.get("fixture") or "")  # a leg can name its own game, else the bet's game
+            if "-" not in fx:
+                continue
+            h, a = [s.upper() for s in fx.split("-", 1)]
+            res = finished.get((b["gw"], h, a))
+            if not res:
+                continue
+            g = grade_leg(l.get("pick") or l["label"], res[0], res[1], names.get(h, ()), names.get(a, ()))
             if g is not None:
-                vals[label] = g
+                vals[l["label"]] = g
         if vals:
             bets_text, done = set_bet_legs(bets_text, b["id"], vals)
             for label in done:

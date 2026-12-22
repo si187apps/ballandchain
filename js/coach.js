@@ -1,8 +1,8 @@
-import './install.js?v=28';
-import { TEAM } from './core.js?v=28';
+import './install.js?v=29';
+import { TEAM } from './core.js?v=29';
 import { AI_URL, isDifferential, actualFor, runningScore, phase, samePlayer, simonWeek,
   IOS_URL, PLAY_URL, deviceStore, isCoachFile, probeGws, pickWeeks, captainSlots, lastWeek, simonLast,
-  resultsFor, applyResults, gradePick, VERDICT_WORD, summarisePicks, applyExclusions } from './coach-core.js?v=28';
+  resultsFor, applyResults, gradePick, VERDICT_WORD, summarisePicks, applyExclusions } from './coach-core.js?v=29';
 const $ = id => document.getElementById(id);
 const BASE = '/';
 const YT_VIDEOS = 'https://www.youtube.com/@BallandChain187/videos';
