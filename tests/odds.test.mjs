@@ -36,3 +36,6 @@ test("wiring: 18+ line in the panel, no children's apps on the odds page, privac
   assert.doesNotMatch(h, /widgets\.oddspedia\.com/);
   assert.match(read("../privacy/index.html"), /BOOKMAKER ODDS/);
 });
+test("a late close event never wipes the next match's odds", () => {
+  assert.match(read("../js/odds.js"), /'close', \(\) => \{ if \(!\$\('odds'\)\.open\) clear\(\)/);
+});

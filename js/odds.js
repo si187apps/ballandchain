@@ -1,6 +1,6 @@
 // The odds panel on the predictions page. Nothing loads from Oddspedia until someone opens it AND has accepted cookies.
-import { readConsent } from './ads-core.js?v=26';
-import { WIDGET_SRC, VAR, HOST, widgetConfig } from './odds-core.js?v=26';
+import { readConsent } from './ads-core.js?v=27';
+import { WIDGET_SRC, VAR, HOST, widgetConfig } from './odds-core.js?v=27';
 const $ = id => document.getElementById(id);
 
 function clear() { $('odds-body').replaceChildren(); }
@@ -31,6 +31,7 @@ export function openOdds({ id, title, call }) {
 }
 
 if ($('odds')) {
-  $('odds').addEventListener('close', () => clear());
+  // The close event arrives late, so another match may already be open: only tidy up if the panel is really shut.
+  $('odds').addEventListener('close', () => { if (!$('odds').open) clear(); });
   $('odds').addEventListener('click', e => { if (e.target === $('odds') || e.target.closest('[data-odds-close]')) $('odds').close(); });
 }

@@ -1038,3 +1038,4 @@ h1,h2,h3,p{margin:0}
 .odds-msg{margin:0 0 16px;color:var(--ink2);font-size:var(--s2);line-height:1.5}
 #odds-body{min-height:120px;margin:8px 0 16px}
 .odds .fine{margin:8px 0 0}
+#odds-widget:not(:has(iframe))::before{content:"Loading prices";color:var(--ink2);font-size:var(--s2)}

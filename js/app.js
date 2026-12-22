@@ -1,10 +1,10 @@
-import './install.js?v=26';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=26';
-import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=26';
-import { cardModel } from './card-core.js?v=26';
-import { renderCard, toPng } from './card-draw.js?v=26';
-import { showOdds, matchId } from './odds-core.js?v=26';
-import { openOdds } from './odds.js?v=26';
+import './install.js?v=27';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, shareCode, idsFromCode, TEAM } from './core.js?v=27';
+import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=27';
+import { cardModel } from './card-core.js?v=27';
+import { renderCard, toPng } from './card-draw.js?v=27';
+import { showOdds, matchId } from './odds-core.js?v=27';
+import { openOdds } from './odds.js?v=27';
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const PAGE = document.body.dataset.page;

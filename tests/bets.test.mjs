@@ -96,7 +96,7 @@ test("pages carry the section, the 18+ line with the BeGambleAware link, and no 
   for (const f of ["../index.html", "../record/index.html"]) {
     const h = readFileSync(new URL(f, import.meta.url), "utf8");
     assert.match(h, /18\+ \| Gamble responsibly \| <a href="https:\/\/www\.begambleaware\.org\/"[^>]*>BeGambleAware\.org<\/a>/, f);
-    assert.match(h, /\/js\/bets\.js\?v=26/, f);
+    assert.match(h, /\/js\/bets\.js\?v=27/, f);
     assert.doesNotMatch(h, /guarantee/i, f);
   }
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
