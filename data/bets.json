@@ -102,19 +102,19 @@
           "fixture": "eve-sun",
           "pick": "Home win or draw and under 3.5 goals",
           "label": "Everton v Sunderland: Everton win or draw and under 3.5 goals",
-          "result": null
+          "result": false
         },
         {
           "fixture": "ful-bha",
           "pick": "Away win",
           "label": "Fulham v Brighton: Brighton win",
-          "result": null
+          "result": true
         },
         {
           "fixture": "ips-bre",
           "pick": "Away win",
           "label": "Ipswich v Brentford: Brentford win",
-          "result": null
+          "result": false
         },
         {
           "fixture": "new-mci",
@@ -154,25 +154,25 @@
           "fixture": "eve-sun",
           "pick": "Home win or draw and under 3.5 goals",
           "label": "Everton v Sunderland: Everton win or draw and under 3.5 goals",
-          "result": null
+          "result": false
         },
         {
           "fixture": "ful-bha",
           "pick": "Away win",
           "label": "Fulham v Brighton: Brighton win",
-          "result": null
+          "result": true
         },
         {
           "fixture": "ips-bre",
           "pick": "Away win",
           "label": "Ipswich v Brentford: Brentford win",
-          "result": null
+          "result": false
         },
         {
           "fixture": "tot-bou",
           "pick": "Draw",
           "label": "Spurs v Bournemouth: draw",
-          "result": null
+          "result": false
         },
         {
           "fixture": "new-mci",
