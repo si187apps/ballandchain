@@ -1,6 +1,6 @@
 {
  "_source": "Calls: our own GW14, GW15, GW16 and GW17 preview videos, re-read from the transcripts. Results: official Fantasy Premier League API (fantasy.premierleague.com/api/fixtures/), pulled 20 Dec 2026 16:40 UK. Conditional call resolved from FPL event live data.",
- "pulled": "2026-12-21T22:17:53Z",
+ "pulled": "2026-12-26T15:06:25Z",
  "weeks": [
   {
    "gw": 14,
@@ -577,7 +577,7 @@
      "h": "AVL",
      "a": "LEE",
      "ko": "2026-12-26T12:30:00Z",
-     "ft": null,
+     "ft": [2, 0],
      "said": "Both teams to score, 1-1 draw",
      "call": {
       "h": 1,

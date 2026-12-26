@@ -148,7 +148,7 @@
           "fixture": "avl-lee",
           "pick": "Both teams to score",
           "label": "Aston Villa v Leeds: both teams to score",
-          "result": null
+          "result": false
         },
         {
           "fixture": "eve-sun",
