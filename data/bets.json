@@ -120,7 +120,7 @@
           "fixture": "new-mci",
           "pick": "Away win",
           "label": "Newcastle v Man City: Man City win",
-          "result": null
+          "result": true
         }
       ],
       "oddsHistory": [
@@ -178,7 +178,7 @@
           "fixture": "new-mci",
           "pick": "Away win and both teams to score",
           "label": "Newcastle v Man City: Man City win and both teams to score",
-          "result": null
+          "result": true
         }
       ],
       "oddsHistory": [
