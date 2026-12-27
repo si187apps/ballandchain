@@ -213,14 +213,14 @@
           "fixture": "mun-nfo",
           "pick": "Draw",
           "label": "Man United v Forest: draw",
-          "result": null
+          "result": false
         },
         {
           "fixture": "cry-ars",
           "pick": "Away win",
           "cond": "If Mateta plays: we switch to a 1-1 draw",
           "label": "Crystal Palace v Arsenal: Arsenal win",
-          "result": null
+          "result": false
         }
       ],
       "oddsHistory": [

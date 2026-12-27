@@ -1,6 +1,6 @@
 {
  "_source": "Calls: our own GW14, GW15, GW16 and GW17 preview videos, re-read from the transcripts. Results: official Fantasy Premier League API (fantasy.premierleague.com/api/fixtures/), pulled 20 Dec 2026 16:40 UK. Conditional call resolved from FPL event live data.",
- "pulled": "2026-12-27T16:50:31Z",
+ "pulled": "2026-12-27T21:17:13Z",
  "weeks": [
   {
    "gw": 14,
@@ -729,7 +729,7 @@
      "h": "MUN",
      "a": "NFO",
      "ko": "2026-12-27T16:30:00Z",
-     "ft": null,
+     "ft": [2, 0],
      "said": "Both teams to score, a 1-1 or 2-2 draw",
      "call": {
       "h": 1,
@@ -748,7 +748,7 @@
      "h": "CRY",
      "a": "ARS",
      "ko": "2026-12-27T19:00:00Z",
-     "ft": null,
+     "ft": [1, 1],
      "said": "Arsenal win, 2-1 or 2-0, but 1-1 if Mateta plays",
      "call": {
       "h": 1,
