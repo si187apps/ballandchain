@@ -207,7 +207,7 @@
           "fixture": "cov-che",
           "pick": "Away win",
           "label": "Coventry v Chelsea: Chelsea win",
-          "result": null
+          "result": true
         },
         {
           "fixture": "mun-nfo",
