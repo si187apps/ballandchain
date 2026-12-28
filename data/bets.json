@@ -268,9 +268,18 @@
           "result": null
         }
       ],
-      "oddsHistory": [],
+      "oddsHistory": [
+        {
+          "at": "2026-12-28T20:42:00Z",
+          "combined": true,
+          "fractional": null,
+          "decimal": 5.39,
+          "bookmaker": "Unibet",
+          "source": "Oddschecker"
+        }
+      ],
       "oddsNote": null,
-      "stake": null,
+      "stake": 10,
       "status": "pending",
       "planned": true
     },
@@ -294,9 +303,18 @@
           "result": null
         }
       ],
-      "oddsHistory": [],
+      "oddsHistory": [
+        {
+          "at": "2026-12-28T20:42:00Z",
+          "combined": true,
+          "fractional": null,
+          "decimal": 13.5,
+          "bookmaker": "Unibet",
+          "source": "Oddschecker"
+        }
+      ],
       "oddsNote": null,
-      "stake": null,
+      "stake": 5,
       "status": "pending",
       "planned": true
     }
