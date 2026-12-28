@@ -280,8 +280,7 @@
       ],
       "oddsNote": null,
       "stake": 10,
-      "status": "pending",
-      "planned": true
+      "status": "pending"
     },
     {
       "id": "gw18-draws",
@@ -315,8 +314,7 @@
       ],
       "oddsNote": null,
       "stake": 5,
-      "status": "pending",
-      "planned": true
+      "status": "pending"
     }
   ]
 }
