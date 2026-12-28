@@ -763,7 +763,7 @@
      "picks": null,
      "cond": {
       "if": "Mateta plays",
-      "happened": null,
+      "happened": false,
       "applied": {
        "call": {
         "h": 1,
@@ -772,7 +772,7 @@
        "picks": null,
        "said": "1-1 draw"
       },
-      "evidence": null
+      "evidence": "Mateta did not play: hamstring injury, 0 minutes (official FPL data)."
      }
     }
    ],

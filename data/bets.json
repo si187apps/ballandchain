@@ -201,7 +201,6 @@
       "kickoff": "2026-12-27T14:00:00Z",
       "tier": "sunday",
       "name": "Sunday chain",
-      "planned": true,
       "legs": [
         {
           "fixture": "cov-che",
