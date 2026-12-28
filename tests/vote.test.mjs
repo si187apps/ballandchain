@@ -77,7 +77,7 @@ test("wiring: data, page, privacy, service worker", () => {
   const d = JSON.parse(readFileSync(new URL("../data/freehit.json", import.meta.url), "utf8"));
   assert.deepEqual(d.vote, { poll: "gw17-freehit", api: "https://votes.si187apps.com", closesAt: "2026-12-26T11:00:00Z" });
   const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
-  assert.match(js, /vote-core\.js\?v=32/);
+  assert.match(js, /vote-core\.js\?v=33/);
   const p = readFileSync(new URL("../privacy/index.html", import.meta.url), "utf8");
   assert.match(p, /FREE HIT VOTE/); assert.match(p, /22 December 2026/); assert.doesNotMatch(p, /20 December 2026/);
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
@@ -148,8 +148,8 @@ test("data: each difference carries its poll id", async () => {
   const { compare } = await import("../js/freehit-core.js");
   const d = JSON.parse(readFileSync(new URL("../data/freehit.json", import.meta.url), "utf8"));
   const diffs = compare(d.weeks[0]).differences;
-  assert.deepEqual(diffs.map(x => x.poll), ["gw17-fh-gk", null, "gw17-fh-def", "gw17-fh-mid1", "gw17-fh-mid2", null]);
-  assert.deepEqual(diffs.map(x => [x.coach.name, x.simon.name]), [["Raya", "Verbruggen"], ["Muharemović", "Gvardiol"], ["Hume", "Branthwaite"], ["Gibbs-White", "Dango"], ["Delap", "Thiago"], ["Wirtz", "Barry"]]);
+  assert.deepEqual(diffs.map(x => x.poll), ["gw17-fh-gk", null, null, "gw17-fh-mid1", "gw17-fh-mid2", null]);
+  assert.deepEqual(diffs.map(x => [x.coach.name, x.simon.name]), [["Raya", "Verbruggen"], ["Muharemović", "Jacquet"], ["Hume", "Mykolenko"], ["Gibbs-White", "Dango"], ["Delap", "Thiago"], ["Neto", "João Pedro"]]);
   const js = readFileSync(new URL("../js/freehit.js", import.meta.url), "utf8");
   assert.ok(js.indexOf('id="fh-ballot"') < js.indexOf('id="fh-diffs"'), "team vote sits above the differences");
 });

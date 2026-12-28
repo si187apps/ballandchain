@@ -11,7 +11,7 @@
       "gw": 17,
       "deadline_utc": "2026-12-26T11:00:00Z",
       "budget": 101.6,
-      "budgetNote": "Estimated selling value plus bank. The Coach's 15 cost £101.5m, Simon's cost £101.0m.",
+      "budgetNote": "Our estimate before the deadline, used for the Coach's team. Simon's real 15 cost £103.2m in FPL.",
       "coach": {
         "label": "THE COACH",
         "built": "FPL Coach AI's own pick for this budget. Close calls go to the player with the stronger season record.",
@@ -24,7 +24,8 @@
             "team": "ARS",
             "fx": "away at Palace",
             "price": 6.2,
-            "predicted": 4.1
+            "predicted": 4.1,
+            "actual": 2
           },
           {
             "pos": "DEF",
@@ -32,7 +33,8 @@
             "team": "BHA",
             "fx": "away at Fulham",
             "price": 5.8,
-            "predicted": 5.0
+            "predicted": 5.0,
+            "actual": 10
           },
           {
             "pos": "DEF",
@@ -40,7 +42,8 @@
             "team": "LEE",
             "fx": "away at Villa",
             "price": 5.4,
-            "predicted": 3.6
+            "predicted": 3.6,
+            "actual": 1
           },
           {
             "pos": "DEF",
@@ -48,7 +51,8 @@
             "team": "SUN",
             "fx": "away at Everton",
             "price": 4.1,
-            "predicted": 3.6
+            "predicted": 3.6,
+            "actual": 5
           },
           {
             "pos": "MID",
@@ -57,7 +61,8 @@
             "fx": "home v Forest",
             "price": 11.7,
             "predicted": 8.0,
-            "vice": true
+            "vice": true,
+            "actual": 6
           },
           {
             "pos": "MID",
@@ -65,7 +70,8 @@
             "team": "NFO",
             "fx": "away at Man Utd",
             "price": 8.0,
-            "predicted": 5.9
+            "predicted": 5.9,
+            "actual": 2
           },
           {
             "pos": "MID",
@@ -73,7 +79,8 @@
             "team": "BHA",
             "fx": "away at Fulham",
             "price": 6.4,
-            "predicted": 5.8
+            "predicted": 5.8,
+            "actual": 3
           },
           {
             "pos": "MID",
@@ -81,7 +88,8 @@
             "team": "LIV",
             "fx": "away at Hull",
             "price": 8.1,
-            "predicted": 5.7
+            "predicted": 5.7,
+            "actual": 1
           },
           {
             "pos": "MID",
@@ -89,7 +97,8 @@
             "team": "CHE",
             "fx": "away at Coventry",
             "price": 6.6,
-            "predicted": 4.9
+            "predicted": 4.9,
+            "actual": 2
           },
           {
             "pos": "FWD",
@@ -98,7 +107,8 @@
             "fx": "away at Newcastle",
             "price": 15.9,
             "predicted": 8.0,
-            "captain": true
+            "captain": true,
+            "actual": 12
           },
           {
             "pos": "FWD",
@@ -106,7 +116,8 @@
             "team": "NFO",
             "fx": "away at Man Utd",
             "price": 5.3,
-            "predicted": 4.4
+            "predicted": 4.4,
+            "actual": 1
           }
         ],
         "bench": [
@@ -115,36 +126,40 @@
             "name": "Kinsky",
             "team": "TOT",
             "fx": "home v Bournemouth",
-            "predicted": 3.4
+            "predicted": 3.4,
+            "actual": 10
           },
           {
             "role": "1st sub",
             "name": "Barry",
             "team": "EVE",
             "fx": "home v Sunderland",
-            "predicted": 4.2
+            "predicted": 4.2,
+            "actual": 2
           },
           {
             "role": "2nd sub",
             "name": "O'Nien",
             "team": "SUN",
             "fx": "away at Everton",
-            "predicted": 2.9
+            "predicted": 2.9,
+            "actual": 10
           },
           {
             "role": "3rd sub",
             "name": "Thomas",
             "team": "COV",
             "fx": "home v Chelsea",
-            "predicted": 2.6
+            "predicted": 2.6,
+            "actual": 1
           }
-        ]
+        ],
+        "actual": 57
       },
       "simon": {
         "label": "SIMON",
-        "built": "Simon's team: the same model ratings, his own picks. 3 from Brighton, 2 from Brentford, 2 from Everton.",
+        "built": "Simon's real FPL team, as it stood at the deadline. 3 from Brighton, 2 from Brentford, 2 from Liverpool.",
         "formation": "3-4-3",
-        "predicted": 63.1,
         "players": [
           {
             "pos": "GK",
@@ -152,7 +167,8 @@
             "team": "BHA",
             "fx": "away at Fulham",
             "price": 5.0,
-            "predicted": 3.6
+            "predicted": 3.6,
+            "actual": 7
           },
           {
             "pos": "DEF",
@@ -160,23 +176,25 @@
             "team": "BHA",
             "fx": "away at Fulham",
             "price": 5.8,
-            "predicted": 5.0
+            "predicted": 5.0,
+            "actual": 10
           },
           {
             "pos": "DEF",
-            "name": "Gvardiol",
-            "team": "MCI",
-            "fx": "away at Newcastle",
-            "price": 5.5,
-            "predicted": 3.5
+            "name": "Jacquet",
+            "team": "LIV",
+            "fx": "away at Hull",
+            "price": 5.3,
+            "predicted": 3.7,
+            "actual": 2
           },
           {
             "pos": "DEF",
-            "name": "Branthwaite",
+            "name": "Mykolenko",
             "team": "EVE",
             "fx": "home v Sunderland",
-            "price": 5.5,
-            "predicted": 3.4
+            "price": 4.5,
+            "actual": 1
           },
           {
             "pos": "MID",
@@ -185,7 +203,8 @@
             "fx": "home v Forest",
             "price": 11.7,
             "predicted": 8.0,
-            "vice": true
+            "actual": 6,
+            "captain": true
           },
           {
             "pos": "MID",
@@ -193,23 +212,26 @@
             "team": "BHA",
             "fx": "away at Fulham",
             "price": 6.4,
-            "predicted": 5.8
+            "predicted": 5.8,
+            "actual": 3
           },
           {
             "pos": "MID",
-            "name": "Neto",
-            "team": "CHE",
-            "fx": "away at Coventry",
-            "price": 6.6,
-            "predicted": 4.9
+            "name": "Wirtz",
+            "team": "LIV",
+            "fx": "away at Hull",
+            "price": 8.1,
+            "predicted": 5.7,
+            "actual": 1
           },
           {
             "pos": "MID",
             "name": "Dango",
             "team": "BRE",
             "fx": "away at Ipswich",
-            "price": 6.3,
-            "predicted": 4.0
+            "price": 6.4,
+            "predicted": 4.0,
+            "actual": 1
           },
           {
             "pos": "FWD",
@@ -218,82 +240,85 @@
             "fx": "away at Newcastle",
             "price": 15.9,
             "predicted": 8.0,
-            "captain": true
+            "actual": 12,
+            "vice": true
           },
           {
             "pos": "FWD",
             "name": "Thiago",
             "team": "BRE",
             "fx": "away at Ipswich",
-            "price": 7.8,
-            "predicted": 4.7
+            "price": 7.9,
+            "predicted": 4.7,
+            "actual": 2
           },
           {
             "pos": "FWD",
-            "name": "Barry",
-            "team": "EVE",
-            "fx": "home v Sunderland",
-            "price": 5.7,
-            "predicted": 4.2
+            "name": "João Pedro",
+            "team": "CHE",
+            "fx": "away at Coventry",
+            "price": 7.5,
+            "actual": 17
           }
         ],
         "bench": [
           {
             "role": "Sub keeper",
-            "name": "Roefs",
-            "team": "SUN",
-            "fx": "away at Everton",
-            "predicted": 3.2
+            "name": "Dubravka",
+            "team": "TOT",
+            "fx": "home v Bournemouth",
+            "predicted": 0.7,
+            "actual": 0
           },
           {
             "role": "1st sub",
-            "name": "Rudoni",
-            "team": "COV",
-            "fx": "home v Chelsea",
-            "predicted": 3.9
+            "name": "Neto",
+            "team": "CHE",
+            "fx": "away at Coventry",
+            "predicted": 4.9,
+            "actual": 2
           },
           {
             "role": "2nd sub",
-            "name": "Konsa",
-            "team": "ARS",
-            "fx": "away at Palace",
-            "predicted": 3.3
+            "name": "Kayode",
+            "team": "BRE",
+            "fx": "away at Ipswich",
+            "actual": 6
           },
           {
             "role": "3rd sub",
-            "name": "Robertson",
-            "team": "TOT",
-            "fx": "home v Bournemouth",
-            "predicted": 3.2
+            "name": "van Ewijk",
+            "team": "COV",
+            "fx": "home v Chelsea",
+            "actual": 3
           }
         ],
-        "benchNote": "Rudoni is his first sub, at home to Chelsea."
+        "actual": 68
       },
       "diffPolls": {
         "Raya": "gw17-fh-gk",
-        "Hume": "gw17-fh-def",
         "Gibbs-White": "gw17-fh-mid1",
         "Delap": "gw17-fh-mid2"
       },
       "diffNotes": {
-        "Raya": "The Coach pays £1.2m more for Raya (4.1 v 3.6). He has 7 clean sheets this season. Simon goes with Verbruggen as 1 of his 3 from Brighton.",
-        "Muharemović": "Almost level: 3.6 v 3.5. The Coach likes his 7 clean sheets. Simon goes with Gvardiol, away at Newcastle.",
-        "Hume": "Both play in the same match, Everton v Sunderland. The Coach saves £1.4m with Hume (3.6), who has 5 clean sheets. Simon backs Everton at home with Branthwaite (3.4).",
-        "Gibbs-White": "The Coach's third-highest rating (5.9, away at Man Utd). Simon goes with Dango (4.0), away at Ipswich.",
-        "Wirtz": "The Coach plays 5 in midfield, with Wirtz (5.7) away at Hull. Simon plays 3 up front, with Barry (4.2) at home to Sunderland.",
-        "Delap": "The Coach takes Delap (4.4, away at Man Utd) and saves £2.5m. Simon takes Thiago (4.7), away at Ipswich."
+        "Raya": "Simon wins it by 5. Verbruggen kept a clean sheet in Brighton's 4-0 win at Fulham.",
+        "Muharemović": "Simon edges it by 1. Neither defender kept a clean sheet.",
+        "Hume": "The Coach wins it by 4. Sunderland won 2-0 at Everton, so Hume had the clean sheet.",
+        "Gibbs-White": "The Coach edges it by 1. A quiet game for both.",
+        "Neto": "Simon wins it by 15. Same match and same club: João Pedro scored all 3 Chelsea goals at Coventry.",
+        "Delap": "Simon edges it by 1. Neither forward scored."
       },
-      "story": "The Coach packs the midfield with Gibbs-White and Wirtz. Simon goes 3 up front and backs Brighton, Brentford and Everton.",
+      "story": "João Pedro won it for Simon with 17 points. The Coach got more from its captain: Haaland scored 24 with the armband, B.Fernandes scored 12.",
       "notes": [
-        "Our predictions for top picks have run high this season (about 17 pts a week for a model-built team), so compare the two teams against each other, not the raw totals.",
-        "Over GW2 to 15 a model-built Free Hit team beat the average FPL manager in 9 of 14 weeks, by about 4 pts a week on average.",
-        "The budget is estimated from public data. Check the real Free Hit budget in the FPL app. Player ratings are rounded, so they can add up to 0.2 away from the team total.",
-        "We'll score both teams on real points after GW17."
+        "Simon's team shown before the deadline would have scored 65. His real team scored 68.",
+        "With Haaland as captain instead of B.Fernandes, Simon's real team would have scored 74.",
+        "The Coach predicted 66.8 for its own team and scored 57. Our predictions for top picks have run high this season.",
+        "Some of Simon's late picks have no prediction shown, because we did not record one before the deadline."
       ],
       "benchNoteAll": "Bench points only count if a starter does not play.",
-      "disclaimer": "Teams and ratings as of Tue 22 Dec. Either squad may change with team news before the deadline, Sat 26 Dec 11:00.",
-      "benchSummary": "Simon's bench is 0.5 points stronger: 13.6 v 13.1.",
-      "asOf": "Teams and ratings as of Tue 22 Dec"
+      "disclaimer": "Full time: Simon 68, the Coach 57. This is Simon's real team. He made 4 changes to his starting 11 after the preview and moved the captaincy from Haaland to B.Fernandes. Votes were cast on the team in the preview. Points are from the official FPL data on 28 Dec and could still be adjusted.",
+      "benchSummary": "Points left on the bench: the Coach 23, Simon 11.",
+      "asOf": "Real points, 28 Dec"
     }
   ]
 }
