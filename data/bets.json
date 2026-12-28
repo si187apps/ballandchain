@@ -1,5 +1,5 @@
 {
-  "notes": "Our bet chains. Each bet is its own chain, one link per leg, and it lands only if every link holds. Stakes: Chain 10 pounds, Long shot 2.50, Moon shot 1. Odds are a dated snapshot list: to add or update a price append an entry to oddsHistory, never edit an old one: {\"at\":\"2026-12-20T23:44:00Z\",\"fractional\":\"5/6\",\"decimal\":1.83,\"bookmaker\":\"Name\",\"source\":\"Oddschecker\"}. For a chain across several games set combined true and decimal to the full chain price at 1 bookmaker. The site shows the latest entry and uses the last entry at or before kick-off for returns and profit or loss. If a bet is not priced as one, leave oddsHistory empty and set oddsNote to the text to show. planned true means not placed yet: it is shown but not counted in the totals, delete the line when the bet is placed. Legs across several games carry their own fixture and pick, and scripts/update_results.py grades them. After the match set any other leg result to true or false. status is derived from the legs by the site, never edit it by hand. Never delete a bet once published. The home page shows the latest gameweek only.",
+  "notes": "Our bet chains. Each bet is its own chain, one link per leg, and it lands only if every link holds. Stakes: Chain 10 pounds, Long shot 2.50, Moon shot 1. Odds are a dated snapshot list: to add or update a price append an entry to oddsHistory, never edit an old one: {\"at\":\"2026-12-20T23:44:00Z\",\"fractional\":\"5/6\",\"decimal\":1.83,\"bookmaker\":\"Name\",\"source\":\"Oddschecker\"}. For a chain across several games set combined true and decimal to the full chain price at 1 bookmaker. The site shows the latest entry and uses the last entry at or before kick-off for returns and profit or loss. placed is our own slip: {\"at\":\"...\",\"bookmaker\":\"Name\",\"returns\":42.48}. When it is there, returns and profit or loss use it, and the best market price is still quoted beside it. If a bet is not priced as one, leave oddsHistory empty and set oddsNote to the text to show. planned true means not placed yet: it is shown but not counted in the totals, delete the line when the bet is placed. Legs across several games carry their own fixture and pick, and scripts/update_results.py grades them. After the match set any other leg result to true or false. status is derived from the legs by the site, never edit it by hand. Never delete a bet once published. The home page shows the latest gameweek only.",
   "bets": [
     {
       "id": "gw16-che-avl-banker",
@@ -278,6 +278,11 @@
           "source": "Oddschecker"
         }
       ],
+      "placed": {
+        "at": "2026-12-28T20:49:00Z",
+        "bookmaker": "Virgin Bet",
+        "returns": 42.48
+      },
       "oddsNote": null,
       "stake": 10,
       "status": "pending"

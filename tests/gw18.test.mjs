@@ -25,3 +25,15 @@ test("GW18 bets: the chain matches the page, the draw double is 2 draws, neither
   assert.deepEqual(b.find(x => x.name === "Draw double").legs.map(l => l.fixture), ["hul-lee", "cry-bou"]);
   if (b.every(x => x.planned)) assert.deepEqual(totals(all), totals(all.filter(x => x.gw < 18)));
 });
+test("GW18 chain: the record uses our slip, the best market price stays quoted", async () => {
+  const { returns, bestReturns, profit, totals } = await import("../js/bets-core.js");
+  const b = JSON.parse(readFileSync(new URL("../data/bets.json", import.meta.url))).bets.find(x => x.id === "gw18-chain");
+  assert.equal(returns(b), 42.48); assert.equal(bestReturns(b), 53.9);
+  const won = { ...b, legs: b.legs.map(l => ({ ...l, result: true })) }, lost = { ...b, legs: b.legs.map(l => ({ ...l, result: false })) };
+  assert.equal(profit(won), 32.48); assert.equal(totals([won]).returned, 42.48); assert.equal(profit(lost), -10);
+  assert.equal(returns({ ...b, placed: undefined }), 53.9);
+  globalThis.document = { getElementById: () => null }; globalThis.fetch = () => new Promise(() => {});
+  const { oddsLine } = await import("../js/bets.js");
+  assert.equal(oddsLine(b), "Our bet returns £42.48 at Virgin Bet. Better odds available at time of writing: 5.39 at Unibet, as of 20:42, 28 Dec, where £10 returns £53.90.");
+  assert.match(oddsLine({ ...b, placed: { ...b.placed, returns: 60 } }), /^Our bet returns £60 at Virgin Bet\. Best odds at time of writing: 5\.39 at Unibet, as of 20:42, 28 Dec\.$/);
+});

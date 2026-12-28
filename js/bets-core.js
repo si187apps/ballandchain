@@ -63,11 +63,15 @@ export function settledOdds(bet) {
 export const latestOdds = bet => { const h = (bet.oddsHistory || []).slice().sort((x, y) => new Date(x.at) - new Date(y.at)); return h.length ? h[h.length - 1] : null; };
 export const entryDecimal = e => (e ? decimalOdds(e.decimal != null ? e.decimal : e.fractional) : null);
 
-// Returns = stake x decimal odds (settled price). null while no price has been added.
-export function returns(bet) {
+// What the best market price would return: stake x decimal odds (settled price). null while no price has been added.
+export function bestReturns(bet) {
   const dec = entryDecimal(settledOdds(bet));
   return dec == null ? null : round2(bet.stake * dec);
 }
+// What our own slip pays, when we have it (placed.returns).
+export const slipReturns = bet => { const r = bet.placed && bet.placed.returns; return typeof r === 'number' && r > 0 ? round2(r) : null; };
+// Returns that count in the record: our slip first, otherwise the best market price.
+export const returns = bet => slipReturns(bet) ?? bestReturns(bet);
 
 // Profit or loss for one bet: landed = returns - stake, lost = -stake, pending = 0. null if landed with no odds.
 export function profit(bet) {

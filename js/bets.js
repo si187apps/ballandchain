@@ -1,5 +1,5 @@
 // Renders our bet chains on the home page (#bets-list) and the record page (#bets-record).
-import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, profit, totals, latestWeek, money, signedMoney } from './bets-core.js?v=34';
+import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, slipReturns, bestReturns, profit, totals, latestWeek, money, signedMoney } from './bets-core.js?v=34';
 const BASE = '/';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const tz = { timeZone:'Europe/London' };
@@ -18,6 +18,13 @@ export const oddsLine = b => {
   if (!hist.length) return esc(b.oddsNote || 'Odds at publication: added shortly');
   const last = hist[hist.length - 1], first = hist[0];
   const at = e => (e.bookmaker ? ` at ${esc(e.bookmaker)}` : '');
+  const slip = slipReturns(b);
+  if (slip != null) {
+    const best = bestReturns(b), better = best != null && best > slip;
+    let t = `Our bet returns ${money(slip)}${at(b.placed)}. ${better ? 'Better odds available' : 'Best odds'} at time of writing: ${priceOf(last)}${at(last)}, as of ${snap(last.at)}`;
+    t += better ? `, where ${money(b.stake)} returns ${money(best)}.` : '.';
+    return b.oddsNote ? `${t} ${esc(b.oddsNote)}` : t;
+  }
   let t = hist.length === 1
     ? `Best odds ${priceOf(last)}${at(last)}, as of ${snap(last.at)}.`
     : `Best odds ${priceOf(last)}${at(last)}. Updated ${snap(last.at)}. First price ${priceOf(first)}${at(first)}, as of ${snap(first.at)}.`;
