@@ -1,6 +1,6 @@
 // The odds panel on the predictions page. Nothing loads from Oddspedia until someone opens it AND has accepted cookies.
-import { readConsent } from './ads-core.js?v=33';
-import { WIDGET_SRC, VAR, HOST, widgetConfig } from './odds-core.js?v=33';
+import { readConsent } from './ads-core.js?v=34';
+import { WIDGET_SRC, VAR, HOST, widgetConfig } from './odds-core.js?v=34';
 const $ = id => document.getElementById(id);
 
 function clear() { $('odds-body').replaceChildren(); }

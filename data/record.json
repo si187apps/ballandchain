@@ -1,5 +1,5 @@
 {
- "_source": "Calls: our own GW14, GW15, GW16 and GW17 preview videos, re-read from the transcripts. Results: official Fantasy Premier League API (fantasy.premierleague.com/api/fixtures/), pulled 20 Dec 2026 16:40 UK. Conditional call resolved from FPL event live data.",
+ "_source": "Calls: our own GW14, GW15, GW16, GW17 and GW18 preview videos, re-read from the transcripts. Results: official Fantasy Premier League API (fantasy.premierleague.com/api/fixtures/), pulled 20 Dec 2026 16:40 UK. Conditional call resolved from FPL event live data.",
  "pulled": "2026-12-27T21:17:13Z",
  "weeks": [
   {
@@ -785,6 +785,169 @@
    "chainUnder": {
     "eve-sun": 3.5
    }
+  },
+  {
+   "gw": 18,
+   "published": "Tue 29 Dec 08:00",
+   "video": "VIDEO_ID",
+   "firstKickoff": "2026-12-29T19:30:00Z",
+   "calls": [
+    {
+     "id": "hul-lee",
+     "h": "HUL",
+     "a": "LEE",
+     "ko": "2026-12-29T19:30:00Z",
+     "ft": null,
+     "said": "1-1 draw",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "tot-bha",
+     "h": "TOT",
+     "a": "BHA",
+     "ko": "2026-12-29T19:30:00Z",
+     "ft": null,
+     "said": "Brighton win, 1-0",
+     "call": {
+      "h": 0,
+      "a": 1
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "eve-mci",
+     "h": "EVE",
+     "a": "MCI",
+     "ko": "2026-12-29T20:15:00Z",
+     "ft": null,
+     "said": "Man City win, at least 2 goals, Haaland to score",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "A"
+     ]
+    },
+    {
+     "id": "cov-bre",
+     "h": "COV",
+     "a": "BRE",
+     "ko": "2026-12-30T19:30:00Z",
+     "ft": null,
+     "said": "Brentford win 2-1, both teams to score",
+     "call": {
+      "h": 1,
+      "a": 2
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "cry-bou",
+     "h": "CRY",
+     "a": "BOU",
+     "ko": "2026-12-30T19:30:00Z",
+     "ft": null,
+     "said": "1-1 draw",
+     "call": {
+      "h": 1,
+      "a": 1
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "ful-ars",
+     "h": "FUL",
+     "a": "ARS",
+     "ko": "2026-12-30T19:30:00Z",
+     "ft": null,
+     "said": "Arsenal win 2-0",
+     "call": {
+      "h": 0,
+      "a": 2
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "mun-sun",
+     "h": "MUN",
+     "a": "SUN",
+     "ko": "2026-12-30T19:30:00Z",
+     "ft": null,
+     "said": "Man United win, 2-1 or 2-0",
+     "call": {
+      "h": 2,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 0
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "new-nfo",
+     "h": "NEW",
+     "a": "NFO",
+     "ko": "2026-12-30T19:30:00Z",
+     "ft": null,
+     "said": "Newcastle win 1-0",
+     "call": {
+      "h": 1,
+      "a": 0
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "avl-liv",
+     "h": "AVL",
+     "a": "LIV",
+     "ko": "2026-12-30T20:15:00Z",
+     "ft": null,
+     "said": "Villa win or draw, both teams to score. Score 2-1 Villa",
+     "call": {
+      "h": 2,
+      "a": 1
+     },
+     "alts": [],
+     "picks": [
+      "H",
+      "D"
+     ]
+    },
+    {
+     "id": "ips-che",
+     "h": "IPS",
+     "a": "CHE",
+     "ko": "2026-12-30T20:15:00Z",
+     "ft": null,
+     "said": "Chelsea win",
+     "call": null,
+     "alts": [],
+     "picks": [
+      "A"
+     ]
+    }
+   ],
+   "chain": [
+    "eve-mci",
+    "ful-ars",
+    "avl-liv",
+    "ips-che"
+   ],
+   "chainBtts": [
+    "avl-liv"
+   ]
   }
  ]
 }

@@ -41,11 +41,13 @@ export function tally(weeks) {
 // ---- the chain: first miss snaps it, everything after goes dark ----
 // A chain link can also carry a goals line (c.under = 3.5). The call itself is still graded on what we said.
 export const overLine = (c, ft = c.ft) => !!(c.under && ft && ft[0] + ft[1] > c.under);
-export const chainLegs = (week, legs) => legs.map(c => { const u = (week.chainUnder || {})[c.id]; return u ? { ...c, under: u } : c; });
+// A link can also be both teams to score (c.btts): it lands on the goals alone, whatever the result.
+export const chainLegs = (week, legs) => legs.map(c => { const u = (week.chainUnder || {})[c.id], b = (week.chainBtts || []).includes(c.id); return u || b ? { ...c, ...(u ? { under: u } : {}), ...(b ? { btts: true } : {}) } : c; });
+export const legGrade = c => (c.btts ? (!c.ft ? 'open' : c.ft[0] > 0 && c.ft[1] > 0 ? 'result' : 'miss') : overLine(c) ? 'miss' : grade(c));
 export function chainStates(legs) {
   let broken = false;
   return legs.map(c => {
-    const g = overLine(c) ? 'miss' : grade(c);
+    const g = legGrade(c);
     if (broken) return 'dark';
     if (g === 'miss') { broken = true; return 'snap'; }
     return g === 'open' ? 'cyan' : 'gold';

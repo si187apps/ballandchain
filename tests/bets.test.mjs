@@ -97,11 +97,11 @@ test("pages carry the section, the 18+ line with the BeGambleAware link, and no 
   for (const f of ["../index.html", "../record/index.html"]) {
     const h = readFileSync(new URL(f, import.meta.url), "utf8");
     assert.match(h, /18\+ \| Gamble responsibly \| <a href="https:\/\/www\.begambleaware\.org\/"[^>]*>BeGambleAware\.org<\/a>/, f);
-    assert.match(h, /\/js\/bets\.js\?v=33/, f);
+    assert.match(h, /\/js\/bets\.js\?v=34/, f);
     assert.doesNotMatch(h, /guarantee/i, f);
   }
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(home, /OUR GW17 BETS/);
+  assert.match(home, /OUR GW18 BETS/);
   assert.ok(home.indexOf('id="bets-home"') > home.indexOf('class="ourchain"'));
   assert.ok(home.indexOf('id="bets-home"') < home.indexOf('class="simon"'));
   assert.match(readFileSync(new URL("../record/index.html", import.meta.url), "utf8"), /BET CHAINS/);
@@ -118,7 +118,7 @@ test("GW17: chain 10, long shot 2.50, Sunday chain 10 and not placed yet", () =>
   const rest = b17("hot").legs.filter(l => !["avl-lee", "tot-bou", "new-mci"].includes(l.fixture)).map(l => l.label);
   assert.deepEqual(rest, b17("chain").legs.slice(0, 3).map(l => l.label), "long shot carries the chain's own links");
   assert.deepEqual(wk17.map(returns), [72, 178.55, 90.2]);
-  assert.deepEqual(latestWeek(all.bets), wk17, "home shows GW17 only");
+  assert.ok(latestWeek(all.bets).every(b => b.gw === 18), "home shows GW18 only");
 });
 
 test("record totals: real stakes, and a planned bet does not count", () => {

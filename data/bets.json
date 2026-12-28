@@ -235,6 +235,70 @@
       "oddsNote": null,
       "stake": 10,
       "status": "pending"
+    },
+    {
+      "id": "gw18-chain",
+      "gw": 18,
+      "kickoff": "2026-12-29T20:15:00Z",
+      "tier": "chain",
+      "name": "Our chain",
+      "legs": [
+        {
+          "fixture": "eve-mci",
+          "pick": "Away win",
+          "label": "Everton v Man City: Man City win",
+          "result": null
+        },
+        {
+          "fixture": "ful-ars",
+          "pick": "Away win",
+          "label": "Fulham v Arsenal: Arsenal win",
+          "result": null
+        },
+        {
+          "fixture": "avl-liv",
+          "pick": "Both teams to score",
+          "label": "Aston Villa v Liverpool: both teams to score",
+          "result": null
+        },
+        {
+          "fixture": "ips-che",
+          "pick": "Away win",
+          "label": "Ipswich v Chelsea: Chelsea win",
+          "result": null
+        }
+      ],
+      "oddsHistory": [],
+      "oddsNote": null,
+      "stake": null,
+      "status": "pending",
+      "planned": true
+    },
+    {
+      "id": "gw18-draws",
+      "gw": 18,
+      "kickoff": "2026-12-29T19:30:00Z",
+      "tier": "hot",
+      "name": "Draw double",
+      "legs": [
+        {
+          "fixture": "hul-lee",
+          "pick": "Draw",
+          "label": "Hull v Leeds: draw",
+          "result": null
+        },
+        {
+          "fixture": "cry-bou",
+          "pick": "Draw",
+          "label": "Crystal Palace v Bournemouth: draw",
+          "result": null
+        }
+      ],
+      "oddsHistory": [],
+      "oddsNote": null,
+      "stake": null,
+      "status": "pending",
+      "planned": true
     }
   ]
 }

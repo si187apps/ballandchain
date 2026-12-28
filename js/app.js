@@ -1,10 +1,10 @@
-import './install.js?v=33';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, chainLegs, shareCode, idsFromCode, TEAM } from './core.js?v=33';
-import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=33';
-import { cardModel } from './card-core.js?v=33';
-import { renderCard, toPng } from './card-draw.js?v=33';
-import { showOdds, matchId } from './odds-core.js?v=33';
-import { openOdds } from './odds.js?v=33';
+import './install.js?v=34';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, chainLegs, shareCode, idsFromCode, TEAM } from './core.js?v=34';
+import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=34';
+import { cardModel } from './card-core.js?v=34';
+import { renderCard, toPng } from './card-draw.js?v=34';
+import { showOdds, matchId } from './odds-core.js?v=34';
+import { openOdds } from './odds.js?v=34';
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const PAGE = document.body.dataset.page;
@@ -22,7 +22,7 @@ const pickHTML = (c, fin) => {
   const sc = scoreList(c), r = fin || c.ft, ft = r ? `${r[0]}-${r[1]}` : null;
   return `<span class="pk2"><b class="pk-o">${outcomeLabel(c)}</b>${sc.length ? `<span class="pk-s">${sc.map(x => `<i class="${x === ft ? 'hit' : ''}">${x}</i>`).join('<u>·</u>')}</span>` : ''}</span>`;
 };
-const pickPlain = c => outcomeLabel(c) + (c.under ? ` and under ${c.under} goals` : '') + (scoreList(c).length ? ' ' + scoreList(c).join(' · ') : '');
+const pickPlain = c => c.btts ? 'both teams to score' : outcomeLabel(c) + (c.under ? ` and under ${c.under} goals` : '') + (scoreList(c).length ? ' ' + scoreList(c).join(' · ') : '');
 const disc = code => `<span class="disc" style="--tc:${TEAM[code][1]}" aria-hidden="true">${code}</span>`;
 // A condition we said out loud, shown until team news settles it. It changes the pick if it happens.
 const condHTML = c => (c.cond && c.cond.happened == null && !c.ft && c.cond.applied ? `<span class="r-cond"><b>IF ${esc(c.cond.if).toUpperCase()}:</b> we switch to a ${esc(c.cond.applied.said)}</span>` : '');
@@ -45,9 +45,9 @@ function legLabel(c, s) {
   const line2 = s === 'cyan' ? `${wd(c.ko)} ${hm(c.ko)}` : `FT ${c.ft[0]}-${c.ft[1]}`;
   const word = { cyan:'TO PLAY', gold:'LANDED', snap:'SNAPPED', dark:'DARK' }[s];
   // The chain bet is the result (WIN/DRAW); every score we stated sits underneath as context.
-  const bet = outcomeLabel(c), n = scoreList(c);
+  const bet = c.btts ? `${c.h} v ${c.a}` : outcomeLabel(c), n = c.btts ? [] : scoreList(c);
   const sc = n.length ? `<span class="lg-sc">our score${n.length > 1 ? 's' : ''} <span class="nb">${n.join(' · ')}</span></span>` : '';
-  return `<span class="lg-l"><span class="lg-fx"><b>${bet}</b>${c.under ? `<b class="lg-u">UNDER ${c.under} GOALS</b>` : ''}</span>${sc}${pv ? `<span class="lg-st st-${s} lv-${pv.tone}"><i>${legWord(pv)}</i></span>` : `<span class="lg-st st-${s}"><i>${word}</i><span>${line2}</span></span>`}</span>`;
+  return `<span class="lg-l"><span class="lg-fx"><b>${bet}</b>${c.under ? `<b class="lg-u">UNDER ${c.under} GOALS</b>` : c.btts ? '<b class="lg-u">BOTH SCORE</b>' : ''}</span>${sc}${pv ? `<span class="lg-st st-${s} lv-${pv.tone}"><i>${legWord(pv)}</i></span>` : `<span class="lg-st st-${s}"><i>${word}</i><span>${line2}</span></span>`}</span>`;
 }
 function chainHTML(legs, { labels = true, empty = '' } = {}) {
   if (!legs.length) return `<div class="chain-empty">${empty}</div>`;
