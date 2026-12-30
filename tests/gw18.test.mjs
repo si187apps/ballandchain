@@ -37,3 +37,9 @@ test("GW18 chain: the record uses our slip, the best market price stays quoted",
   assert.equal(oddsLine(b), "Our bet returns £42.48 at Virgin Bet. Better odds available at time of writing: 5.39 at Unibet, as of 20:42, 28 Dec, where £10 returns £53.90.");
   assert.match(oddsLine({ ...b, placed: { ...b.placed, returns: 60 } }), /^Our bet returns £60 at Virgin Bet\. Best odds at time of writing: 5\.39 at Unibet, as of 20:42, 28 Dec\.$/);
 });
+test("A chain that snaps before its later links are played still renders: no final score is read from an unplayed game", () => {
+  const legs = chainLegs(w, w.chain.map(id => ({ ...c(id), ft: id === "eve-mci" ? [0, 0] : null })));
+  assert.deepEqual(chainStates(legs), ["snap", "dark", "dark", "dark"]);
+  const app = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
+  assert.match(app, /const line2 = !c\.ft \?/, "line 2 must depend on the final score being there, not on the link colour");
+});

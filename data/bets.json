@@ -247,7 +247,7 @@
           "fixture": "eve-mci",
           "pick": "Away win",
           "label": "Everton v Man City: Man City win",
-          "result": null
+          "result": false
         },
         {
           "fixture": "ful-ars",
@@ -298,7 +298,7 @@
           "fixture": "hul-lee",
           "pick": "Draw",
           "label": "Hull v Leeds: draw",
-          "result": null
+          "result": false
         },
         {
           "fixture": "cry-bou",

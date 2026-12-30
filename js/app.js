@@ -42,7 +42,7 @@ const ourLegs = () => chainLegs(WK, byId(WK.chain));
 
 function legLabel(c, s) {
   const pv = s === 'cyan' ? provOf(c) : null;
-  const line2 = s === 'cyan' ? `${wd(c.ko)} ${hm(c.ko)}` : `FT ${c.ft[0]}-${c.ft[1]}`;
+  const line2 = !c.ft ? `${wd(c.ko)} ${hm(c.ko)}` : `FT ${c.ft[0]}-${c.ft[1]}`;
   const word = { cyan:'TO PLAY', gold:'LANDED', snap:'SNAPPED', dark:'DARK' }[s];
   // The chain bet is the result (WIN/DRAW); every score we stated sits underneath as context.
   const bet = c.btts ? `${c.h} v ${c.a}` : outcomeLabel(c), n = c.btts ? [] : scoreList(c);
