@@ -253,7 +253,7 @@
           "fixture": "ful-ars",
           "pick": "Away win",
           "label": "Fulham v Arsenal: Arsenal win",
-          "result": null
+          "result": true
         },
         {
           "fixture": "avl-liv",
@@ -304,7 +304,7 @@
           "fixture": "cry-bou",
           "pick": "Draw",
           "label": "Crystal Palace v Bournemouth: draw",
-          "result": null
+          "result": false
         }
       ],
       "oddsHistory": [
