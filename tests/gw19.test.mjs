@@ -1,5 +1,5 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
-import { outcomeLabel, scoreList, chainLegs, chainStates, chainSummary, grade, legGrade, called, tally } from "../js/core.js";
+import { outcomeLabel, scoreList, chainLegs, chainStates, chainSummary, grade, legGrade } from "../js/core.js";
 import { provisional } from "../js/live-core.js";
 import { legView } from "../js/card-core.js";
 const read = f => readFileSync(new URL(f, import.meta.url), "utf8");
@@ -9,10 +9,10 @@ const legs = ft => chainLegs(w, w.chain.map(id => ({ ...c(id), ft: ft ? ft[id] :
 
 test("GW19: 10 calls in kick-off order, labels and scores match what was said", () => {
   assert.equal(w.calls.length, 10);
-  assert.deepEqual(w.calls.filter(called).map(x => x.id), ["lee-eve", "bha-mun", "ars-ips", "bre-cry", "liv-cov"]);   // TODO: the other 5 once his calls are transcribed
+  assert.ok(w.calls.every(x => x.said && !x.todo));
   assert.deepEqual(w.calls.map(x => x.id), ["lee-eve", "bha-mun", "ars-ips", "bre-cry", "liv-cov", "nfo-ful", "sun-hul", "bou-avl", "che-new", "mci-tot"]);
-  assert.deepEqual(["lee-eve", "bha-mun", "ars-ips", "bre-cry", "liv-cov"].map(id => [outcomeLabel(c(id)), scoreList(c(id))]),
-    [["LEE WIN", ["1-0", "2-0"]], ["BHA WIN", ["2-1"]], ["ARS WIN", ["3-0", "2-0"]], ["BRE WIN", ["2-0"]], ["LIV WIN", ["3-0", "2-1", "2-0"]]]);
+  assert.deepEqual(w.calls.map(x => [outcomeLabel(x), scoreList(x)]), [["LEE WIN", ["1-0", "2-0"]], ["BHA WIN", ["2-1"]], ["ARS WIN", ["3-0", "2-0"]], ["BRE WIN", ["2-0"]], ["LIV WIN", ["3-0", "2-1", "2-0"]],
+    ["NFO WIN", ["1-0", "2-1"]], ["SUN OR DRAW", ["1-0", "1-1", "0-0"]], ["AVL WIN", ["1-2"]], ["CHE WIN", ["2-1", "3-1"]], ["MCI WIN", ["2-0"]]]);
   assert.equal(w.published, "Fri 1 Jan 09:00"); assert.equal(w.firstKickoff, "2027-01-01T20:00:00Z");
 });
 test("GW19 chain: 2 both teams to score links and 2 wins by 2 or more", () => {
@@ -50,8 +50,8 @@ test("GW19 pages: odds ids, no video link until there is a video, only our 3 app
   assert.ok(!w.video);
   for (const f of ["../index.html", "../record/index.html", "../coach/index.html"]) assert.doesNotMatch(read(f), /santa|app_petmaze\.png/i, f);
 });
-test("A fixture with no call is never counted, but its both teams to score link still grades", () => {
-  assert.equal(tally([w]).calls, w.calls.filter(called).length);
-  assert.equal(tally([{ ...w, calls: [{ ...c("mci-tot"), call: null, alts: [], picks: null, ft: [1, 0], todo: true }] }]).miss, 0);
-  assert.equal(legGrade({ ...c("che-new"), call: null, alts: [], picks: null, btts: true, ft: [1, 1] }), "result");
+test("GW19 FPL: captain and 3 differentials as said", () => {
+  const g = data("coach.json").weeks.find(x => x.gw === 19);
+  assert.deepEqual([g.captain.name, g.captain.team], ["Wirtz", "LIV"]);
+  assert.deepEqual(g.differentials.map(d => `${d.name} ${d.team}`), ["Kostoulas BHA", "Neto CHE", "Gomez BHA"]);
 });

@@ -1,5 +1,5 @@
 import './install.js?v=35';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, chainLegs, shareCode, idsFromCode, called, TEAM } from './core.js?v=35';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, chainLegs, shareCode, idsFromCode, TEAM } from './core.js?v=35';
 import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=35';
 import { cardModel } from './card-core.js?v=35';
 import { renderCard, toPng } from './card-draw.js?v=35';
@@ -96,7 +96,7 @@ function rowHTML(c) {
 }
 function renderDays() {
   const groups = [];
-  WK.calls.filter(called).forEach(c => { const k = dayLong(c.ko); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, items: [] }); g.items.push(c); });
+  WK.calls.forEach(c => { const k = dayLong(c.ko); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, items: [] }); g.items.push(c); });
   $('days').innerHTML = groups.map(g => {
     const done = g.items.filter(c => c.ft).length;
     return `<section class="day"><h3 class="day-h"><span>${g.k}</span><small>${done === g.items.length ? 'FULL TIME' : done ? done + ' OF ' + g.items.length + ' PLAYED' : g.items.length + (g.items.length === 1 ? ' GAME' : ' GAMES')}</small></h3><ol class="rows"><li class="row-hd" aria-hidden="true"><span>KO</span><span class="hd-h">HOME</span><span class="hd-c">OUR PICK</span><span>AWAY</span><span class="hd-c">FT</span><span>VERDICT</span><span></span></li>${g.items.map(rowHTML).join('')}</ol></section>`;
@@ -127,8 +127,8 @@ function renderHero() {
   const ours = ourLegs(), s = chainSummary(ours);
   $('our-chain').innerHTML = chainHTML(ours);
   $('oc-status').innerHTML = s.txt; $('oc-status').className = 'oc-status k-' + s.kind;
-  const listed = WK.calls.filter(called), played = listed.filter(c => c.ft).length, n = listed.length;
-  $('kicker').textContent = played === n ? `GAMEWEEK ${WK.gw} · FULL TIME` : played ? `GAMEWEEK ${WK.gw} · ${played} OF ${n} PLAYED` : `GAMEWEEK ${WK.gw} · ALL ${n} TO PLAY`;
+  const played = WK.calls.filter(c => c.ft).length;
+  $('kicker').textContent = played === 10 ? `GAMEWEEK ${WK.gw} · FULL TIME` : played ? `GAMEWEEK ${WK.gw} · ${played} OF 10 PLAYED` : `GAMEWEEK ${WK.gw} · ALL 10 TO PLAY`;
 }
 
 // ---- live scores ----
@@ -175,7 +175,7 @@ function shareText(who, legs) {
   return (who === 'us' ? [
     `Ball and Chain GW${WK.gw}`,
     `${s.st.map(x => CH[x]).join('')} chain ${s.short}`,
-    `${WK.calls.filter(called).map(c => EM[grade(c)]).join('')} calls`,
+    `${WK.calls.map(c => EM[grade(c)]).join('')} calls`,
     `Season: ${t.right}/${t.graded} right, ${t.exact} exact`,
     `Can you beat our chain?`,
     linkFor(legs)
@@ -295,7 +295,7 @@ function renderRecord() {
     + cellRow(t, ['TOTAL', ''], '', ' gt-tot');
   $('ledger').innerHTML = [...D.weeks].reverse().map(w => {
     const x = tally([w]);
-    const rows = w.calls.filter(called).map(c => { const g = grade(c);
+    const rows = w.calls.map(c => { const g = grade(c);
       const note = isConditional(c) && c.cond.happened ? `<span class="lr-note"><b>Condition met:</b> ${esc(c.cond.evidence)} Graded on the ${esc(c.cond.applied.said)} call.</span>` : '';
       const tags = tagsHTML(c);
       return `<li class="lg-row v-${g}"><span class="lr-d">${wd(c.ko)} ${hm(c.ko)}</span>

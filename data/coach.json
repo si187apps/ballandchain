@@ -3,7 +3,8 @@
  "currentGw": 19,
  "firstGw": 17,
  "weeks": [{"gw": 17, "captain": {"name": "B.Fernandes", "team": "MUN"}, "differentials": [{"name": "Gomez", "team": "BHA", "display": "Gómez", "actual": 2}, {"name": "O.Dango", "team": "BRE", "display": "Dango Ouattara", "actual": 1}, {"name": "Alysson", "team": "AVL", "actual": 0}]},
-  {"gw": 18, "captain": {"name": "Haaland", "team": "MCI"}, "differentials": [{"name": "Neto", "team": "CHE", "display": "Pedro Neto"}, {"name": "Hume", "team": "SUN", "display": "Trai Hume", "actual": 1}, {"name": "Lewis-Potter", "team": "BRE", "actual": 2}]}],
+  {"gw": 18, "captain": {"name": "Haaland", "team": "MCI"}, "differentials": [{"name": "Neto", "team": "CHE", "display": "Pedro Neto"}, {"name": "Hume", "team": "SUN", "display": "Trai Hume", "actual": 1}, {"name": "Lewis-Potter", "team": "BRE", "actual": 2}]},
+  {"gw": 19, "captain": {"name": "Wirtz", "team": "LIV"}, "differentials": [{"name": "Kostoulas", "team": "BHA"}, {"name": "Neto", "team": "CHE", "display": "Pedro Neto"}, {"name": "Gomez", "team": "BHA", "display": "Gómez"}]}],
  "results": [
   {
    "gw": 16,

@@ -14,8 +14,6 @@ export const outcomeOpts = c => {
   const set = new Set(e.picks && e.picks.length ? e.picks : scoreOpts(c).map(s => outcome(s.h, s.a)));
   return [...set];
 };
-// A fixture marked todo has no call from us yet: never listed or graded. It can still carry a both teams to score link.
-export const called = c => !c.todo;
 export const isHedge = c => { const e = effective(c); return (e.alts || []).length > 0 || (!e.call && (e.picks || []).length > 1); };
 export const isConditional = c => !!(c.cond && c.cond.happened != null);
 
@@ -27,7 +25,7 @@ export function grade(c) {
 
 export function tally(weeks) {
   const t = { calls: 0, graded: 0, exact: 0, result: 0, miss: 0, home: 0, pts: 0, hedged: 0 };
-  for (const w of weeks) for (const c of w.calls.filter(called)) {
+  for (const w of weeks) for (const c of w.calls) {
     t.calls++;
     if (!c.ft) continue;
     t.graded++;
