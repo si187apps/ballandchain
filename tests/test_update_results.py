@@ -38,6 +38,11 @@ class GradeLeg(unittest.TestCase):
         self.assertIs(u.grade_leg("Away win and both teams to score", 0, 2), False)
         self.assertIs(u.grade_leg("Away win and both teams to score", 2, 2), False)
 
+    def test_win_by_two_or_more(self):
+        for side, hg, ag, want in (("Home", 2, 0, True), ("Home", 3, 1, True), ("Home", 1, 0, False), ("Home", 1, 1, False), ("Home", 0, 2, False),
+                                   ("Away", 0, 2, True), ("Away", 0, 1, False), ("Away", 2, 2, False)):
+            self.assertIs(u.grade_leg(f"{side} win by 2 or more", hg, ag), want, (side, hg, ag))
+
     def test_team_to_win(self):
         self.assertIs(u.grade_leg("Aston Villa to win", 0, 2, CHE, AVL), True)
         self.assertIs(u.grade_leg("Chelsea to win", 0, 2, CHE, AVL), False)

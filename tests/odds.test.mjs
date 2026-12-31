@@ -32,10 +32,10 @@ test("wiring: 18+ line in the panel, app strip as Simon set it, privacy covers i
   const h = read("../index.html");
   const d = h.slice(h.indexOf("<dialog"), h.indexOf("</dialog>"));
   assert.match(d, /18\+/); assert.match(d, /BeGambleAware\.org/);
-  // 22 Dec 2026, Simon: all 3 apps on this page for GW17, Save Santa drops out after it.
+  // 31 Dec 2026, Simon: only FPL Coach AI, Togged and My Pet Maze are advertised.
   for (const f of ["../index.html", "../coach/index.html", "../record/index.html"]) {
     const s = read(f); assert.match(s, /id="hs-togged"/, f); assert.match(s, /id="hs-petmaze"/, f);
-    assert.match(s, /<li data-until="2026-12-28T00:00:00Z"><article class="hs-card" aria-labelledby="hs-santa">/, f);
+    assert.doesNotMatch(s, /santa/i, f);
   }
   assert.doesNotMatch(h, /widgets\.oddspedia\.com/);
   assert.match(read("../privacy/index.html"), /BOOKMAKER ODDS/);

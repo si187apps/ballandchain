@@ -915,6 +915,9 @@ h1,h2,h3,p{margin:0}
 .lw-pair b{font:900 var(--s5)/.9 var(--f);font-stretch:75%;color:#fff}
 .lw-pair b.is-beat{color:var(--gold)}
 .lw-tile .vd{justify-self:start}
+/* 3 captain tiles: the 2 numbers wrap inside their own tile, never clipped */
+.lw-vs.has-simon .lw-pair{flex-wrap:wrap;gap:8px 12px}
+.lw-vs.has-simon .lw-pair b{font-size:48px}
 .lw-sum{padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
 .lw-sum b{color:#fff}
 .lw-foot{margin:12px 0 0}
@@ -936,7 +939,7 @@ h1,h2,h3,p{margin:0}
 .bet-landed::before{background:var(--gold)} .bet-lost::before{background:var(--mag)}
 .bet .oc-head{margin-bottom:12px}
 .bt-pill{text-transform:uppercase}
-.bet-chain{max-width:calc(var(--n)*104px);margin:0 auto 4px}
+.chain.bet-chain{max-width:calc(var(--n)*104px);margin:0 auto 4px}
 .bet-chain .ch-row{max-width:none}
 .bt-num{font:900 var(--s2)/1 var(--f);color:var(--ink2)}
 .bt-legs{margin:12px 0 0}
@@ -981,6 +984,7 @@ h1,h2,h3,p{margin:0}
   .gw-grid .bet-hot{grid-column:1;grid-row:4}
   .gw-grid .bet-long{grid-column:2;grid-row:4}
   .gw-grid .bet-hot:first-child{grid-column:2;grid-row:3}
+  .gw-grid .bet.bet-chain:only-child{grid-column:2;grid-row:3}
   .gw-grid .bet-sunday{grid-column:1 / -1;grid-row:4}
   .gw-grid .bt-18{grid-column:1 / -1;grid-row:5;margin-top:0}
   .gw-grid .bet{padding:16px}
@@ -1024,6 +1028,7 @@ h1,h2,h3,p{margin:0}
 @media (min-width:1024px){
   .hs-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin:0;padding:4px 0 0;gap:16px}
   .hs-row:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hs-row:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
   .hs-row>li{flex:none}
 }
 .hp{margin:32px auto}
@@ -1052,6 +1057,9 @@ h1,h2,h3,p{margin:0}
   .chain-lg .lg-sc{line-height:1.35;min-height:2.7em;max-width:72px}
   .chain-lg .lg-sc .nb{display:block;white-space:nowrap}
 }
+
+/* 2 and 3 scores under 1 link wrap inside it on every width */
+.chain-lg .lg-l{white-space:normal;padding:0 4px}
 
 /* a condition still open on a prediction or a bet leg */
 .r-cond{grid-column:1/-1;grid-row:4;margin-top:8px;padding:8px 10px;border-left:2px solid var(--cyan);background:rgba(25,240,255,.06);border-radius:0 var(--r) var(--r) 0;font:600 var(--s1)/1.4 var(--f);color:var(--ink2)}

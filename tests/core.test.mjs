@@ -70,7 +70,7 @@ test("real data: the conditional call, hedges and re-graded games", () => {
 test("season tally", () => {
   const t = tally(data.weeks);
   // expectations are derived from the data (an independent count), never hard-coded, so automatic result updates cannot break this
-  const all = data.weeks.flatMap(w => w.calls), played = all.filter(c => c.ft);
+  const all = data.weeks.flatMap(w => w.calls).filter(c => !c.todo), played = all.filter(c => c.ft);
   const g = c => grade(c), cnt = k => played.filter(c => g(c) === k).length;
   assert.deepEqual({ calls: t.calls, graded: t.graded, right: t.right, exact: t.exact, miss: t.miss, pts: t.pts, home: t.home },
     { calls: all.length, graded: played.length, right: cnt("exact") + cnt("result"), exact: cnt("exact"), miss: cnt("miss"),
@@ -81,7 +81,7 @@ test("season tally", () => {
 });
 
 test("data is well formed: every call has a way to be graded, GW16 ids unique, chain ids exist", () => {
-  for (const w of data.weeks) for (const c of w.calls) {
+  for (const w of data.weeks) for (const c of w.calls.filter(c => !c.todo)) {
     assert.ok(c.call || (c.picks && c.picks.length) || c.cond, `${w.gw} ${c.h} v ${c.a}`);
     assert.ok(c.said);
     assert.ok(c.ft === null || (Array.isArray(c.ft) && c.ft.length === 2));

@@ -1,10 +1,10 @@
-import './install.js?v=34';
-import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, chainLegs, shareCode, idsFromCode, TEAM } from './core.js?v=34';
-import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=34';
-import { cardModel } from './card-core.js?v=34';
-import { renderCard, toPng } from './card-draw.js?v=34';
-import { showOdds, matchId } from './odds-core.js?v=34';
-import { openOdds } from './odds.js?v=34';
+import './install.js?v=35';
+import { PTS, outcome, effective, grade, isHedge, isConditional, outcomeLabel, scoreList, scoreOpts, tally, chainStates, chainSummary, chainLegs, shareCode, idsFromCode, called, TEAM } from './core.js?v=35';
+import { POLL_MS, matchLive, provisional, shouldPoll, legWord } from './live-core.js?v=35';
+import { cardModel } from './card-core.js?v=35';
+import { renderCard, toPng } from './card-draw.js?v=35';
+import { showOdds, matchId } from './odds-core.js?v=35';
+import { openOdds } from './odds.js?v=35';
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const PAGE = document.body.dataset.page;
@@ -22,7 +22,7 @@ const pickHTML = (c, fin) => {
   const sc = scoreList(c), r = fin || c.ft, ft = r ? `${r[0]}-${r[1]}` : null;
   return `<span class="pk2"><b class="pk-o">${outcomeLabel(c)}</b>${sc.length ? `<span class="pk-s">${sc.map(x => `<i class="${x === ft ? 'hit' : ''}">${x}</i>`).join('<u>·</u>')}</span>` : ''}</span>`;
 };
-const pickPlain = c => c.btts ? 'both teams to score' : outcomeLabel(c) + (c.under ? ` and under ${c.under} goals` : '') + (scoreList(c).length ? ' ' + scoreList(c).join(' · ') : '');
+const pickPlain = c => c.btts ? 'both teams to score' : outcomeLabel(c) + (c.under ? ` and under ${c.under} goals` : '') + (c.margin ? ` by ${c.margin} or more` : '') + (scoreList(c).length ? ' ' + scoreList(c).join(' · ') : '');
 const disc = code => `<span class="disc" style="--tc:${TEAM[code][1]}" aria-hidden="true">${code}</span>`;
 // A condition we said out loud, shown until team news settles it. It changes the pick if it happens.
 const condHTML = c => (c.cond && c.cond.happened == null && !c.ft && c.cond.applied ? `<span class="r-cond"><b>IF ${esc(c.cond.if).toUpperCase()}:</b> we switch to a ${esc(c.cond.applied.said)}</span>` : '');
@@ -47,7 +47,7 @@ function legLabel(c, s) {
   // The chain bet is the result (WIN/DRAW); every score we stated sits underneath as context.
   const bet = c.btts ? `${c.h} v ${c.a}` : outcomeLabel(c), n = c.btts ? [] : scoreList(c);
   const sc = n.length ? `<span class="lg-sc">our score${n.length > 1 ? 's' : ''} <span class="nb">${n.join(' · ')}</span></span>` : '';
-  return `<span class="lg-l"><span class="lg-fx"><b>${bet}</b>${c.under ? `<b class="lg-u">UNDER ${c.under} GOALS</b>` : c.btts ? '<b class="lg-u">BOTH SCORE</b>' : ''}</span>${sc}${pv ? `<span class="lg-st st-${s} lv-${pv.tone}"><i>${legWord(pv)}</i></span>` : `<span class="lg-st st-${s}"><i>${word}</i><span>${line2}</span></span>`}</span>`;
+  return `<span class="lg-l"><span class="lg-fx"><b>${bet}</b>${c.under ? `<b class="lg-u">UNDER ${c.under} GOALS</b>` : c.btts ? '<b class="lg-u">BOTH SCORE</b>' : c.margin ? `<b class="lg-u">BY ${c.margin} OR MORE</b>` : ''}</span>${sc}${pv ? `<span class="lg-st st-${s} lv-${pv.tone}"><i>${legWord(pv)}</i></span>` : `<span class="lg-st st-${s}"><i>${word}</i><span>${line2}</span></span>`}</span>`;
 }
 function chainHTML(legs, { labels = true, empty = '' } = {}) {
   if (!legs.length) return `<div class="chain-empty">${empty}</div>`;
@@ -96,7 +96,7 @@ function rowHTML(c) {
 }
 function renderDays() {
   const groups = [];
-  WK.calls.forEach(c => { const k = dayLong(c.ko); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, items: [] }); g.items.push(c); });
+  WK.calls.filter(called).forEach(c => { const k = dayLong(c.ko); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, items: [] }); g.items.push(c); });
   $('days').innerHTML = groups.map(g => {
     const done = g.items.filter(c => c.ft).length;
     return `<section class="day"><h3 class="day-h"><span>${g.k}</span><small>${done === g.items.length ? 'FULL TIME' : done ? done + ' OF ' + g.items.length + ' PLAYED' : g.items.length + (g.items.length === 1 ? ' GAME' : ' GAMES')}</small></h3><ol class="rows"><li class="row-hd" aria-hidden="true"><span>KO</span><span class="hd-h">HOME</span><span class="hd-c">OUR PICK</span><span>AWAY</span><span class="hd-c">FT</span><span>VERDICT</span><span></span></li>${g.items.map(rowHTML).join('')}</ol></section>`;
@@ -127,8 +127,8 @@ function renderHero() {
   const ours = ourLegs(), s = chainSummary(ours);
   $('our-chain').innerHTML = chainHTML(ours);
   $('oc-status').innerHTML = s.txt; $('oc-status').className = 'oc-status k-' + s.kind;
-  const played = WK.calls.filter(c => c.ft).length;
-  $('kicker').textContent = played === 10 ? `GAMEWEEK ${WK.gw} · FULL TIME` : played ? `GAMEWEEK ${WK.gw} · ${played} OF 10 PLAYED` : `GAMEWEEK ${WK.gw} · ALL 10 TO PLAY`;
+  const listed = WK.calls.filter(called), played = listed.filter(c => c.ft).length, n = listed.length;
+  $('kicker').textContent = played === n ? `GAMEWEEK ${WK.gw} · FULL TIME` : played ? `GAMEWEEK ${WK.gw} · ${played} OF ${n} PLAYED` : `GAMEWEEK ${WK.gw} · ALL ${n} TO PLAY`;
 }
 
 // ---- live scores ----
@@ -175,7 +175,7 @@ function shareText(who, legs) {
   return (who === 'us' ? [
     `Ball and Chain GW${WK.gw}`,
     `${s.st.map(x => CH[x]).join('')} chain ${s.short}`,
-    `${WK.calls.map(c => EM[grade(c)]).join('')} calls`,
+    `${WK.calls.filter(called).map(c => EM[grade(c)]).join('')} calls`,
     `Season: ${t.right}/${t.graded} right, ${t.exact} exact`,
     `Can you beat our chain?`,
     linkFor(legs)
@@ -295,7 +295,7 @@ function renderRecord() {
     + cellRow(t, ['TOTAL', ''], '', ' gt-tot');
   $('ledger').innerHTML = [...D.weeks].reverse().map(w => {
     const x = tally([w]);
-    const rows = w.calls.map(c => { const g = grade(c);
+    const rows = w.calls.filter(called).map(c => { const g = grade(c);
       const note = isConditional(c) && c.cond.happened ? `<span class="lr-note"><b>Condition met:</b> ${esc(c.cond.evidence)} Graded on the ${esc(c.cond.applied.said)} call.</span>` : '';
       const tags = tagsHTML(c);
       return `<li class="lg-row v-${g}"><span class="lr-d">${wd(c.ko)} ${hm(c.ko)}</span>
