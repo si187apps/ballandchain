@@ -42,12 +42,12 @@ test("GW19 bet: our slip is the return, the legs are the page's chain, plain wor
   assert.equal(oddsLine(b), "Our bet returns £54.68 at Virgin Bet.");
   assert.match(betHTML(b), /Liverpool to win by 2 or more/);
 });
-test("GW19 pages: odds ids, no video link until there is a video, only our 3 apps", () => {
+test("GW19 pages: odds ids, preview video link, only our 3 apps", () => {
   assert.deepEqual(Object.keys(data("odds.json")["19"]).sort(), w.calls.map(x => x.id).sort());
   const home = read("../index.html");
   assert.match(home, /Every call from Simon's GW19 video, logged <b id="logged">Fri 1 Jan 09:00<\/b>/);
   assert.doesNotMatch(home, /VIDEO_ID|youtu\.be\//);
-  assert.ok(!w.video);
+  assert.equal(w.video, 'uG-hkNV2KpI');
   for (const f of ["../index.html", "../record/index.html", "../coach/index.html"]) assert.doesNotMatch(read(f), /santa|app_petmaze\.png/i, f);
 });
 test("GW19 FPL: captain and 3 differentials as said", () => {
