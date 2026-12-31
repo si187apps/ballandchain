@@ -83,6 +83,12 @@ export const isCoachFile = d => !!d && typeof d === 'object' && Number.isInteger
 // Gameweeks to try, newest first, around the one in coach.json.
 export const probeGws = base => [base + 2, base + 1, base, base - 1].filter(n => n >= 1 && n <= 38);
 
+// Every file the page needs: the ones around now, plus each gameweek Simon has played, so the running score keeps them all.
+export const gwsToLoad = cfg => {
+  const base = (cfg && cfg.currentGw) || 17;
+  return [...new Set([...probeGws(base), ...((cfg && cfg.weeks) || []).map(w => w.gw).filter(n => n <= base)])];
+};
+
 // next = the newest gameweek the Coach has published; prev = the one before it (for "last week").
 export function pickWeeks(files) {
   const ok = (files || []).filter(isCoachFile).sort((a, b) => b.gw - a.gw);

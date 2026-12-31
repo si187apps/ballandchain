@@ -100,7 +100,7 @@ test("phase: open before the deadline, locked after, graded once points land", (
 });
 
 // ---- round 8: page rebuild logic ----
-import { deviceStore, isCoachFile, probeGws, pickWeeks, captainSlots, lastWeek, IOS_URL, PLAY_URL } from "../js/coach-core.js";
+import { deviceStore, isCoachFile, probeGws, gwsToLoad, pickWeeks, captainSlots, lastWeek, IOS_URL, PLAY_URL } from "../js/coach-core.js";
 
 test("store links are the tracked bcsite pair", () => {
   assert.match(IOS_URL, /ct=bcsite/);
@@ -245,4 +245,10 @@ test("coach page has the exclusion note slot and no sentence dashes in the new c
   const h = readFileSync(new URL("../coach/index.html", import.meta.url), "utf8");
   assert.match(h, /id="dif-note"/);
   assert.doesNotMatch(JSON.stringify(cfgReal.results) + JSON.stringify(cfgReal.exclude), /[—–]| - |\bsmall\b/i);
+});
+
+test("the running score keeps every gameweek Simon has played, not just last week", () => {
+  const weeks = [17, 18, 19, 20, 21].map(gw => ({ gw, captain: { name: "X", team: "MCI" } }));
+  assert.deepEqual(gwsToLoad({ currentGw: 21, weeks }), [23, 22, 21, 20, 17, 18, 19]);
+  assert.deepEqual(gwsToLoad({ currentGw: 17, weeks: [] }), [19, 18, 17, 16]);
 });
