@@ -259,13 +259,13 @@
           "fixture": "avl-liv",
           "pick": "Both teams to score",
           "label": "Aston Villa v Liverpool: both teams to score",
-          "result": null
+          "result": true
         },
         {
           "fixture": "ips-che",
           "pick": "Away win",
           "label": "Ipswich v Chelsea: Chelsea win",
-          "result": null
+          "result": true
         }
       ],
       "oddsHistory": [
