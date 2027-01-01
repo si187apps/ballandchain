@@ -42,6 +42,12 @@ test("GW19 bet: our slip is the return, the legs are the page's chain, plain wor
   assert.equal(oddsLine(b), "Our bet returns £54.68 at Virgin Bet.");
   assert.match(betHTML(b), /Liverpool to win by 2 or more/);
 });
+test("GW19 Saturday chain: the 4 legs, stake and return on the slip", async () => {
+  const { returns } = await import("../js/bets-core.js");
+  const b = data("bets.json").bets.find(x => x.id === "gw19-saturday");
+  assert.deepEqual(b.legs.map(l => [l.fixture, l.pick]), [["bre-cry", "Home win"], ["nfo-ful", "Home win"], ["sun-hul", "Home win or draw"], ["bou-avl", "Away win or draw"]]);
+  assert.deepEqual([b.name, b.stake, returns(b), b.placed.bookmaker], ["Saturday chain", 10, 53.09, "Virgin Bet"]);
+});
 test("GW19 pages: odds ids, preview video link, only our 3 apps", () => {
   assert.deepEqual(Object.keys(data("odds.json")["19"]).sort(), w.calls.map(x => x.id).sort());
   const home = read("../index.html");
