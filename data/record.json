@@ -1,5 +1,5 @@
 {
- "_source": "Calls: our own GW14, GW15, GW16, GW17 and GW18 preview videos, re-read from the transcripts. Results: official Fantasy Premier League API (fantasy.premierleague.com/api/fixtures/), pulled 20 Dec 2026 16:40 UK. Conditional call resolved from FPL event live data.",
+ "_source": "Calls: our own GW14, GW15, GW16, GW17, GW18 and GW19 preview videos, re-read from the transcripts. Results: official Fantasy Premier League API (fantasy.premierleague.com/api/fixtures/), pulled 20 Dec 2026 16:40 UK. Conditional call resolved from FPL event live data.",
  "pulled": "2026-12-31T02:16:15Z",
  "weeks": [
   {
@@ -948,6 +948,206 @@
    "chainBtts": [
     "avl-liv"
    ]
+  },
+  {
+   "gw": 19,
+   "published": "Fri 1 Jan 09:00",
+   "video": "uG-hkNV2KpI",
+   "firstKickoff": "2027-01-01T20:00:00Z",
+   "calls": [
+    {
+     "id": "lee-eve",
+     "h": "LEE",
+     "a": "EVE",
+     "ko": "2027-01-01T20:00:00Z",
+     "ft": null,
+     "said": "Leeds win, 1-0 or 2-0",
+     "call": {
+      "h": 1,
+      "a": 0
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 0
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "bha-mun",
+     "h": "BHA",
+     "a": "MUN",
+     "ko": "2027-01-02T12:30:00Z",
+     "ft": null,
+     "said": "Brighton win 2-1, both teams to score",
+     "call": {
+      "h": 2,
+      "a": 1
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "ars-ips",
+     "h": "ARS",
+     "a": "IPS",
+     "ko": "2027-01-02T15:00:00Z",
+     "ft": null,
+     "said": "Arsenal win, 3-0 or 2-0",
+     "call": {
+      "h": 3,
+      "a": 0
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 0
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "bre-cry",
+     "h": "BRE",
+     "a": "CRY",
+     "ko": "2027-01-02T15:00:00Z",
+     "ft": null,
+     "said": "Brentford win 2-0",
+     "call": {
+      "h": 2,
+      "a": 0
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "liv-cov",
+     "h": "LIV",
+     "a": "COV",
+     "ko": "2027-01-02T15:00:00Z",
+     "ft": null,
+     "said": "Liverpool win, 3-0, 2-1 or 2-0",
+     "call": {
+      "h": 3,
+      "a": 0
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 1
+      },
+      {
+       "h": 2,
+       "a": 0
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "nfo-ful",
+     "h": "NFO",
+     "a": "FUL",
+     "ko": "2027-01-02T15:00:00Z",
+     "ft": null,
+     "said": "Forest win, 1-0 or 2-1",
+     "call": {
+      "h": 1,
+      "a": 0
+     },
+     "alts": [
+      {
+       "h": 2,
+       "a": 1
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "sun-hul",
+     "h": "SUN",
+     "a": "HUL",
+     "ko": "2027-01-02T15:00:00Z",
+     "ft": null,
+     "said": "Sunderland 1-0, or 1-1 or 0-0",
+     "call": {
+      "h": 1,
+      "a": 0
+     },
+     "alts": [
+      {
+       "h": 1,
+       "a": 1
+      },
+      {
+       "h": 0,
+       "a": 0
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "bou-avl",
+     "h": "BOU",
+     "a": "AVL",
+     "ko": "2027-01-02T17:30:00Z",
+     "ft": null,
+     "said": "Villa win 2-1, both teams to score",
+     "call": {
+      "h": 1,
+      "a": 2
+     },
+     "alts": [],
+     "picks": null
+    },
+    {
+     "id": "che-new",
+     "h": "CHE",
+     "a": "NEW",
+     "ko": "2027-01-03T14:00:00Z",
+     "ft": null,
+     "said": "Chelsea win 2-1 or 3-1, both teams to score",
+     "call": {
+      "h": 2,
+      "a": 1
+     },
+     "alts": [
+      {
+       "h": 3,
+       "a": 1
+      }
+     ],
+     "picks": null
+    },
+    {
+     "id": "mci-tot",
+     "h": "MCI",
+     "a": "TOT",
+     "ko": "2027-01-03T16:30:00Z",
+     "ft": null,
+     "said": "Man City win 2-0",
+     "call": {
+      "h": 2,
+      "a": 0
+     },
+     "alts": [],
+     "picks": null
+    }
+   ],
+   "chain": [
+    "bha-mun",
+    "ars-ips",
+    "liv-cov",
+    "che-new"
+   ],
+   "chainBtts": [
+    "bha-mun",
+    "che-new"
+   ],
+   "chainMargin": {
+    "ars-ips": 2,
+    "liv-cov": 2
+   }
   }
  ]
 }

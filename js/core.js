@@ -42,8 +42,10 @@ export function tally(weeks) {
 // A chain link can also carry a goals line (c.under = 3.5). The call itself is still graded on what we said.
 export const overLine = (c, ft = c.ft) => !!(c.under && ft && ft[0] + ft[1] > c.under);
 // A link can also be both teams to score (c.btts): it lands on the goals alone, whatever the result.
-export const chainLegs = (week, legs) => legs.map(c => { const u = (week.chainUnder || {})[c.id], b = (week.chainBtts || []).includes(c.id); return u || b ? { ...c, ...(u ? { under: u } : {}), ...(b ? { btts: true } : {}) } : c; });
-export const legGrade = c => (c.btts ? (!c.ft ? 'open' : c.ft[0] > 0 && c.ft[1] > 0 ? 'result' : 'miss') : overLine(c) ? 'miss' : grade(c));
+// Or it can need a winning margin (c.margin = 2): the side we backed has to win by that many goals.
+export const chainLegs = (week, legs) => legs.map(c => { const u = (week.chainUnder || {})[c.id], b = (week.chainBtts || []).includes(c.id), m = (week.chainMargin || {})[c.id]; return u || b || m ? { ...c, ...(u ? { under: u } : {}), ...(b ? { btts: true } : {}), ...(m ? { margin: m } : {}) } : c; });
+const shortOfMargin = c => !!(c.margin && c.ft && (outcomeOpts(c)[0] === 'A' ? c.ft[1] - c.ft[0] : c.ft[0] - c.ft[1]) < c.margin);
+export const legGrade = c => (c.btts ? (!c.ft ? 'open' : c.ft[0] > 0 && c.ft[1] > 0 ? 'result' : 'miss') : c.margin ? (!c.ft ? 'open' : shortOfMargin(c) ? 'miss' : 'result') : overLine(c) ? 'miss' : grade(c));
 export function chainStates(legs) {
   let broken = false;
   return legs.map(c => {

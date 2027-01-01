@@ -1,8 +1,8 @@
-import './install.js?v=34';
-import { TEAM } from './core.js?v=34';
+import './install.js?v=35';
+import { TEAM } from './core.js?v=35';
 import { AI_URL, isDifferential, actualFor, runningScore, phase, samePlayer, simonWeek,
-  IOS_URL, PLAY_URL, deviceStore, isCoachFile, probeGws, pickWeeks, captainSlots, lastWeek, simonLast,
-  resultsFor, applyResults, gradePick, VERDICT_WORD, summarisePicks, applyExclusions } from './coach-core.js?v=34';
+  IOS_URL, PLAY_URL, deviceStore, isCoachFile, gwsToLoad, pickWeeks, captainSlots, lastWeek, simonLast,
+  resultsFor, applyResults, gradePick, VERDICT_WORD, summarisePicks, applyExclusions } from './coach-core.js?v=35';
 const $ = id => document.getElementById(id);
 const BASE = '/';
 const YT_VIDEOS = 'https://www.youtube.com/@BallandChain187/videos';
@@ -191,7 +191,7 @@ const getFile = gw => fetch(AI_URL(gw), { cache: 'no-cache' }).then(r => (r.ok ?
 
 async function load() {
   LOADING = true;
-  FILES = (await Promise.all(probeGws(CFG.currentGw || 17).map(getFile))).filter(Boolean);
+  FILES = (await Promise.all(gwsToLoad(CFG).map(getFile))).filter(Boolean);
   ({ next: NEXT, prev: PREV } = pickWeeks(FILES));
   if (NEXT && !PREV && NEXT.gw > 1) { PREV = await getFile(NEXT.gw - 1); if (PREV) FILES.push(PREV); }
   FILES = FILES.map(f => applyResults(f, resultsFor(CFG, f.gw)));

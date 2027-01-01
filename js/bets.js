@@ -1,5 +1,5 @@
 // Renders our bet chains on the home page (#bets-list) and the record page (#bets-record).
-import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, slipReturns, bestReturns, profit, totals, latestWeek, money, signedMoney } from './bets-core.js?v=34';
+import { nameOf, betStatus, legStates, entryDecimal, fractionText, returns, slipReturns, bestReturns, profit, totals, latestWeek, money, signedMoney } from './bets-core.js?v=35';
 const BASE = '/';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const tz = { timeZone:'Europe/London' };
@@ -15,10 +15,11 @@ const priced = bet => (bet.oddsHistory || []).filter(e => entryDecimal(e) != nul
 
 export const oddsLine = b => {
   const hist = priced(b).sort((x, y) => new Date(x.at) - new Date(y.at));
-  if (!hist.length) return esc(b.oddsNote || 'Odds at publication: added shortly');
+  const slip = slipReturns(b);
+  if (!hist.length && slip == null) return esc(b.oddsNote || 'Odds at publication: added shortly');
   const last = hist[hist.length - 1], first = hist[0];
   const at = e => (e.bookmaker ? ` at ${esc(e.bookmaker)}` : '');
-  const slip = slipReturns(b);
+  if (slip != null && !hist.length) return `Our bet returns ${money(slip)}${at(b.placed)}.${b.oddsNote ? ` ${esc(b.oddsNote)}` : ''}`;
   if (slip != null) {
     const best = bestReturns(b), better = best != null && best > slip;
     let t = `Our bet returns ${money(slip)}${at(b.placed)}. ${better ? 'Better odds available' : 'Best odds'} at time of writing: ${priceOf(last)}${at(last)}, as of ${snap(last.at)}`;
@@ -58,8 +59,9 @@ export function betHTML(b) {
 function renderHome(d) {
   const el = document.getElementById('bets-list'); if (!el) return;
   const now = latestWeek(d.bets), main = now.find(b => b.tier === 'chain'), line = document.getElementById('oc-odds');
-  if (main && line) { line.innerHTML = `<b>${main.stake == null ? 'Stake to confirm.' : `${money(main.stake)} stake.`}</b> ${oddsLine(main)}`; line.hidden = false; }  // our main chain has its own card already
-  el.innerHTML = now.filter(b => b.tier !== 'chain').map(betHTML).join('');
+  const others = now.filter(b => b !== main);   // with no other bet this week, the chain itself is listed, not left as an empty box
+  if (main && line && others.length) { line.innerHTML = `<b>${main.stake == null ? 'Stake to confirm.' : `${money(main.stake)} stake.`}</b> ${oddsLine(main)}`; line.hidden = false; }  // our main chain has its own card already
+  el.innerHTML = (others.length ? others : now).map(betHTML).join('');
 }
 function renderRecord(d) {
   const el = document.getElementById('bets-record'); if (!el) return;

@@ -320,6 +320,90 @@
       "oddsNote": null,
       "stake": 5,
       "status": "pending"
+    },
+    {
+      "id": "gw19-chain",
+      "gw": 19,
+      "kickoff": "2027-01-02T12:30:00Z",
+      "tier": "chain",
+      "name": "Our chain",
+      "legs": [
+        {
+          "fixture": "bha-mun",
+          "pick": "Both teams to score",
+          "label": "Brighton v Man United: both teams to score",
+          "result": null
+        },
+        {
+          "fixture": "ars-ips",
+          "pick": "Home win by 2 or more",
+          "label": "Arsenal v Ipswich: Arsenal to win by 2 or more",
+          "result": null
+        },
+        {
+          "fixture": "liv-cov",
+          "pick": "Home win by 2 or more",
+          "label": "Liverpool v Coventry: Liverpool to win by 2 or more",
+          "result": null
+        },
+        {
+          "fixture": "che-new",
+          "pick": "Both teams to score",
+          "label": "Chelsea v Newcastle: both teams to score",
+          "result": null
+        }
+      ],
+      "oddsHistory": [],
+      "placed": {
+        "at": "2026-12-31T14:53:00Z",
+        "bookmaker": "Virgin Bet",
+        "returns": 54.68
+      },
+      "oddsNote": null,
+      "stake": 10,
+      "status": "pending"
+    },
+    {
+      "id": "gw19-saturday",
+      "gw": 19,
+      "kickoff": "2027-01-02T15:00:00Z",
+      "tier": "hot",
+      "name": "Saturday chain",
+      "legs": [
+        {
+          "fixture": "bre-cry",
+          "pick": "Home win",
+          "label": "Brentford v Crystal Palace: Brentford to win",
+          "result": null
+        },
+        {
+          "fixture": "nfo-ful",
+          "pick": "Home win",
+          "label": "Nottingham Forest v Fulham: Forest to win",
+          "result": null
+        },
+        {
+          "fixture": "sun-hul",
+          "pick": "Home win or draw",
+          "label": "Sunderland v Hull: Sunderland win or draw",
+          "result": null
+        },
+        {
+          "fixture": "bou-avl",
+          "pick": "Away win or draw",
+          "label": "Bournemouth v Aston Villa: Villa win or draw",
+          "result": null
+        }
+      ],
+      "oddsHistory": [],
+      "placed": {
+        "at": "2026-12-31T20:53:00Z",
+        "bookmaker": "Virgin Bet",
+        "returns": 53.09
+      },
+      "oddsNote": "Brentford and Forest are 2UP picks: each one pays out as a winner if they go 2 goals ahead.",
+      "stake": 10,
+      "status": "pending"
     }
   ]
 }
