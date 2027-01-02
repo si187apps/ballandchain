@@ -332,7 +332,7 @@
           "fixture": "bha-mun",
           "pick": "Both teams to score",
           "label": "Brighton v Man United: both teams to score",
-          "result": null
+          "result": true
         },
         {
           "fixture": "ars-ips",

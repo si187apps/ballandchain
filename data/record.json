@@ -1,6 +1,6 @@
 {
  "_source": "Calls: our own GW14, GW15, GW16, GW17, GW18 and GW19 preview videos, re-read from the transcripts. Results: official Fantasy Premier League API (fantasy.premierleague.com/api/fixtures/), pulled 20 Dec 2026 16:40 UK. Conditional call resolved from FPL event live data.",
- "pulled": "2027-01-02T01:27:55Z",
+ "pulled": "2027-01-02T15:39:35Z",
  "weeks": [
   {
    "gw": 14,
@@ -979,7 +979,7 @@
      "h": "BHA",
      "a": "MUN",
      "ko": "2027-01-02T12:30:00Z",
-     "ft": null,
+     "ft": [4, 2],
      "said": "Brighton win 2-1, both teams to score",
      "call": {
       "h": 2,
